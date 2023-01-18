@@ -39,6 +39,7 @@
   * DNS CONFIGUREATION
 ![image](https://user-images.githubusercontent.com/60114072/213225985-90e14113-b054-4d79-b50c-ed4babeccaaa.png)
   * DNS SUFFIXES
+
 ![image](https://user-images.githubusercontent.com/60114072/213226317-67d205a2-75ba-41f9-974c-cfc0f73c53b2.png)
 
 
