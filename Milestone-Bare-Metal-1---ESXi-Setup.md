@@ -7,6 +7,8 @@
 * Subnet mask = 255.255.255.255
 * Gateway = 192.168.7.250
 * DNS 192.168.4.5, 192.168.4.5
+* hostname = super21
+* dns suffix = cyber.local
 * https://docs.google.com/spreadsheets/d/12AtQA0BSkbu2t7zwyTk9PmxbdpZ7wXWYE0rvLDQ_8SY/edit#gid=0
 
 ## Requirements
@@ -34,14 +36,14 @@
 ![image](https://user-images.githubusercontent.com/60114072/213222920-eeda2563-67ba-4459-be31-3797deb7894f.png)
 * Select Configure Management Network
   * NETWORK ADAPTER: Plug in IPMI interface and production interface, Select Network Adapters
+![image](https://user-images.githubusercontent.com/60114072/213229113-9d745a77-0cea-4411-ab53-ba41bba6ea65.png)
   * IPV4 CONFIGURATION:
 ![image](https://user-images.githubusercontent.com/60114072/213225573-e458fe05-1bef-46de-a959-968eee5dc01c.png)
   * DNS CONFIGUREATION
 ![image](https://user-images.githubusercontent.com/60114072/213225985-90e14113-b054-4d79-b50c-ed4babeccaaa.png)
   * DNS SUFFIXES
-
 ![image](https://user-images.githubusercontent.com/60114072/213226317-67d205a2-75ba-41f9-974c-cfc0f73c53b2.png)
-
+* In chrome, go to 192.168.7.31 (your static IP)
 
 UEFI disk 2
 
