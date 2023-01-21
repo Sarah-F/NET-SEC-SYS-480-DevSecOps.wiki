@@ -46,5 +46,25 @@
 * Make sure to exit the wizard until you get back to the system customization page
 * In chrome, go to 192.168.7.31 (your static IP)
 
-UEFI disk 2
+## Configuring Data Stores, Enabling SSH
+* https://drive.google.com/file/d/1bh5nMNTw9JsaQ5B7mDR-tQSGX2HTuvHn/view
+* In chrome, in the 192.168.7.31 page (your static IP)
+<img width="1209" alt="Screen Shot 2023-01-20 at 11 59 21 AM" src="https://user-images.githubusercontent.com/60114072/213758274-d69901f2-85d1-4727-b069-eb561b96307b.png">
+* Click storage, right click datastore1 and select rename, make new name datastore1-super21
+<img width="422" alt="Screen Shot 2023-01-20 at 12 02 09 PM" src="https://user-images.githubusercontent.com/60114072/213759390-ee57f255-3174-453d-a2a0-90dff6ac9eca.png">
+* SKIP ADDING SECOND DATASTORE IF USING NEW SERVERS
+* Click on datastore1-super21
+<img width="1212" alt="Screen Shot 2023-01-20 at 12 09 51 PM" src="https://user-images.githubusercontent.com/60114072/213761166-48e4a609-7190-4413-88f2-8a57a4560574.png">
+* Select datastore browser, click create directory, name. the new directory isos
+<img width="985" alt="Screen Shot 2023-01-20 at 12 29 16 PM" src="https://user-images.githubusercontent.com/60114072/213764895-122b88c9-2c1c-4137-9026-f202c16438c9.png">
+<img width="971" alt="Screen Shot 2023-01-20 at 12 30 03 PM" src="https://user-images.githubusercontent.com/60114072/213765070-00360d3c-d370-469c-b4bb-53828b972275.png">
+* Next, select host (on the menu on the left hand side), then click actions, click services, click enable secure shell (SSH)
+<img width="1217" alt="Screen Shot 2023-01-20 at 12 33 21 PM" src="https://user-images.githubusercontent.com/60114072/213765637-0384ebd2-dc11-4726-a8e2-aeb8f674482b.png">
 
+## Downloading isos to ESXi
+* Open a command prompt, run the following commands
+```
+ping super1
+ssh root@super1
+```
+UEFI disk 2
