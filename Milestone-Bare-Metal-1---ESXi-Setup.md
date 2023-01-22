@@ -66,3 +66,4 @@
 * In the EXSi, click on Networking on the lefthand menu.
 <img width="1158" alt="Screen Shot 2023-01-22 at 2 59 42 PM" src="https://user-images.githubusercontent.com/60114072/213937548-db9ea0f4-353f-4f0d-a61d-d24f964faf9d.png">
 
+
