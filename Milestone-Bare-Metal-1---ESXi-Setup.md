@@ -62,9 +62,7 @@
 <img width="1217" alt="Screen Shot 2023-01-20 at 12 33 21 PM" src="https://user-images.githubusercontent.com/60114072/213765637-0384ebd2-dc11-4726-a8e2-aeb8f674482b.png">
 
 ## Downloading isos to ESXi
-* Open a command prompt, run the following commands
-```
-ping super1
-ssh root@super1
-```
-UEFI disk 2
+* I created a folder on my desktop to store the isos and downloaded them.
+* In the EXSi, click on Networking on the lefthand menu.
+<img width="1158" alt="Screen Shot 2023-01-22 at 2 59 42 PM" src="https://user-images.githubusercontent.com/60114072/213937548-db9ea0f4-353f-4f0d-a61d-d24f964faf9d.png">
+
