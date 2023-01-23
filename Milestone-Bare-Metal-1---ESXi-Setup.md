@@ -63,7 +63,8 @@
 
 ## Downloading isos to ESXi
 * I created a folder on my desktop to store the isos and downloaded them.
-* In the EXSi, click on Networking on the lefthand menu.
-<img width="1158" alt="Screen Shot 2023-01-22 at 2 59 42 PM" src="https://user-images.githubusercontent.com/60114072/213937548-db9ea0f4-353f-4f0d-a61d-d24f964faf9d.png">
-
+* In the EXSi, click on Networking on the lefthand menu, then select virtual switches within the networking page
+<img width="1207" alt="Screen Shot 2023-01-22 at 8 01 41 PM" src="https://user-images.githubusercontent.com/60114072/213950493-1aec3f15-aff6-4a40-a32b-51562769e10d.png">
+* Click add standard virtual switch, name it 480-WAN and remove the uplink
+<img width="800" alt="Screen Shot 2023-01-22 at 8 05 20 PM" src="https://user-images.githubusercontent.com/60114072/213950725-f57aae2e-5f15-4942-b9be-69d83a294eec.png">
 
