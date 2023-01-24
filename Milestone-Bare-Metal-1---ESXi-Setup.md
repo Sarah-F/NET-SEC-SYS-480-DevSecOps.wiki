@@ -65,6 +65,16 @@
 * I created a folder on my desktop to store the isos and downloaded them.
 * In the EXSi, click on Networking on the lefthand menu, then select virtual switches within the networking page
 <img width="1207" alt="Screen Shot 2023-01-22 at 8 01 41 PM" src="https://user-images.githubusercontent.com/60114072/213950493-1aec3f15-aff6-4a40-a32b-51562769e10d.png">
-* Click add standard virtual switch, name it 480-WAN and remove the uplink
+
+* Click add standard virtual switch, name it 480-WAN and remove the uplink, click add (ignore the red in the image)
 <img width="800" alt="Screen Shot 2023-01-22 at 8 05 20 PM" src="https://user-images.githubusercontent.com/60114072/213950725-f57aae2e-5f15-4942-b9be-69d83a294eec.png">
 
+* The next step is to add port groups
+* In the Networking section, click port groups
+<img width="1196" alt="Screen Shot 2023-01-22 at 8 08 40 PM" src="https://user-images.githubusercontent.com/60114072/213950912-13cd18c6-22e6-49d3-84f4-83be73bb5149.png">
+
+* Click add port group: Name: 480-WAN-PortGroup; Switch: 480-WAN, click add (Ignore the red in the image)
+<img width="491" alt="Screen Shot 2023-01-22 at 8 09 56 PM" src="https://user-images.githubusercontent.com/60114072/213950964-98b229f0-fb13-42e6-8942-8efbd2f61da7.png">
+<img width="480" alt="Screen Shot 2023-01-22 at 8 12 17 PM" src="https://user-images.githubusercontent.com/60114072/213951110-8f9905bb-56c1-4400-8830-6f9d0990ba79.png">
+
+## Creating a vyos firewall
