@@ -78,3 +78,7 @@
 <img width="480" alt="Screen Shot 2023-01-22 at 8 12 17 PM" src="https://user-images.githubusercontent.com/60114072/213951110-8f9905bb-56c1-4400-8830-6f9d0990ba79.png">
 
 ## Creating a vyos firewall
+* Click on Storage on the navigator menu, click on datastore1
+![image](https://user-images.githubusercontent.com/60114072/214590101-52131c7d-a097-4061-b07d-8e252af75471.png)
+
+
