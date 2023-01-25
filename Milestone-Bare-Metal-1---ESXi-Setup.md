@@ -99,4 +99,112 @@ wget http://192.168.3.120:8000/VMware-VCSA-all-8.0.0-20519528.iso
 * Click on Storage on the navigator menu, click on datastore1
 ![image](https://user-images.githubusercontent.com/60114072/214590101-52131c7d-a097-4061-b07d-8e252af75471.png)
 
+* Click datastore browser, select datastore1-super21, click isos, look for the vyos1.4 iso, then click close
+![image](https://user-images.githubusercontent.com/60114072/214596820-3ba7e7a6-c6e9-4f93-b8d8-79901306fd35.png)
 
+* Click on virtual machines on the navigator menu
+![image](https://user-images.githubusercontent.com/60114072/214597109-3a200d15-2e65-4755-94be-7088b7f15644.png)
+
+* Click Create / Register VM, make sure the configuration matches the images below
+* 1. Select creation type
+![image](https://user-images.githubusercontent.com/60114072/214597272-0ac3de14-b435-46e9-9327-3fcaadf55ede.png)
+
+* 2. Select a name and guest OS
+![image](https://user-images.githubusercontent.com/60114072/214597576-45c9a7e4-5c83-4d03-8d1d-94bdecea6759.png)
+
+* 3. Select storage
+![image](https://user-images.githubusercontent.com/60114072/214597633-2c7f54ac-b35c-4203-a61f-886ec715810d.png)
+
+* 4 Customize settings
+  * Memory: 1024 MB
+  * Hard disk: 8 GB
+    * Disk provisioning: Thin provisioned
+  * Network Adapter 1: VM Netowrk
+(Scroll to top, click add network adapter)
+  * New Network Adapter: VM Netowrk
+  * CD/DVD Drive: Datastore ISO file
+    * You will be brought back to the isos file, select datastore1-super21, click isos, look for the vyos1.4 iso, then click select
+![image](https://user-images.githubusercontent.com/60114072/214601167-b2e3334d-ee19-4974-aecd-60c88b77e135.png)
+
+![img1](https://user-images.githubusercontent.com/60114072/214601279-587be147-89dd-4a73-a1b4-ce673972776e.PNG)
+![img2](https://user-images.githubusercontent.com/60114072/214601277-3f4ce4bd-1bd9-4c20-9836-64e115313457.PNG)
+  * Click next, then finish
+
+* Click on the new firewall you just made
+![image](https://user-images.githubusercontent.com/60114072/214604154-8ed8c03d-50bf-431c-b375-31ccbb39c242.png)
+* Click power on, then click console and select open console in a new tab, log in:
+```
+install image
+```
+* The screenshots below show the configuration
+![image](https://user-images.githubusercontent.com/60114072/214606160-0402126e-a6c7-4790-86fb-7774c900d758.png)
+![image](https://user-images.githubusercontent.com/60114072/214606760-ed914df9-e285-41ec-960f-0b6f5ae429dc.png)
+![image](https://user-images.githubusercontent.com/60114072/214607546-439b1859-227b-40ca-a0de-0e209c0a3118.png)
+
+* Re-log in and configure the firewall
+```
+configure
+show interfaces
+delete interfaces ethernet eth0 hw-id
+delete interfaces ethernet eth1 hw-id
+commit
+save
+show interfaces
+set interfaces ethernet eth0 address dhcp
+set service ssh listen-addesss 0.0.0.0
+commit
+save
+exit
+poweroff,y
+```
+* Exit console tab
+* show interfaces and show service
+![image](https://user-images.githubusercontent.com/60114072/214609517-30017cc8-b390-416a-9be1-cb5bc646ef4e.png)
+
+* Next we need to remove the CD-ROM in order to clone the base vm
+* Go back to the ESXi page, In the 480-fw firewall, click edit-settings, go to the CD/DVD Drive tab and change it from Datastore ISO file to Host device, and make sure that there is no check mark in the connect box, click save
+![image](https://user-images.githubusercontent.com/60114072/214611208-263c0c80-53cf-483c-a961-28d6beb71a67.png)
+* Right click on 480-fw on the navigator menu, select snapshots, then select take snapshot, name the snapshot Base-vyos-fw
+![image](https://user-images.githubusercontent.com/60114072/214611720-a843b0f5-b560-4397-9771-d6fbcbede08e.png)
+![image](https://user-images.githubusercontent.com/60114072/214612119-957b9325-3c6a-4b79-8741-c9870890ba27.png)
+* In the 480-fw firewall, click edit-settings, go network adapter 2 to 480-WAN-PortGroup, click save
+![image](https://user-images.githubusercontent.com/60114072/214613225-5475bb9b-dd7f-4c43-b575-93a08c0df4b9.png)
+* Click 480-fw, click power on, then click console and select open console in a new tab, log in
+* Type ```show interfaces to see if you now have an IP address
+![image](https://user-images.githubusercontent.com/60114072/214616490-ae0da231-de24-4b7a-b4b9-14374b36a8d8.png)
+* open a command prompt on the desktop and ssh into the eth0 address (that way you can copy and paste configs)
+```
+ssh vyos@192.168.7.174
+configure
+set system login user vyos authentication plaintext-password [password}
+commit
+save
+show interfaces
+delete interfaces ethernet eth0 address dhcp
+set interfaces ethernet eth0 address 192.168.7.61/24
+commit
+save
+~ You will be kicked out of the ssh session, create a new one with the new address 
+ssh vyos@192.168.7.61
+ping 192.168.7.250
+configure
+set protocols static route 0.0.0.0/0 next-hop 192.168.7.250
+set interfaces ethernet eth0 description CYBERLAB
+set interfaces ethernet eth1 description 480-WAN
+set interfaces ethernet eth1 address 10.0.17.2/24
+set system name-server 192.168.4.4
+set system name-server 192.168.4.5
+set system host-name 480-fw
+set service dns forwarding listen-address 10.0.17.2
+set service dns forwarding allow-from 10.0.17.0/24
+set service dns forwarding system
+set nat source rule 10 source address 10.0.17.0/24
+set nat source rule 10 outbound-interface eth0
+set nat source rule 10 translation address masquerade
+commit
+save
+ping google.com
+show interfaces
+```
+![image](https://user-images.githubusercontent.com/60114072/214623080-1cc2f92c-0d39-4321-9c7e-a8c3e5345372.png)
+![image](https://user-images.githubusercontent.com/60114072/214624725-ae499b26-d740-493c-ac8d-964d3db13680.png)
