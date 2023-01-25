@@ -38,10 +38,13 @@
   * NETWORK ADAPTER: Plug in IPMI interface and production interface, Select Network Adapters
 ![image](https://user-images.githubusercontent.com/60114072/213229113-9d745a77-0cea-4411-ab53-ba41bba6ea65.png)
   * IPV4 CONFIGURATION:
+
 ![image](https://user-images.githubusercontent.com/60114072/213225573-e458fe05-1bef-46de-a959-968eee5dc01c.png)
-  * DNS CONFIGUREATION
+  * DNS CONFIGUREATION:
+
 ![image](https://user-images.githubusercontent.com/60114072/213225985-90e14113-b054-4d79-b50c-ed4babeccaaa.png)
-  * DNS SUFFIXES
+  * DNS SUFFIXES:
+
 ![image](https://user-images.githubusercontent.com/60114072/213226317-67d205a2-75ba-41f9-974c-cfc0f73c53b2.png)
 * Make sure to exit the wizard until you get back to the system customization page
 * In chrome, go to 192.168.7.31 (your static IP)
@@ -51,7 +54,9 @@
 * In chrome, in the 192.168.7.31 page (your static IP)
 <img width="1209" alt="Screen Shot 2023-01-20 at 11 59 21 AM" src="https://user-images.githubusercontent.com/60114072/213758274-d69901f2-85d1-4727-b069-eb561b96307b.png">
 * Click storage, right click datastore1 and select rename, make new name datastore1-super21
-<img width="422" alt="Screen Shot 2023-01-20 at 12 02 09 PM" src="https://user-images.githubusercontent.com/60114072/213759390-ee57f255-3174-453d-a2a0-90dff6ac9eca.png">
+
+* <img width="422" alt="Screen Shot 2023-01-20 at 12 02 09 PM" src="https://user-images.githubusercontent.com/60114072/213759390-ee57f255-3174-453d-a2a0-90dff6ac9eca.png">
+
 * SKIP ADDING SECOND DATASTORE IF USING NEW SERVERS
 * Click on datastore1-super21
 <img width="1212" alt="Screen Shot 2023-01-20 at 12 09 51 PM" src="https://user-images.githubusercontent.com/60114072/213761166-48e4a609-7190-4413-88f2-8a57a4560574.png">
@@ -62,7 +67,21 @@
 <img width="1217" alt="Screen Shot 2023-01-20 at 12 33 21 PM" src="https://user-images.githubusercontent.com/60114072/213765637-0384ebd2-dc11-4726-a8e2-aeb8f674482b.png">
 
 ## Downloading isos to ESXi
-* I created a folder on my desktop to store the isos and downloaded them.
+* Open cmd prompt and ssh into ESXi serve, then cd into the isos folder you made
+```
+ssh root@192.168.7.31
+cd vmfs/volumes/datastore1-super21/isos
+```
+![image](https://user-images.githubusercontent.com/60114072/214592886-8c8973d1-445f-461e-b8d1-30c21fd23933.png)
+
+* Open a new chrome page and go to ```192.168.3.120:8000```, and wget vyos1.4 and xubuntu isos
+```
+wget http://192.168.3.120:8000/vyos-1.4-rolling-202301111512-amd64.iso
+wget http://192.168.3.120:8000/xubuntu-22.04.1-desktop-amd64.iso
+wget http://192.168.3.120:8000/VMware-VCSA-all-8.0.0-20519528.iso
+```
+![image](https://user-images.githubusercontent.com/60114072/214594514-a8be632d-61aa-4333-a877-e6904cf91bb6.png)
+
 * In the EXSi, click on Networking on the lefthand menu, then select virtual switches within the networking page
 <img width="1207" alt="Screen Shot 2023-01-22 at 8 01 41 PM" src="https://user-images.githubusercontent.com/60114072/213950493-1aec3f15-aff6-4a40-a32b-51562769e10d.png">
 
@@ -74,7 +93,6 @@
 <img width="1196" alt="Screen Shot 2023-01-22 at 8 08 40 PM" src="https://user-images.githubusercontent.com/60114072/213950912-13cd18c6-22e6-49d3-84f4-83be73bb5149.png">
 
 * Click add port group: Name: 480-WAN-PortGroup; Switch: 480-WAN, click add (Ignore the red in the image)
-<img width="491" alt="Screen Shot 2023-01-22 at 8 09 56 PM" src="https://user-images.githubusercontent.com/60114072/213950964-98b229f0-fb13-42e6-8942-8efbd2f61da7.png">
 <img width="480" alt="Screen Shot 2023-01-22 at 8 12 17 PM" src="https://user-images.githubusercontent.com/60114072/213951110-8f9905bb-56c1-4400-8830-6f9d0990ba79.png">
 
 ## Creating a vyos firewall
