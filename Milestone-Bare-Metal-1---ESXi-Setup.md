@@ -299,3 +299,18 @@ shutdown
 ```
 <img width="591" alt="Screen Shot 2023-01-28 at 2 55 27 PM" src="https://user-images.githubusercontent.com/60114072/215288130-958444c1-6cd4-4c9f-b54b-5b124443729e.png">
 
+* Return to the ESXi server page, right click on xubuntu-wan, select edit settings, go to the CD/DVD Drive tab and change it from Datastore ISO file to Host device, and make sure that there is no check mark in the connect box, click save
+
+<img width="1214" alt="Screen Shot 2023-01-28 at 3 21 59 PM" src="https://user-images.githubusercontent.com/60114072/215289162-a79fcf2c-e412-40c2-99a6-092b62ca615b.png">
+
+* Right click on xubuntu-wan on the navigator menu, select snapshots, then select take snapshot, name the snapshot Base-xubuntu-wan
+<img width="482" alt="Screen Shot 2023-01-28 at 3 24 15 PM" src="https://user-images.githubusercontent.com/60114072/215289254-d561ae57-2f9b-4568-860b-50a1960f24e3.png">
+
+* In xubuntu-wan, click edit-settings, go network adapter 1, change it to 480-WAN-PortGroup, click save
+<img width="799" alt="Screen Shot 2023-01-28 at 3 26 29 PM" src="https://user-images.githubusercontent.com/60114072/215289329-5dc470b2-d275-43a3-8c82-17881eabfd32.png">
+
+* Click xubuntu-wan, click power on, then click console and select open console in a new tab, log in
+
+
+
+
