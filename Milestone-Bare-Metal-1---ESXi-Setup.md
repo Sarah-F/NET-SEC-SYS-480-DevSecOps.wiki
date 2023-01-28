@@ -208,3 +208,94 @@ show interfaces
 ```
 ![image](https://user-images.githubusercontent.com/60114072/214623080-1cc2f92c-0d39-4321-9c7e-a8c3e5345372.png)
 ![image](https://user-images.githubusercontent.com/60114072/214624725-ae499b26-d740-493c-ac8d-964d3db13680.png)
+
+## Creating an xubuntu-wan
+https://drive.google.com/file/d/1ROPsYpkJQ1UdHI7_QthZ179287Xf-UBS/view 
+* Click virtual machines on the navigator menu
+* Click Create / Register VM, make sure the configuration matches the images below
+
+* 1. Select creation type
+![image](https://user-images.githubusercontent.com/60114072/214597272-0ac3de14-b435-46e9-9327-3fcaadf55ede.png)
+
+* 2. Select a name and guest OS
+<img width="941" alt="Screen Shot 2023-01-28 at 1 35 00 PM" src="https://user-images.githubusercontent.com/60114072/215284892-ac49fd12-9c6f-4c47-a5a8-a6efef25c2d5.png">
+
+* 3. Select storage
+<img width="940" alt="Screen Shot 2023-01-28 at 1 35 22 PM" src="https://user-images.githubusercontent.com/60114072/215284914-dd376d4c-a49f-4811-856a-a0183cdab2fc.png">
+
+* 4 Customize settings
+  * CPU: 2
+  * Memory: 3 GB
+  * Hard disk: 30 GB
+    * Disk provisioning: Thin provisioned
+  * Network Adapter 1: VM Netowrk
+  * CD/DVD Drive: Datastore ISO file
+    * You will be brought back to the isos file, select datastore1-super21, click isos, look for the xubuntu iso, then click select
+<img width="720" alt="Screen Shot 2023-01-28 at 1 37 37 PM" src="https://user-images.githubusercontent.com/60114072/215285051-b0ac515b-bd29-4c44-9957-16fc54f30af6.png">
+
+  * This is what your changes to customized settings should look like
+<img width="938" alt="Screen Shot 2023-01-28 at 1 41 44 PM" src="https://user-images.githubusercontent.com/60114072/215285193-887f1385-736b-4608-9438-88ff784294bb.png">
+
+<img width="937" alt="Screen Shot 2023-01-28 at 1 42 43 PM" src="https://user-images.githubusercontent.com/60114072/215285233-e33ab4c4-197c-4bf4-91c1-1dd4ff433eb6.png">
+  * Click next, then finish
+
+* You should now see the new virtual machine you made in your virtual machines page
+<img width="1286" alt="Screen Shot 2023-01-28 at 1 43 15 PM" src="https://user-images.githubusercontent.com/60114072/215285252-af82e081-035f-403c-9c19-a15d3e2d1217.png">
+
+* Click on the xubuntu-wan vm and click power on, then click console, and select open console in new tab
+<img width="1293" alt="Screen Shot 2023-01-28 at 1 51 50 PM" src="https://user-images.githubusercontent.com/60114072/215285577-1bfa995c-2571-42d4-aedd-e4fedc127e90.png">
+
+* Xubuntu set up wizard:
+  * Click install xubuntu
+<img width="655" alt="Screen Shot 2023-01-28 at 1 54 46 PM" src="https://user-images.githubusercontent.com/60114072/215285752-d15a6eb4-2bed-4b48-98fb-9bb6a0bf9922.png">
+
+  * Go wiht defaults (english), click continue
+<img width="644" alt="Screen Shot 2023-01-28 at 1 55 51 PM" src="https://user-images.githubusercontent.com/60114072/215285800-856bbad9-0bd9-4ec6-b8a3-5fcc48a04eb8.png">
+
+  * Select minimal install, click continue
+<img width="647" alt="Screen Shot 2023-01-28 at 1 56 29 PM" src="https://user-images.githubusercontent.com/60114072/215285837-e989ad66-60f7-40f9-85b3-52321957aeb1.png">
+
+  * Go with defauly, click install now
+<img width="621" alt="Screen Shot 2023-01-28 at 1 58 17 PM" src="https://user-images.githubusercontent.com/60114072/215285940-eff22b96-ed2b-49b5-8a2c-cab2f2aa27e1.png">
+
+  * Click continue
+<img width="618" alt="Screen Shot 2023-01-28 at 1 59 09 PM" src="https://user-images.githubusercontent.com/60114072/215285992-66a27a86-917f-40bf-b861-9a2c8da94d7b.png">
+
+
+  * Click continue
+<img width="610" alt="Screen Shot 2023-01-28 at 1 59 35 PM" src="https://user-images.githubusercontent.com/60114072/215286011-f2d47c95-7466-4d4f-b3c2-1d0823480d3b.png">
+
+  * Create credentials, click continue
+<img width="619" alt="Screen Shot 2023-01-28 at 2 03 40 PM" src="https://user-images.githubusercontent.com/60114072/215286181-0958c986-4112-41fb-957d-18c0bb3bfd6c.png">
+
+  * Once the installation is complete, click restart now
+<img width="376" alt="Screen Shot 2023-01-28 at 2 10 44 PM" src="https://user-images.githubusercontent.com/60114072/215286538-7b06b989-2167-4c19-b346-55e0cd579508.png">
+
+### Log into your ubuntu machine and run the script linked below to prepare ubuntu desktop vm for linked cloning, to run the script follow the steps below
+https://raw.githubusercontent.com/gmcyber/RangeControl/main/src/scripts/base-vms/ubuntu-desktop.sh
+  * Open terminal emulator
+```
+sudo -i
+wget https://raw.githubusercontent.com/gmcyber/RangeControl/main/src/scripts/base-vms/ubuntu-desktop.sh
+```
+<img width="605" alt="Screen Shot 2023-01-28 at 2 40 23 PM" src="https://user-images.githubusercontent.com/60114072/215287593-f7fed0f8-da39-463d-85be-5948e564e7de.png">
+
+```
+ls
+cat ubuntu-desktop.sh
+chmod +x ubuntu-desktop.sh
+./ubuntu-desktop.sh
+ls
+```
+
+<img width="487" alt="Screen Shot 2023-01-28 at 2 48 51 PM" src="https://user-images.githubusercontent.com/60114072/215287871-e842be37-8bbb-497d-9252-21f76745dcf7.png">
+
+* Remove everything except snap
+```
+rm chrome-remote-desktop_current_amd64.deb
+rm ubuntu-desktop.sh
+ls
+shutdown
+```
+<img width="591" alt="Screen Shot 2023-01-28 at 2 55 27 PM" src="https://user-images.githubusercontent.com/60114072/215288130-958444c1-6cd4-4c9f-b54b-5b124443729e.png">
+
