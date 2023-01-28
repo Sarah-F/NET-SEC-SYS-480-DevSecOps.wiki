@@ -311,6 +311,28 @@ shutdown
 
 * Click xubuntu-wan, click power on, then click console and select open console in a new tab, log in
 
+### Creating sudo user and deleting old user
+* Open a terminal emulator window in xubuntu-wan
+* To create the new user:
+```
+sudo -i
+useradd user2
+passwd user2
+usermod -aG sudo user2
+chsh -s /bin/bash user2
+```
+<img width="357" alt="Screen Shot 2023-01-28 at 3 51 42 PM" src="https://user-images.githubusercontent.com/60114072/215290593-536dafe7-c44f-4ba6-b9d4-6c07495521ac.png">
+
+* To delete the old user
+* Log into the new user you created, then open a new terminal emulator window
+```
+userdel -r champuser
+exit
+```
+<img width="416" alt="Screen Shot 2023-01-28 at 3 53 55 PM" src="https://user-images.githubusercontent.com/60114072/215290679-08da5f86-b05e-49e7-840b-bd8f668d5c88.png">
+
+* To log into new user
 
 
+```
 
