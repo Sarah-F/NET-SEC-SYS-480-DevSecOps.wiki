@@ -359,5 +359,5 @@ ip a
 * Open chrome, navigate to champlain.edu
 * go back to the terminal
 ```
-tracepath. -bm 4 champlain.edu
+tracepath -bm 4 champlain.edu
 ```
