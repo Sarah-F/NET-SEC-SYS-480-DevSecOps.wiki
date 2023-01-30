@@ -342,7 +342,9 @@ ls /home
 * Click on the spinning icon in the top right-hand corner, click edit settings, select edit Wired connection 1, select IPv4 settings, click add, configure the following setting
 
 <img width="617" alt="Screen Shot 2023-01-29 at 10 16 25 PM" src="https://user-images.githubusercontent.com/60114072/215380111-191fbb0d-ea7e-4926-8f5e-ea6e714354fe.png">
+
 * Click save and open terminal emulator
+
 ```
 ip a
 ```
