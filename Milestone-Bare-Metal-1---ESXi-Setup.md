@@ -316,23 +316,48 @@ shutdown
 * To create the new user:
 ```
 sudo -i
-useradd user2
-passwd user2
-usermod -aG sudo user2
-chsh -s /bin/bash user2
+adduser user3
+usermod -aG sudo user3
+chsh -s /bin/bash user3
 ```
-<img width="357" alt="Screen Shot 2023-01-28 at 3 51 42 PM" src="https://user-images.githubusercontent.com/60114072/215290593-536dafe7-c44f-4ba6-b9d4-6c07495521ac.png">
+<img width="400" alt="Screen Shot 2023-01-29 at 10 04 16 PM" src="https://user-images.githubusercontent.com/60114072/215378799-375f9f8b-1752-44b5-8e36-7f5d05be9365.png">
+
 
 * To delete the old user
 * Log into the new user you created, then open a new terminal emulator window
 ```
 userdel -r champuser
-exit
 ```
-<img width="416" alt="Screen Shot 2023-01-28 at 3 53 55 PM" src="https://user-images.githubusercontent.com/60114072/215290679-08da5f86-b05e-49e7-840b-bd8f668d5c88.png">
+<img width="466" alt="Screen Shot 2023-01-29 at 10 09 08 PM" src="https://user-images.githubusercontent.com/60114072/215379320-f8858eb0-6793-4f96-876c-318bf0aab9a8.png">
 
-* To log into new user
-
+<img width="412" alt="Screen Shot 2023-01-29 at 10 10 14 PM" src="https://user-images.githubusercontent.com/60114072/215379439-27fadb24-2edd-48bb-8941-fdae100eb0f7.png">
 
 ```
+id
+ls /home
+```
+<img width="437" alt="Screen Shot 2023-01-29 at 10 13 31 PM" src="https://user-images.githubusercontent.com/60114072/215379767-cc1680d5-1597-45fb-9719-2dc45c8922bb.png">
 
+### To add a static ip
+* Click on the spinning icon in the top right-hand corner, click edit settings, select edit Wired connection 1, select IPv4 settings, click add, configure the following setting
+
+<img width="617" alt="Screen Shot 2023-01-29 at 10 16 25 PM" src="https://user-images.githubusercontent.com/60114072/215380111-191fbb0d-ea7e-4926-8f5e-ea6e714354fe.png">
+* Click save and open terminal emulator
+```
+ip a
+```
+* To set a hostname
+```
+sudo hostnamesctl set-hostname xubuntu-wan
+```
+
+### Video commands
+```
+hostname
+ip a
+```
+* Open chrome, navigate to champlain.edu
+* go back to the terminal
+```
+tracepath. -bm 4 champlain.edu
+```
