@@ -339,9 +339,9 @@ ls /home
 <img width="437" alt="Screen Shot 2023-01-29 at 10 13 31 PM" src="https://user-images.githubusercontent.com/60114072/215379767-cc1680d5-1597-45fb-9719-2dc45c8922bb.png">
 
 ### To add a static ip
-* Click on the spinning icon in the top right-hand corner, click edit settings, select edit Wired connection 1, select IPv4 settings, click add, configure the following setting
+* Click on the spinning icon in the top right-hand corner, click edit settings, select edit Wired connection 1, select IPv4 settings, click add, configure the following setting, make sure to change method from automatic to manual
 
-<img width="617" alt="Screen Shot 2023-01-29 at 10 16 25 PM" src="https://user-images.githubusercontent.com/60114072/215380111-191fbb0d-ea7e-4926-8f5e-ea6e714354fe.png">
+<img width="593" alt="Screen Shot 2023-01-30 at 9 06 31 PM" src="https://user-images.githubusercontent.com/60114072/215641789-0900709b-51c4-4135-b0c3-e8de6b97df27.png">
 
 * Click save and open terminal emulator
 
