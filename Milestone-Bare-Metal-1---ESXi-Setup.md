@@ -353,7 +353,7 @@ ip a
 sudo hostnamesctl set-hostname xubuntu-wan
 ```
 
-### Video commands
+### Demo video commands (on xubuntu-wan)
 ```
 hostname
 ip a
