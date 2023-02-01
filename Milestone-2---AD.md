@@ -39,6 +39,7 @@ wget http://192.168.3.120:8000/SW_DVD9_Win_Server_STD_CORE_2019_1909.4_64Bit_Eng
 ![image](https://user-images.githubusercontent.com/60114072/216070255-95c9f7e8-1ec4-41d5-af04-c1104c86bfbd.png)
 
     * Click next, then finish
+
 * Click on your new domain controller, and power it on, select open console in new tab
 
 #### Windows Server Wizard
@@ -48,8 +49,33 @@ wget http://192.168.3.120:8000/SW_DVD9_Win_Server_STD_CORE_2019_1909.4_64Bit_Eng
 ![image](https://user-images.githubusercontent.com/60114072/216072582-03d186bb-1f28-44b0-b18f-6c8c44104958.png)
 * Accept terms and conditions, click next
 * Select Custom Install
+
 ![image](https://user-images.githubusercontent.com/60114072/216072983-ef44ae7e-f790-4e70-9810-68659f54b6c8.png)
 * Select Drive 0, click next
 ![image](https://user-images.githubusercontent.com/60114072/216073129-64724c0e-b966-4502-a2de-e43796dcba72.png)
-* Windows will now install, this will take a minute or so, then the vm will reboot and you will be led to a page to enter your new password for the administrator account, dont enter a new password, just press control + shift + f3, and you will be led to sysprep mode
+* Windows will now install, this will take a minute or so, then the vm will reboot and you will be led to a page to enter your new password for the administrator account, don't enter a new password, just press control + shift + f3, and you will be led to sysprep audit mode
 ![image](https://user-images.githubusercontent.com/60114072/216074936-da0541db-c03d-48b0-92ff-d041e8103b80.png)
+* The next thing you should see is the page in the image below
+![image](https://user-images.githubusercontent.com/60114072/216079810-816afa33-0fdd-4b13-8dff-6c001c0df601.png)
+* Open up a powershell window in admin mode
+```
+sconfig
+5
+M
+```
+![image](https://user-images.githubusercontent.com/60114072/216081444-281139b0-9a4a-4db5-aa46-f4467ef98d98.png)
+
+```
+9
+~ change time zone to Eastern Time (US & Canada), click ok, click ok again
+```
+![image](https://user-images.githubusercontent.com/60114072/216082221-391dac72-9e10-4e28-89ae-1cfd62626309.png)
+
+```
+6
+~ A new cmd prompt page will open
+A
+A
+~repeat the A's untill you have no more applicable updates
+```
+![image](https://user-images.githubusercontent.com/60114072/216082918-3b17d178-782a-4327-b109-f373dd342998.png)
