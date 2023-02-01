@@ -1,0 +1,55 @@
+# Milestone 2 - AD
+
+## Download windows server core 2019 iso
+* Open cmd prompt and ssh into ESXi serve, then cd into the isos folder
+```
+ssh root@192.168.7.31
+cd vmfs/volumes/datastore1-super21/isos
+```
+* Open a new chrome page and go to 192.168.3.120:8000, copy to link to the windows server core 2019 iso
+```
+wget http://192.168.3.120:8000/SW_DVD9_Win_Server_STD_CORE_2019_1909.4_64Bit_English_DC_STD_MLF_X22-29333.ISO
+```
+![image](https://user-images.githubusercontent.com/60114072/216067629-a9c3f1d2-7c72-4185-9305-2dd8bb6aeb1f.png)
+
+## Creating a Domain Controller
+* Click on virtual machines on the navigator menu image
+* Click Create / Register VM, make sure the configuration matches the images below
+  * 1.Select creation type image
+
+![image](https://user-images.githubusercontent.com/60114072/216068530-b219fa43-9c48-4cb4-9e23-10f2f7b9865c.png)
+
+  * 2.Select a name and guest OS image
+
+![image](https://user-images.githubusercontent.com/60114072/216068806-7e2c8f6d-cc43-4549-b06e-52701dc30cb8.png)
+
+  * 3.Select storage image:
+
+![image](https://user-images.githubusercontent.com/60114072/216068903-3c13268c-ec7b-4b67-b658-a822de1ac688.png)
+
+  * 4.Customize settings
+    * Hard disk: open drop down
+      * Disk provisioning: Thin provisioned
+    * Network Adapter 1: VM Network
+    * CD/DVD Drive: Datastore ISO file
+      * You will be brought back to the isos file, select datastore1-super21, click isos, look for the windows server core 2019 iso, then click select 
+
+![image](https://user-images.githubusercontent.com/60114072/216069195-9dbf6628-0ecd-4bad-b60c-66c32c9dceca.png)
+![image](https://user-images.githubusercontent.com/60114072/216070156-7449c3a9-664b-407a-9c07-4e1565018d0c.png)
+![image](https://user-images.githubusercontent.com/60114072/216070255-95c9f7e8-1ec4-41d5-af04-c1104c86bfbd.png)
+
+    * Click next, then finish
+* Click on your new domain controller, and power it on, select open console in new tab
+
+#### Windows Server Wizard
+* After booting up, click next (at the language page), then click install now
+![image](https://user-images.githubusercontent.com/60114072/216072114-f8f8ee0f-a12a-486f-8b51-e88860ab50c1.png)
+* Select Windows Server 2019 Standard (Desktop Experience), click next
+![image](https://user-images.githubusercontent.com/60114072/216072582-03d186bb-1f28-44b0-b18f-6c8c44104958.png)
+* Accept terms and conditions, click next
+* Select Custom Install
+![image](https://user-images.githubusercontent.com/60114072/216072983-ef44ae7e-f790-4e70-9810-68659f54b6c8.png)
+* Select Drive 0, click next
+![image](https://user-images.githubusercontent.com/60114072/216073129-64724c0e-b966-4502-a2de-e43796dcba72.png)
+* Windows will now install, this will take a minute or so, then the vm will reboot and you will be led to a page to enter your new password for the administrator account, dont enter a new password, just press control + shift + f3, and you will be led to sysprep mode
+![image](https://user-images.githubusercontent.com/60114072/216074936-da0541db-c03d-48b0-92ff-d041e8103b80.png)
