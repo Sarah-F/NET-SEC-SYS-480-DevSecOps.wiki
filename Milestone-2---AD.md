@@ -42,7 +42,7 @@ wget http://192.168.3.120:8000/SW_DVD9_Win_Server_STD_CORE_2019_1909.4_64Bit_Eng
 
 * Click on your new domain controller, and power it on, select open console in new tab
 
-#### Windows Server Wizard
+#### Windows Server Setup
 * After booting up, click next (at the language page), then click install now
 ![image](https://user-images.githubusercontent.com/60114072/216072114-f8f8ee0f-a12a-486f-8b51-e88860ab50c1.png)
 * Select Windows Server 2019 Standard (Desktop Experience), click next
@@ -76,6 +76,28 @@ M
 ~ A new cmd prompt page will open
 A
 A
-~repeat the A's untill you have no more applicable updates
 ```
 ![image](https://user-images.githubusercontent.com/60114072/216082918-3b17d178-782a-4327-b109-f373dd342998.png)
+<img width="865" alt="Screen Shot 2023-02-01 at 10 51 01 AM" src="https://user-images.githubusercontent.com/60114072/216093780-f0702020-fb23-4e6a-832b-d466f4cee25a.png">
+
+* Repeat opening powershell as admin, the sconfig, 6, and A's untill you have no more applicable updates, a message to restart the computer will appear to complete the updates, click yes
+
+<img width="533" alt="Screen Shot 2023-02-01 at 11 18 25 AM" src="https://user-images.githubusercontent.com/60114072/216100334-49517ba0-ea2a-4528-ba65-f8903125ab23.png">
+
+#### Installing VMware tools on domain controller
+* Go back to the ESXi page, right click on dc1, select Guest OS, click install VMware Tools
+
+<img width="955" alt="Screen Shot 2023-02-01 at 11 20 42 AM" src="https://user-images.githubusercontent.com/60114072/216100905-894c083e-aa91-46c1-8629-ebb02136880d.png">
+* Go back to the dc1 console, click file explorer, select DVD Drive (D:) VMware tools, click on setup64 
+<img width="785" alt="Screen Shot 2023-02-01 at 11 34 12 AM" src="https://user-images.githubusercontent.com/60114072/216104556-5158ea97-4929-4976-b36a-7de0467c8ec5.png">
+
+* A VMWare tools wizard should appear, click next, select typical, select install, select finish, then you will be asked to reboot
+<img width="413" alt="Screen Shot 2023-02-01 at 11 35 47 AM" src="https://user-images.githubusercontent.com/60114072/216104940-1ce93972-f4ad-4b33-85e5-cef06e69d827.png">
+
+#### More Sysprep
+* In dc1, open powershell, run as admin
+```
+wget https://raw.githubusercontent.com/gmcyber/RangeControl/main/src/scripts/base-vms/windows/windows-prep.ps1 -Outfile windows-prep.ps1
+notepad .\windows-prep.ps1
+```
+
