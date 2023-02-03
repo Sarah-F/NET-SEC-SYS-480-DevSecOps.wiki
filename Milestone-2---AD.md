@@ -100,4 +100,31 @@ A
 wget https://raw.githubusercontent.com/gmcyber/RangeControl/main/src/scripts/base-vms/windows/windows-prep.ps1 -Outfile windows-prep.ps1
 notepad .\windows-prep.ps1
 ```
+* Edit the file to match the image below
+  * Remove the comment(#) from lines 7, 8, 9, and 10 (Don't delete the entire line, just the comment)
+  * Add a comment(#) in front of lines 14 and 15
+  * Save and exit notepad
+<img width="1005" alt="Screen Shot 2023-02-03 at 11 30 25 AM" src="https://user-images.githubusercontent.com/60114072/216656057-09ba0440-852f-4493-8fc8-dfb8b09b618e.png">
+* Go back to the powershell window
+```
+Unblock-file .\windows-prep.ps1
+Set-ExecutionPolicy RemoteSigned
+Y
+.\windows-prep.ps1
+```
+<img width="1152" alt="Screen Shot 2023-02-03 at 11 41 29 AM" src="https://user-images.githubusercontent.com/60114072/216658404-72315470-1387-4951-b91b-6563906daef9.png">
 
+* You will be prompted to enter a new password for your deployer user, do so
+* Then a box will pop up saying "another copy of this application is running", click ok
+* Now reboot the box, click on the windows symbol on the bottom left corner, click on the power symbol and click restart
+* After rebooting, you will see the SysPrep mode box, close this and reopen the windows-prep.ps1 file (open powershell, ```notepad .\windows-prep.ps1```)
+<img width="492" alt="Screen Shot 2023-02-03 at 11 46 18 AM" src="https://user-images.githubusercontent.com/60114072/216659467-b30a7f6e-11e3-44a6-99bb-4ec756b372a0.png">
+* Copy the highlighted line (line 13), and paste it in powershell, your machine will then power off
+<img width="1007" alt="Screen Shot 2023-02-03 at 11 50 57 AM" src="https://user-images.githubusercontent.com/60114072/216660523-fc121a65-23b7-4516-bbe9-0bd449e541d6.png">
+* Next we will remove the CD-ROM, and take a snapshot
+* Go back to the ESXi server page, right click on dc1, select edit settings
+  * Change CD/DVD from Datastore ISO File to Host Device, click save
+<img width="773" alt="Screen Shot 2023-02-03 at 11 58 35 AM" src="https://user-images.githubusercontent.com/60114072/216662168-4f2dd808-d7db-434e-ac04-a4c7df725aca.png">
+
+* Right click on dc1 again, click snapshot, select take snapshot
+<img width="661" alt="Screen Shot 2023-02-03 at 11 59 29 AM" src="https://user-images.githubusercontent.com/60114072/216662378-6b4c7f21-42ae-499e-8624-0544f07ecf94.png">
