@@ -191,7 +191,7 @@ Add-ADGroupMember -Identity "Domain Admins" -Members sarah-adm
 ```
 <img width="851" alt="Screen Shot 2023-02-04 at 1 18 29 PM" src="https://user-images.githubusercontent.com/60114072/216783155-63ecc9ab-8062-46df-b956-5b1f22978d60.png">
 
-### Install DNS ()
+### Install DNS
 * https://www.dell.com/support/kbdoc/en-us/000121323/how-to-install-dns-server#:~:text=1.,Enter%20to%20install%20DNS%20Server.
 * https://learn.microsoft.com/en-us/powershell/module/dnsserver/set-dnsserverprimaryzone?view=windowsserver2022-ps
 * https://learn.microsoft.com/en-us/powershell/module/dnsserver/add-dnsserverprimaryzone?view=windowsserver2022-ps
@@ -208,17 +208,19 @@ Add-DnsServerResourceRecordPtr -Name "480-fw" -ZoneName "17.0.10.in-addr.arpa" -
 Add-DnsServerResourceRecordA -Name "xubuntu-wan" -ZoneName "sarah.local" -AllowUpdateAny -IPv4Address "10.0.17.100" 
 Add-DnsServerResourceRecordPtr -Name "xubuntu-wan" -ZoneName "17.0.10.in-addr.arpa" -AllowUpdateAny -PtrDomainName "sarah.local"
 
-Add-DnsServerResourceRecordA -Name "dc1" -ZoneName "sarah.local" -AllowUpdateAny -IPv4Address "10.0.17.4" 
 Add-DnsServerResourceRecordPtr -Name "dc1" -ZoneName "17.0.10.in-addr.arpa" -AllowUpdateAny -PtrDomainName "sarah.local"
 
+Get-DnsServerResourceRecord -ZoneName sarah.local -RRType A | Format-Table
+Get-DnsServerResourceRecord -ZoneName 17.0.10.in-addr.arpa -RRType PTR | Format-Table
 ```
+<img width="786" alt="Screen Shot 2023-02-04 at 5 42 49 PM" src="https://user-images.githubusercontent.com/60114072/216792531-cbf3214b-98af-405f-bc68-85292d952d98.png">
 
-create A and PTR entries for 
-vcenter.yourname.local at 10.0.17.3
-480-fw as 10.0.17.2
-xubuntu-wan at 10.0.17.100
-dc1 (just PTR needs to be added) at 10.0.17.4
-
+### Enable Remote Desktop via Powershell
+* https://pureinfotech.com/enable-remote-desktop-powershell-windows-10/
+```
+Set-ItemProperty -Path 'HKLM:\System\CurrentControlSet\Control\Terminal Server'-name "fDenyTSConnections" -Value 0
+Enable-NetFirewallRule -DisplayGroup "Remote Desktop"
+```
 
 
 static ip 10.0.17.4
