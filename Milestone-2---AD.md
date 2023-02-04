@@ -191,7 +191,7 @@ Add-ADGroupMember -Identity "Domain Admins" -Members sarah-adm
 ```
 <img width="851" alt="Screen Shot 2023-02-04 at 1 18 29 PM" src="https://user-images.githubusercontent.com/60114072/216783155-63ecc9ab-8062-46df-b956-5b1f22978d60.png">
 
-### Install DNS
+### Install DNS ()
 * https://www.dell.com/support/kbdoc/en-us/000121323/how-to-install-dns-server#:~:text=1.,Enter%20to%20install%20DNS%20Server.
 * https://learn.microsoft.com/en-us/powershell/module/dnsserver/set-dnsserverprimaryzone?view=windowsserver2022-ps
 * https://learn.microsoft.com/en-us/powershell/module/dnsserver/add-dnsserverprimaryzone?view=windowsserver2022-ps
@@ -200,16 +200,16 @@ Add-ADGroupMember -Identity "Domain Admins" -Members sarah-adm
 Add-DnsServerPrimaryZone -NetworkID 10.0.17.0/24 -ZoneFile “10.0.17.4.in-addr.arpa.dns”
 
 Add-DnsServerResourceRecordA -Name "vcenter" -ZoneName "sarah.local" -AllowUpdateAny -IPv4Address "10.0.17.3" 
-Add-DnsServerResourceRecordPtr -Name "vcenter" -ZoneName "17.0.10.in-addr.arpa" -AllowUpdateAny
+Add-DnsServerResourceRecordPtr -Name "vcenter" -ZoneName "17.0.10.in-addr.arpa" -AllowUpdateAny -PtrDomainName "sarah.local"
 
 Add-DnsServerResourceRecordA -Name "480-fw" -ZoneName "sarah.local" -AllowUpdateAny -IPv4Address "10.0.17.2" 
-Add-DnsServerResourceRecordPtr -Name "480-fw" -ZoneName "17.0.10.in-addr.arpa" -AllowUpdateAny
+Add-DnsServerResourceRecordPtr -Name "480-fw" -ZoneName "17.0.10.in-addr.arpa" -AllowUpdateAny -PtrDomainName "sarah.local"
 
 Add-DnsServerResourceRecordA -Name "xubuntu-wan" -ZoneName "sarah.local" -AllowUpdateAny -IPv4Address "10.0.17.100" 
-Add-DnsServerResourceRecordPtr -Name "xubuntu-wan" -ZoneName "17.0.10.in-addr.arpa" -AllowUpdateAny
+Add-DnsServerResourceRecordPtr -Name "xubuntu-wan" -ZoneName "17.0.10.in-addr.arpa" -AllowUpdateAny -PtrDomainName "sarah.local"
 
 Add-DnsServerResourceRecordA -Name "dc1" -ZoneName "sarah.local" -AllowUpdateAny -IPv4Address "10.0.17.4" 
-Add-DnsServerResourceRecordPtr -Name "dc1" -ZoneName "17.0.10.in-addr.arpa" -AllowUpdateAny
+Add-DnsServerResourceRecordPtr -Name "dc1" -ZoneName "17.0.10.in-addr.arpa" -AllowUpdateAny -PtrDomainName "sarah.local"
 
 ```
 
