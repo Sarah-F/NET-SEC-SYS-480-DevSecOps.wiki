@@ -1,5 +1,6 @@
 # Milestone 2 - AD
 
+# Syspreping your box
 ## Download windows server core 2019 iso
 * Open cmd prompt and ssh into ESXi serve, then cd into the isos folder
 ```
@@ -128,3 +129,115 @@ Y
 
 * Right click on dc1 again, click snapshot, select take snapshot
 <img width="661" alt="Screen Shot 2023-02-03 at 11 59 29 AM" src="https://user-images.githubusercontent.com/60114072/216662378-6b4c7f21-42ae-499e-8624-0544f07ecf94.png">
+
+* Name your snapshot Base-dc1 and click take snapshot
+<img width="507" alt="Screen Shot 2023-02-03 at 12 02 05 PM" src="https://user-images.githubusercontent.com/60114072/216662961-e435b2c9-ba49-4a7e-9ad1-6baa7b3669c9.png">
+
+# Installing the domain controller
+
+## Editing dc1 configs
+* Change the segment to 480-WAN give it an ip of 10.0.17.4/24 and a hostname of dc1, you will want DNS and Gateway pointing to vyos:10.0.17.2 initially.
+* Go back to the ESXi server page, right click on dc1, select edit settings. Change Network Adapter 1 from VM Network to 480-WAN-PortGroup, click save
+<img width="799" alt="Screen Shot 2023-02-04 at 11 39 00 AM" src="https://user-images.githubusercontent.com/60114072/216779116-8b0d55bb-f88b-4054-a32a-5372529e52d7.png">
+* Open the dc1 vm, you will be asked to change the administrator password, do so
+https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.management/rename-computer?view=powershell-7.3
+https://www.faqforge.com/powershell/how-to-change-your-ip-address-in-windows-using-powershell/
+https://learn.microsoft.com/en-us/powershell/module/nettcpip/set-netipaddress?view=windowsserver2022-ps
+https://sid-500.com/2021/05/19/configure-nework-configuration-ip-address-dns-default-gateway-with-powershell/
+
+* Log into deployer user
+* Open powershell, run as administrator
+### To change hostname
+```
+Rename-Computer -NewName "dc1" -DomainCredential Domain01\deployer -Restart
+```
+* Reopen powershell, run as administrator, run hostname to check if it has changed
+```
+hostname
+```
+<img width="245" alt="Screen Shot 2023-02-04 at 12 19 45 PM" src="https://user-images.githubusercontent.com/60114072/216780778-1791a5c4-1eb2-49fd-84ff-0d37e1a7c995.png">
+
+### To reset ip address
+```
+Get-NetIPConfiguration 
+```
+* Make note of the interface index
+<img width="474" alt="Screen Shot 2023-02-04 at 12 22 48 PM" src="https://user-images.githubusercontent.com/60114072/216780917-7d4e5628-2a28-4993-b5f5-0f65738f8d02.png">
+
+```
+New-NetIPAddress -InterfaceIndex 13 -IPAddress 10.0.17.4 -PrefixLength 24 -DefaultGateway 10.0.17.2
+Set-DnsClientServerAddress -InterfaceIndex 13 -ServerAddresses 10.0.17.2
+Get-NetIPConfiguration
+```
+<img width="494" alt="Screen Shot 2023-02-04 at 12 26 46 PM" src="https://user-images.githubusercontent.com/60114072/216781066-acf2ba7c-a79b-469f-9ee5-c6c47b4d336c.png">
+
+### Install ADDS (Active Directory Domain Service)
+* https://www.dell.com/support/kbdoc/en-us/000121955/installing-active-directory-domain-services-and-promoting-the-server-to-a-domain-controller
+* https://learn.microsoft.com/en-us/powershell/module/activedirectory/new-aduser?view=windowsserver2022-ps
+* https://techexpert.tips/powershell/powershell-create-domain-user-account/
+```
+Add-WindowsFeature AD-Domain-Services
+Install-ADDSForest -DomainName sarah.local -InstallDNS
+```
+* You will be prompted to enter your password, do so, then press A, your vm will then restart and when you are returned to the log in page, you should see your name infront of the deployer user
+<img width="488" alt="Screen Shot 2023-02-04 at 1 02 21 PM" src="https://user-images.githubusercontent.com/60114072/216782568-3a84afdd-2d71-47ff-86c1-75a18aff6d07.png">
+
+* To Add a domain admin user
+* Log into deployer user
+* Open powershell, run as administrator
+```
+New-ADUser -Name sarah-adm -AccountPassword(Read-Host -AsSecureString "InputPassword") | Enable-ADAccount
+Add-ADGroupMember -Identity "Domain Admins" -Members sarah-adm
+```
+<img width="851" alt="Screen Shot 2023-02-04 at 1 18 29 PM" src="https://user-images.githubusercontent.com/60114072/216783155-63ecc9ab-8062-46df-b956-5b1f22978d60.png">
+
+### Install DNS
+* https://www.dell.com/support/kbdoc/en-us/000121323/how-to-install-dns-server#:~:text=1.,Enter%20to%20install%20DNS%20Server.
+* https://learn.microsoft.com/en-us/powershell/module/dnsserver/set-dnsserverprimaryzone?view=windowsserver2022-ps
+* https://learn.microsoft.com/en-us/powershell/module/dnsserver/add-dnsserverprimaryzone?view=windowsserver2022-ps
+* https://learn.microsoft.com/en-us/powershell/module/dnsserver/add-dnsserverresourcerecordptr?view=windowsserver2022-ps
+```
+Add-DnsServerPrimaryZone -NetworkID 10.0.17.0/24 -ZoneFile “10.0.17.4.in-addr.arpa.dns”
+
+Add-DnsServerResourceRecordA -Name "vcenter" -ZoneName "sarah.local" -AllowUpdateAny -IPv4Address "10.0.17.3" 
+Add-DnsServerResourceRecordPtr -Name "vcenter" -ZoneName "17.0.10.in-addr.arpa" -AllowUpdateAny
+
+Add-DnsServerResourceRecordA -Name "480-fw" -ZoneName "sarah.local" -AllowUpdateAny -IPv4Address "10.0.17.2" 
+Add-DnsServerResourceRecordPtr -Name "480-fw" -ZoneName "17.0.10.in-addr.arpa" -AllowUpdateAny
+
+Add-DnsServerResourceRecordA -Name "xubuntu-wan" -ZoneName "sarah.local" -AllowUpdateAny -IPv4Address "10.0.17.100" 
+Add-DnsServerResourceRecordPtr -Name "xubuntu-wan" -ZoneName "17.0.10.in-addr.arpa" -AllowUpdateAny
+
+Add-DnsServerResourceRecordA -Name "dc1" -ZoneName "sarah.local" -AllowUpdateAny -IPv4Address "10.0.17.4" 
+Add-DnsServerResourceRecordPtr -Name "dc1" -ZoneName "17.0.10.in-addr.arpa" -AllowUpdateAny
+
+```
+
+create A and PTR entries for 
+vcenter.yourname.local at 10.0.17.3
+480-fw as 10.0.17.2
+xubuntu-wan at 10.0.17.100
+dc1 (just PTR needs to be added) at 10.0.17.4
+
+
+
+static ip 10.0.17.4
+gateway and dns 10.0.17.2
+hostname dc1
+subnet 255.255.255.255
+
+Demo:
+ssh into dc1
+hostname 
+ipconfig
+ping champlain.edu
+
+
+Create active directory domain via powershell
+install dns
+create dhcp scope (from 101-150)
+Make sure router points to 10.0.17.2
+dns server= 10.0.17.4
+make sure you are a named domain administrator
+make sure you are apart of the domain administrators group and enterprise admin group
+make sure domain controllers have a and ptr records
