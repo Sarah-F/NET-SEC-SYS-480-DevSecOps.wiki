@@ -215,11 +215,35 @@ Get-DnsServerResourceRecord -ZoneName 17.0.10.in-addr.arpa -RRType PTR | Format-
 ```
 <img width="786" alt="Screen Shot 2023-02-04 at 5 42 49 PM" src="https://user-images.githubusercontent.com/60114072/216792531-cbf3214b-98af-405f-bc68-85292d952d98.png">
 
+```
+Add-DnsServerForwarder -IPAddress 8.8.8.8 -PassThru
+Test-DnsServer -IPAddress 10.0.17.4 -ZoneName "sarah.local"
+```
+<img width="600" alt="Screen Shot 2023-02-04 at 5 57 10 PM" src="https://user-images.githubusercontent.com/60114072/216792993-1a18a98c-3313-4d2b-9536-ed146469a5bc.png">
+
+
 ### Enable Remote Desktop via Powershell
 * https://pureinfotech.com/enable-remote-desktop-powershell-windows-10/
 ```
 Set-ItemProperty -Path 'HKLM:\System\CurrentControlSet\Control\Terminal Server'-name "fDenyTSConnections" -Value 0
 Enable-NetFirewallRule -DisplayGroup "Remote Desktop"
+```
+
+### Install DHCP Services
+* https://malwaremily.medium.com/install-ad-ds-dns-and-dhcp-using-powershell-on-windows-server-2016-ac331e5988a7
+```
+Install-WindowsFeature DHCP -IncludeManagementTools
+netsh dhcp add securitygroups
+Restart-Service dhcpserver
+Add-DHCPServerv4Scope -Name “Scope” -StartRange 10.0.17.101 -EndRange 10.0.17.150 -SubnetMask 255.255.255.0 -State Active
+Set-DHCPServerv4OptionValue -ScopeID 10.0.17.0 -DnsDomain sarah.local -DnsServer 10.0.17.4 -Router 10.0.17.2
+Add-DhcpServerInDC -DnsName sarah.local -IpAddress 10.0.17.4
+Get-DhcpServerv4Scope
+Get-DhcpServerInDC
+Restart-Service dhcpserver
+ipconfig /release
+ipconfig /renew
+
 ```
 
 
