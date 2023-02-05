@@ -244,3 +244,27 @@ Get-DhcpServerInDC
 Restart-Service dhcpserver
 ```
 <img width="751" alt="Screen Shot 2023-02-05 at 1 03 41 PM" src="https://user-images.githubusercontent.com/60114072/216836845-59b178de-67eb-4235-a4e5-250bbb4a93d1.png">
+
+
+# Demo Video Commands
+* On dc1, deployer user
+ssh into dc1
+```
+hostname
+ipconfig
+ping champlain.edu
+```
+* on xubuntu-wan
+```
+ip a
+nslookup sarah.local -----
+ping -c 1 480-fw -----
+nslookup 10.0.17.3 -----
+nslookup dc1 ------
+
+ssh sarah-adm@sarah@dc1-----
+whoami
+Get-DnsServerResourceRecord -ZoneName sarah.local -RRType A | Format-Table
+Get-DnsServerResourceRecord -ZoneName 17.0.10.in-addr.arpa -RRType PTR | Format-Table
+Get-DhcpServerv4Scope
+```
