@@ -230,6 +230,7 @@ Enable-NetFirewallRule -DisplayGroup "Remote Desktop"
 ```
 
 ### Install DHCP Services
+* Switch from deployer user to Administrator user account to install DHCP
 * https://malwaremily.medium.com/install-ad-ds-dns-and-dhcp-using-powershell-on-windows-server-2016-ac331e5988a7
 ```
 Install-WindowsFeature DHCP -IncludeManagementTools
@@ -237,33 +238,9 @@ netsh dhcp add securitygroups
 Restart-Service dhcpserver
 Add-DHCPServerv4Scope -Name “Scope” -StartRange 10.0.17.101 -EndRange 10.0.17.150 -SubnetMask 255.255.255.0 -State Active
 Set-DHCPServerv4OptionValue -ScopeID 10.0.17.0 -DnsDomain sarah.local -DnsServer 10.0.17.4 -Router 10.0.17.2
-Add-DhcpServerInDC -DnsName sarah.local -IpAddress 10.0.17.4
+Add-DhcpServerInDC -DnsName sarah.local -IPAddress 10.0.17.4
 Get-DhcpServerv4Scope
 Get-DhcpServerInDC
 Restart-Service dhcpserver
-ipconfig /release
-ipconfig /renew
-
 ```
-
-
-static ip 10.0.17.4
-gateway and dns 10.0.17.2
-hostname dc1
-subnet 255.255.255.255
-
-Demo:
-ssh into dc1
-hostname 
-ipconfig
-ping champlain.edu
-
-
-Create active directory domain via powershell
-install dns
-create dhcp scope (from 101-150)
-Make sure router points to 10.0.17.2
-dns server= 10.0.17.4
-make sure you are a named domain administrator
-make sure you are apart of the domain administrators group and enterprise admin group
-make sure domain controllers have a and ptr records
+<img width="751" alt="Screen Shot 2023-02-05 at 1 03 41 PM" src="https://user-images.githubusercontent.com/60114072/216836845-59b178de-67eb-4235-a4e5-250bbb4a93d1.png">
