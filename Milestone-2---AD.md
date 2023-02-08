@@ -262,9 +262,9 @@ Restart-Service dhcpserver
 <img width="411" alt="Screen Shot 2023-02-07 at 10 28 10 PM" src="https://user-images.githubusercontent.com/60114072/217421765-085bf767-d4a0-45fb-8e05-d12a2dedcf88.png">
 
 # Demo Video Commands
-* On dc1, deployer user
-ssh into dc1
+* On xubuntu-wan, ssh into deployer user on dc1
 ```
+ssh deployer@dc1
 hostname
 ipconfig
 ping champlain.edu
