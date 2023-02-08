@@ -106,6 +106,7 @@ notepad .\windows-prep.ps1
   * Add a comment(#) in front of lines 14 and 15
   * Save and exit notepad
 <img width="1005" alt="Screen Shot 2023-02-03 at 11 30 25 AM" src="https://user-images.githubusercontent.com/60114072/216656057-09ba0440-852f-4493-8fc8-dfb8b09b618e.png">
+
 * Go back to the powershell window
 ```
 Unblock-file .\windows-prep.ps1
@@ -120,8 +121,10 @@ Y
 * Now reboot the box, click on the windows symbol on the bottom left corner, click on the power symbol and click restart
 * After rebooting, you will see the SysPrep mode box, close this and reopen the windows-prep.ps1 file (open powershell, ```notepad .\windows-prep.ps1```)
 <img width="492" alt="Screen Shot 2023-02-03 at 11 46 18 AM" src="https://user-images.githubusercontent.com/60114072/216659467-b30a7f6e-11e3-44a6-99bb-4ec756b372a0.png">
+
 * Copy the highlighted line (line 13), and paste it in powershell, your machine will then power off
 <img width="1007" alt="Screen Shot 2023-02-03 at 11 50 57 AM" src="https://user-images.githubusercontent.com/60114072/216660523-fc121a65-23b7-4516-bbe9-0bd449e541d6.png">
+
 * Next we will remove the CD-ROM, and take a snapshot
 * Go back to the ESXi server page, right click on dc1, select edit settings
   * Change CD/DVD from Datastore ISO File to Host Device, click save
@@ -139,6 +142,7 @@ Y
 * Change the segment to 480-WAN give it an ip of 10.0.17.4/24 and a hostname of dc1, you will want DNS and Gateway pointing to vyos:10.0.17.2 initially.
 * Go back to the ESXi server page, right click on dc1, select edit settings. Change Network Adapter 1 from VM Network to 480-WAN-PortGroup, click save
 <img width="799" alt="Screen Shot 2023-02-04 at 11 39 00 AM" src="https://user-images.githubusercontent.com/60114072/216779116-8b0d55bb-f88b-4054-a32a-5372529e52d7.png">
+
 * Open the dc1 vm, you will be asked to change the administrator password, do so
 https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.management/rename-computer?view=powershell-7.3
 https://www.faqforge.com/powershell/how-to-change-your-ip-address-in-windows-using-powershell/
@@ -220,7 +224,6 @@ Add-DnsServerForwarder -IPAddress 8.8.8.8 -PassThru
 Test-DnsServer -IPAddress 10.0.17.4 -ZoneName "sarah.local"
 ```
 <img width="600" alt="Screen Shot 2023-02-04 at 5 57 10 PM" src="https://user-images.githubusercontent.com/60114072/216792993-1a18a98c-3313-4d2b-9536-ed146469a5bc.png">
-
 
 ### Enable Remote Desktop via Powershell
 * https://pureinfotech.com/enable-remote-desktop-powershell-windows-10/
