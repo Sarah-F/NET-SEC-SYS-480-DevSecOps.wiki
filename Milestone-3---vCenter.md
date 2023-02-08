@@ -1,5 +1,7 @@
 # Milestone 3 - vCenter
 
+* NOTE FOR NEXT TIME: I set up vsphere with an IP rather than the hostname, this could create future problems if we need to change the IP address., next time make vsphere accessible via https://vcenter.sarah.local
+
 ## Installing vcenter on xubuntu-wan
 * Goto the ESXi server page, right click on xubuntu-wan, select edit settings, go to the CD/DVD Drive tab and select Datastore ISO file to Host device, and put it on the vCenter iso, make sure to click the connect check box
 <img width="719" alt="Screen Shot 2023-02-05 at 2 00 44 PM" src="https://user-images.githubusercontent.com/60114072/216839314-8070cc00-6ce9-4987-b301-186b168d816b.png">
@@ -113,4 +115,3 @@ cd /media/user3/VMWare VCSA/vcsa-ui-installer/lin64
 
 Milestone 3: Screenshot
 <img width="1239" alt="Screen Shot 2023-02-07 at 11 11 19 PM" src="https://user-images.githubusercontent.com/60114072/217431499-44735de5-cc26-40a5-a136-ec1ee0372f66.png">
-
