@@ -62,6 +62,7 @@ netstat -ano | findstr 636
 ![image](https://user-images.githubusercontent.com/60114072/217591105-62212bb2-6e0d-406c-a159-7806e45e7939.png)
 
 ### Grabbing the domain controller
+* Reboot dc1
 * open a terminal window on xubuntu-wan
 ```
 openssl s_client -connect dc1.sarah.local:636 -showcerts </dev/null 2>/dev/null | openssl x509 > cert.pem
