@@ -75,6 +75,7 @@ openssl s_client -connect dc1.sarah.local:636 -showcerts </dev/null 2>/dev/null 
 
 ##### To re-add AD CS
 * In Server Manager, click manage, select add roles and features, in the server roles section of the wizard click Active Directory Certificate Services, go through the wizard
+* Reboot after removing AD CS
 * In the menu bar of the Server Manager, click the new AD CS tab, click on the flag in the righthand corner, and click Configure Active Directory Certificate Services
 ![image](https://user-images.githubusercontent.com/60114072/217602692-a27f09d7-6276-45eb-9c33-241e28559ddd.png)
 
