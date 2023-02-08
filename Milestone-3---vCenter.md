@@ -3,7 +3,7 @@
 * NOTE FOR NEXT TIME: I set up vsphere with an IP rather than the hostname, this could create future problems if we need to change the IP address., next time make vsphere accessible via https://vcenter.sarah.local
 
 * To Change the hostname
-* go to https://10.0.17.3:5380
+* go to https://10.0.17.3:5480
 * Go to networking
 ![image](https://user-images.githubusercontent.com/60114072/217573565-058c113c-5256-4bba-9cfd-111abc800a40.png)
 * Click edit network settings
