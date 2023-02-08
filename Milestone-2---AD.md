@@ -264,6 +264,15 @@ Restart-Service dhcpserver
 <img width="756" alt="Screen Shot 2023-02-07 at 10 00 35 PM" src="https://user-images.githubusercontent.com/60114072/217417755-626e0df4-08ab-47fb-84cb-c1ca934a77bb.png">
 <img width="411" alt="Screen Shot 2023-02-07 at 10 28 10 PM" src="https://user-images.githubusercontent.com/60114072/217421765-085bf767-d4a0-45fb-8e05-d12a2dedcf88.png">
 
+* Fixing DNS
+* In dc1, open server manager, click on DNS, right click on dc1, click DNS manager, go to reverse lookup zones and delete all 4 PTR records, then go to forward lookup zones, click on the A records highlighted below and click the check box next to update associated PTR records, and click apply
+![image](https://user-images.githubusercontent.com/60114072/217550472-7cc58c3b-ff65-40d2-a43f-4115a6802d52.png)
+* Your new PTR record should look like these
+![image](https://user-images.githubusercontent.com/60114072/217550776-459fe32b-9c0c-4a9e-a960-b2757f849433.png)
+
+
+
+
 # Demo Video Commands
 * On xubuntu-wan, ssh into deployer user on dc1
 ```
@@ -277,7 +286,7 @@ ping champlain.edu
 ip a
 nslookup sarah.local
 ping -c 1 480-fw
-nslookup 10.0.17.3 ----- nslookup vcenter.sarah.local
+nslookup 10.0.17.3
 nslookup dc1
 
 ssh sarah-adm@sarah@dc1
