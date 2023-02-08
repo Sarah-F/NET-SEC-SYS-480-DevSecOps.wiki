@@ -31,6 +31,38 @@ netstat -ano | findstr 636
 
 * In Administration, scroll down to Single Sign On, select configuration, and click Active Directory Domain
 ![image](https://user-images.githubusercontent.com/60114072/217570431-82be9b2f-25f8-489a-92d6-7ac4a2e76b7b.png)
-* Then click Join AD, enter the information in the image below, click join
-![image](https://user-images.githubusercontent.com/60114072/217571033-c8426f1b-3428-4a10-a5f4-79abc73703a3.png)
 
+* Then click Join AD, enter the information in the image below, click join
+![image](https://user-images.githubusercontent.com/60114072/217578340-202e4afb-70ec-48e3-bcbe-60a4bdf484ee.png)
+
+* To reboot vcenter without pressing the power button, go to the https://vcenter.sarah.local:5480, this is the vcenter management/settings page, click actions, click reboot
+![image](https://user-images.githubusercontent.com/60114072/217585737-24644544-b195-47fe-8798-60a0d6d60837.png)
+* The reboot should take a while, so move on to the next step while you wait
+* After reboot, your vcenter Active Directory Domain Page should look like the image below
+![image](https://user-images.githubusercontent.com/60114072/217592945-c0706867-41ad-4f27-aabf-d9aefbd209bc.png)
+
+
+* Go back to dc1, go to server manager
+* Click on AD DS, right click on dc1, and select Active Directory Users and Computers, right click sarah.local, click new, click Organizational Unit, name the OU "480", click ok
+![image](https://user-images.githubusercontent.com/60114072/217588560-c87b0acb-8975-45df-b77f-4c74a7807aae.png)
+![image](https://user-images.githubusercontent.com/60114072/217588896-76c5f436-5839-44ec-9f73-1b1fbdc84c41.png)
+
+* Right click on 480 (the new OU), click new, click organizational unit (again), name it Accounts, click ok
+![image](https://user-images.githubusercontent.com/60114072/217589298-100f368f-ddf6-452f-8e9e-e6054620aefb.png)
+
+* Right click on accounts (the new sub-OU), click new, click organizational unit (again), name it ServiceAccounts, click ok
+![image](https://user-images.githubusercontent.com/60114072/217589532-53e9c429-43a8-4b92-8d9b-2505cda62641.png)
+
+* Right click on ServiceAccounts (the new sub-sub-OU), click new, click user, configure it to look like the image below
+![image](https://user-images.githubusercontent.com/60114072/217589777-d2e14906-d354-4ff6-9fc0-4b8fea52ea1f.png)
+![image](https://user-images.githubusercontent.com/60114072/217590186-bc300e02-8d5f-4ee4-b6dd-4ece46ce67e2.png)
+![image](https://user-images.githubusercontent.com/60114072/217590361-34ff5949-fa66-4308-892d-dda263161390.png)
+
+* Right click on vcenterldap, click properties, in description type "ldap binding for vcenter active directory sso", click apply, click ok
+![image](https://user-images.githubusercontent.com/60114072/217591105-62212bb2-6e0d-406c-a159-7806e45e7939.png)
+
+### Grabbing the domain controller
+* open a terminal window on xubuntu-wan
+```
+openssl s_client -connect dc1.sarah.local:636 -showcerts </dev/null 2>/dev/null | openssl x509 > cert.pem
+```
