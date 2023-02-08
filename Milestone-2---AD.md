@@ -270,7 +270,7 @@ Restart-Service dhcpserver
 * Your new PTR record should look like these
 ![image](https://user-images.githubusercontent.com/60114072/217550776-459fe32b-9c0c-4a9e-a960-b2757f849433.png)
 
-
+* Also in server manager, click on the flag in the right hand corner and take care of all issues there, in my case I needed to complete the dhcp installation
 
 
 # Demo Video Commands
