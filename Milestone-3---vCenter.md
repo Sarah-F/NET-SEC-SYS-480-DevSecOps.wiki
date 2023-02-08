@@ -113,3 +113,5 @@ cd /media/user3/VMWare VCSA/vcsa-ui-installer/lin64
 
 Milestone 3: Screenshot
 <img width="961" alt="Screen Shot 2023-02-05 at 4 45 26 PM" src="https://user-images.githubusercontent.com/60114072/216847831-2eec9475-4d06-49ec-9e4d-da31c252cd8c.png">
+<img width="1239" alt="Screen Shot 2023-02-07 at 11 11 19 PM" src="https://user-images.githubusercontent.com/60114072/217431499-44735de5-cc26-40a5-a136-ec1ee0372f66.png">
+
