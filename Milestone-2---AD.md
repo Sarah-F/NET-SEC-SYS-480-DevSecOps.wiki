@@ -273,7 +273,7 @@ ping champlain.edu
 ```
 ip a
 nslookup sarah.local
-ping -c 1 480-fw -----
+ping -c 1 480-fw
 nslookup 10.0.17.3 ----- nslookup vcenter.sarah.local
 nslookup dc1
 
