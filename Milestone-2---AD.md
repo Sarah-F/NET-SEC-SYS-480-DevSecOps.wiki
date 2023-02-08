@@ -245,7 +245,7 @@ Restart-Service dhcpserver
 ```
 <img width="751" alt="Screen Shot 2023-02-05 at 1 03 41 PM" src="https://user-images.githubusercontent.com/60114072/216836845-59b178de-67eb-4235-a4e5-250bbb4a93d1.png">
 
-Troubleshooting to get Demo video to work
+## Troubleshooting to get Demo video to work
 * Open xubuntu wan, edit wired connection, edit DNS server and search domains to match image
 <img width="595" alt="Screen Shot 2023-02-07 at 1 21 50 PM" src="https://user-images.githubusercontent.com/60114072/217332279-5e74f8c2-8ad2-4fd7-9b9f-fbaf9dafae14.png">
 
@@ -256,10 +256,10 @@ Troubleshooting to get Demo video to work
 * on dc1
 * In an attempt to fix that, I opened server manager, clicked add roles and features, and on features, I clicked the check box next to AD DS Tools
 <img width="798" alt="Screen Shot 2023-02-07 at 1 32 00 PM" src="https://user-images.githubusercontent.com/60114072/217334464-591e1380-30e9-4a8d-9aeb-aa722f4b73df.png">
-* To create the enterprise user, I clicked on AD DS, right clicked on dc1, and selected ```Active Directory Users and Computers```, right click sarah.local, select users, right click on sarah-adm, select add to group, add sarah-adm to Enterprise Admins
 
+* To create the enterprise user, I clicked on AD DS, right clicked on dc1, and selected ```Active Directory Users and Computers```, right click sarah.local, select users, right click on sarah-adm, select add to group, add sarah-adm to Enterprise Admins, after creating the account, click on sarah-adm go to properties, and click the check box next to unlock account, then scroll down in the account options box and unclick account is disabled, click apply 
 <img width="756" alt="Screen Shot 2023-02-07 at 10 00 35 PM" src="https://user-images.githubusercontent.com/60114072/217417755-626e0df4-08ab-47fb-84cb-c1ca934a77bb.png">
-
+<img width="411" alt="Screen Shot 2023-02-07 at 10 28 10 PM" src="https://user-images.githubusercontent.com/60114072/217421765-085bf767-d4a0-45fb-8e05-d12a2dedcf88.png">
 
 # Demo Video Commands
 * On dc1, deployer user
@@ -277,7 +277,7 @@ ping -c 1 480-fw
 nslookup 10.0.17.3 ----- nslookup vcenter.sarah.local
 nslookup dc1
 
-ssh sarah-adm@sarah@dc1-----
+ssh sarah-adm@sarah@dc1
 whoami
 Get-DnsServerResourceRecord -ZoneName sarah.local -RRType A | Format-Table
 Get-DnsServerResourceRecord -ZoneName 17.0.10.in-addr.arpa -RRType PTR | Format-Table
