@@ -256,6 +256,9 @@ Troubleshooting to get Demo video to work
 * on dc1
 * In an attempt to fix that, I opened server manager, clicked add roles and features, and on features, I clicked the check box next to AD DS Tools
 <img width="798" alt="Screen Shot 2023-02-07 at 1 32 00 PM" src="https://user-images.githubusercontent.com/60114072/217334464-591e1380-30e9-4a8d-9aeb-aa722f4b73df.png">
+* To create the enterprise user, I clicked on AD DS, right clicked on dc1, and selected ```Active Directory Users and Computers```, right click sarah.local, select users, right click on sarah-adm, select add to group, add sarah-adm to Enterprise Admins
+
+<img width="756" alt="Screen Shot 2023-02-07 at 10 00 35 PM" src="https://user-images.githubusercontent.com/60114072/217417755-626e0df4-08ab-47fb-84cb-c1ca934a77bb.png">
 
 
 # Demo Video Commands
