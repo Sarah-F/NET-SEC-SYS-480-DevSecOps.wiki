@@ -67,3 +67,28 @@ netstat -ano | findstr 636
 ```
 openssl s_client -connect dc1.sarah.local:636 -showcerts </dev/null 2>/dev/null | openssl x509 > cert.pem
 ```
+* That didn't work, I tried removing the certificate authority and rerunning the Adcs commands, but was unsuccessful, so I removed the new certificate I made and created a new one via the GUI (Server Manager)
+
+##### To Remove AD CS
+* In Server Manager, click manage, select remove roles and features, in the server roles section of the wizard click/remove Active Directory Certificate Services, go through the wizard
+![image](https://user-images.githubusercontent.com/60114072/217601207-8ffb6240-c2d3-4c60-88bf-0c62d707eafc.png)
+
+##### To re-add AD CS
+* In Server Manager, click manage, select add roles and features, in the server roles section of the wizard click Active Directory Certificate Services, go through the wizard
+* In the menu bar of the Server Manager, click the new AD CS tab, click on the flag in the righthand corner, and click Configure Active Directory Certificate Services
+![image](https://user-images.githubusercontent.com/60114072/217602692-a27f09d7-6276-45eb-9c33-241e28559ddd.png)
+
+* Wizard Setup
+![image](https://user-images.githubusercontent.com/60114072/217602892-2b6e3864-dd9f-4e6b-b7d8-a9ef8951a376.png)
+![image](https://user-images.githubusercontent.com/60114072/217602945-671ea358-cf2d-4185-b353-b37e4c8c13de.png)
+![image](https://user-images.githubusercontent.com/60114072/217602977-a763b493-4184-43b3-922f-302d736e2449.png)
+![image](https://user-images.githubusercontent.com/60114072/217603068-3c77f047-c421-4979-b87e-58e2ef0a55bb.png)
+![image](https://user-images.githubusercontent.com/60114072/217603108-8ec57389-9168-40f9-ac71-4855d79b95f5.png)
+![image](https://user-images.githubusercontent.com/60114072/217603203-c2b01080-618d-41ec-a98a-b508d87ad9be.png)
+![image](https://user-images.githubusercontent.com/60114072/217603246-6e7604d5-0d7c-4339-802a-832def23a8fe.png)
+![image](https://user-images.githubusercontent.com/60114072/217603305-81d2d02e-77a7-44d1-aee9-bdb0bd919bd4.png)
+![image](https://user-images.githubusercontent.com/60114072/217603376-eb3fb2f0-6773-4e0c-91d8-d68a35d8c9af.png)
+
+* Click on AD CS, right click on dc1 and select certificate authority, you can see the certificate you just made
+![image](https://user-images.githubusercontent.com/60114072/217603546-a57eb576-7a96-4b28-8c0b-b7e908db0fa6.png)
+
