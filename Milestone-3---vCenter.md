@@ -2,6 +2,15 @@
 
 * NOTE FOR NEXT TIME: I set up vsphere with an IP rather than the hostname, this could create future problems if we need to change the IP address., next time make vsphere accessible via https://vcenter.sarah.local
 
+* To Change the hostname
+* go to https://10.0.17.3:5380
+* Go to networking
+![image](https://user-images.githubusercontent.com/60114072/217573565-058c113c-5256-4bba-9cfd-111abc800a40.png)
+* Click edit network settings
+![image](https://user-images.githubusercontent.com/60114072/217574136-98dbfafb-b594-44f9-bd43-369f11816094.png)
+* Proof hostname changed:
+![image](https://user-images.githubusercontent.com/60114072/217577816-f65152dc-63b7-47ad-ab93-d4e13e06dbac.png)
+
 ## Installing vcenter on xubuntu-wan
 * Goto the ESXi server page, right click on xubuntu-wan, select edit settings, go to the CD/DVD Drive tab and select Datastore ISO file to Host device, and put it on the vCenter iso, make sure to click the connect check box
 <img width="719" alt="Screen Shot 2023-02-05 at 2 00 44 PM" src="https://user-images.githubusercontent.com/60114072/216839314-8070cc00-6ce9-4987-b301-186b168d816b.png">
