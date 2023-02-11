@@ -1,5 +1,6 @@
 # Milestone 4 - VCenter AD Integration, PowerCLI and Linked Clones
 
+# Milestone 4.1 Active Directory LDAPs SSO Provider
 ## Get LDAPS running on dc1
 * how to create an enterprise certificate authority 
 * https://learn.microsoft.com/en-us/powershell/module/adcsdeployment/install-adcscertificationauthority?view=windowsserver2022-ps
@@ -122,5 +123,54 @@ cat cert.pem
 * On xubuntu-wan, in vsphere, go back to the main page, click  on the menu button in the top-left-hand corner, click administration
 * In Administration, scroll down to Single Sign On, select configuration, and click Identity Source, click add
   * Identity Source Type: Active Directory over LDAP
-
+* Make sure the settings match the images below, click add
 <img width="841" alt="Screen Shot 2023-02-11 at 4 46 39 PM" src="https://user-images.githubusercontent.com/60114072/218282479-cac5c036-b84e-4256-8338-2225beb4f8a9.png">
+<img width="838" alt="Screen Shot 2023-02-11 at 4 47 31 PM" src="https://user-images.githubusercontent.com/60114072/218282495-4564502b-f861-4cfa-9fdf-8fe6d49809a8.png">
+
+* (To add the user we just made to the Administrators group) In the Administration menu, under Single Sign On, select Users and Groups
+<img width="579" alt="Screen Shot 2023-02-11 at 4 49 42 PM" src="https://user-images.githubusercontent.com/60114072/218282562-ac92ecd2-2e08-4901-9d9d-3a4361efa0d1.png">
+* In the Users and Groups page, select groups, select Administrators, click add members 
+  * In Add Members, click add members, and click sarah.local, click save
+<img width="846" alt="Screen Shot 2023-02-11 at 4 52 15 PM" src="https://user-images.githubusercontent.com/60114072/218282673-c60cb838-0a18-4e9b-babc-00490cb63e83.png">
+
+* This didn't work for me, so im moving on for now
+/// * Log out and log back into vsphere (https://vcenter.sarah.local) with your new user
+
+# Milestone 4.2 Powershell, PowerCLI and Our First Clone
+
+* https://greenmountaincyber.com/docs/topics/vmware/powercli/xubuntu-dependencies
+
+## Xubuntu dependencies for powercli and ansible
+* In xubuntu-wan, open command prompt
+### Ansible Dependencies
+```
+sudo apt install sshpass python3-paramiko git
+sudo apt-add-repository ppa:ansible/ansible
+sudo apt update
+sudo apt install ansible
+ansible --version
+
+cat >> ~/.ansible.cfg << EOF                                                               
+[defaults]
+host_key_checking = false
+EOF
+```
+### PowerCLI Dependencies
+#### Powershell Snap
+```
+sudo snap install powershell --classic
+pwsh
+Write-Host $PSVersionTable
+```
+#### PowerCLI Libraries
+```
+Install-Module VMware.PowerCLI -Scope CurrentUser
+Get-Module VMware.PowerCLI -ListAvailable
+Set-PowerCLIConfiguration -InvalidCertificateAction Ignore
+Set-PowerCLIConfiguration -Scope User -ParticipateInCEIP $false
+```
+
+
+
+# Milestone 4.3 Ubuntu Server Base VM and Linked Clone
+
