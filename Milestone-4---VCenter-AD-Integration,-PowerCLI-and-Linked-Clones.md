@@ -68,6 +68,9 @@ netstat -ano | findstr 636
 openssl s_client -connect dc1.sarah.local:636 -showcerts </dev/null 2>/dev/null | openssl x509 > cert.pem
 ```
 * That didn't work, I tried removing the certificate authority and rerunning the Adcs commands, but was unsuccessful, so I removed the new certificate I made and created a new one via the GUI (Server Manager)
+* The image below is the error I got when running the openssl command
+<img width="576" alt="Screen Shot 2023-02-11 at 4 02 47 PM" src="https://user-images.githubusercontent.com/60114072/218281071-3af6c228-7ca5-4a5f-a3bf-d902d8fcaf3e.png">
+
 
 ##### To Remove AD CS
 * In Server Manager, click manage, select remove roles and features, in the server roles section of the wizard click/remove Active Directory Certificate Services, go through the wizard
@@ -93,3 +96,31 @@ openssl s_client -connect dc1.sarah.local:636 -showcerts </dev/null 2>/dev/null 
 * Click on AD CS, right click on dc1 and select certificate authority, you can see the certificate you just made
 ![image](https://user-images.githubusercontent.com/60114072/217603546-a57eb576-7a96-4b28-8c0b-b7e908db0fa6.png)
 
+### Grabbing the domain controller (Again)
+* NOTE: Time fixed the problem I had with the ADCS, so if you get the error message I got, try waiting a couple hours and retry the openssl command
+* Reboot dc1
+* open a terminal window on xubuntu-wan
+```
+openssl s_client -connect dc1.sarah.local:636 -showcerts </dev/null 2>/dev/null | openssl x509 > cert.pem
+cat cert.pem
+```
+<img width="501" alt="Screen Shot 2023-02-11 at 4 05 42 PM" src="https://user-images.githubusercontent.com/60114072/218281138-ee72afb6-c652-4eeb-aa11-d0fa91905e8c.png">
+
+### Moving names domain user into the new OU
+* Go back to dc1
+* Click on AD DS, right click on dc1, and select Active Directory Users and Computers, click sarah.local, click users, move sarah-adm to the Accounts OU
+<img width="752" alt="Screen Shot 2023-02-11 at 4 13 35 PM" src="https://user-images.githubusercontent.com/60114072/218281422-d14dfc3f-a11a-4fa9-b583-252312f903ea.png">
+
+* Right click on the Accounts, click new, click group (again), name it vcenter-admins, click ok
+<img width="615" alt="Screen Shot 2023-02-11 at 4 19 13 PM" src="https://user-images.githubusercontent.com/60114072/218281592-dc1f2061-fc66-4031-865a-916544cdd620.png">
+
+* Click View, select advanced features
+<img width="466" alt="Screen Shot 2023-02-11 at 4 38 21 PM" src="https://user-images.githubusercontent.com/60114072/218282223-11a742e3-b7e9-4075-b6bf-d4a9a7e33ebb.png">
+
+### Configuring a secondary SSO provider in vsphere
+* Go to xubuntu-wan, open vsphere (https://vcenter.sarah.local)
+* On xubuntu-wan, in vsphere, go back to the main page, click  on the menu button in the top-left-hand corner, click administration
+* In Administration, scroll down to Single Sign On, select configuration, and click Identity Source, click add
+  * Identity Source Type: Active Directory over LDAP
+
+<img width="841" alt="Screen Shot 2023-02-11 at 4 46 39 PM" src="https://user-images.githubusercontent.com/60114072/218282479-cac5c036-b84e-4256-8338-2225beb4f8a9.png">
