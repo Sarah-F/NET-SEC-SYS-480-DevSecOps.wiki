@@ -171,9 +171,10 @@ Set-PowerCLIConfiguration -Scope User -ParticipateInCEIP $false
 ```
 
 #### Connect to vcenter
+```
 $vcenter="vcenter.sarah.local"
 Connect-VIServer -server $vcenter
-
+```
 
 # Milestone 4.3 Ubuntu Server Base VM and Linked Clone
 
