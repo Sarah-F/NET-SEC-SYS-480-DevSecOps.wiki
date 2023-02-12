@@ -217,8 +217,9 @@ $linkedVM = New-VM -LinkedClone -Name $linkedClone -VM $vm -ReferenceSnapshot $s
 ![image](https://user-images.githubusercontent.com/60114072/218344318-4c9ced4b-7303-4d17-9f10-4312b968acbd.png)
 
 ```
-$newVM = New-VM -Name "server.2019.gui.base" -VM $linkedvm -VMHost $vmhost -Datastore $ds
-$newVM | New-Snapshot -Name "Base"
+$newvm = New-VM -Name "server.2019.gui.base" -VM $linkedvm -VMHost $vmhost -Datastore $ds
+$newvm
+$newvm | New-Snapshot -Name "Base"
 Remove-VM $linkedName
 ```
 
