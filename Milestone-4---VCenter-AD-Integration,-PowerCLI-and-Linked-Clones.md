@@ -133,8 +133,11 @@ cat cert.pem
   * In Add Members, click add members, and click sarah.local, click save
 <img width="846" alt="Screen Shot 2023-02-11 at 4 52 15 PM" src="https://user-images.githubusercontent.com/60114072/218282673-c60cb838-0a18-4e9b-babc-00490cb63e83.png">
 
-* This didn't work for me, so im moving on for now
-/// * Log out and log back into vsphere (https://vcenter.sarah.local) with your new user
+* Log out and log back into vsphere (https://vcenter.sarah.local) with your new user
+* This didn't work for me, so to troublshoot I looked at the video again and tried the following:
+* In Add Members, click add members, and entered vcenter-admins in the second line of the add members entry and clicked save
+![image](https://user-images.githubusercontent.com/60114072/218343012-e0fd7a86-55c9-4dfb-89c0-e0edc2b9c6e7.png)
+![image](https://user-images.githubusercontent.com/60114072/218343079-4fad4994-4e99-4211-858c-c408684679cb.png)
 
 # Milestone 4.2 Powershell, PowerCLI and Our First Clone
 
