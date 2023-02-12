@@ -139,6 +139,9 @@ cat cert.pem
 ![image](https://user-images.githubusercontent.com/60114072/218343012-e0fd7a86-55c9-4dfb-89c0-e0edc2b9c6e7.png)
 ![image](https://user-images.githubusercontent.com/60114072/218343079-4fad4994-4e99-4211-858c-c408684679cb.png)
 
+* Reload the xubuntu-vm
+* Go back to vsphere and log in using your sarah-adm@sarah.local credentials.
+
 # Milestone 4.2 Powershell, PowerCLI and Our First Clone
 
 * https://greenmountaincyber.com/docs/topics/vmware/powercli/xubuntu-dependencies
@@ -165,6 +168,8 @@ sudo snap install powershell --classic
 pwsh
 Write-Host $PSVersionTable
 ```
+![image](https://user-images.githubusercontent.com/60114072/218343188-518516cc-364f-4015-9ec6-ff6cf4380547.png)
+
 #### PowerCLI Libraries
 ```
 Install-Module VMware.PowerCLI -Scope CurrentUser
@@ -178,6 +183,21 @@ Set-PowerCLIConfiguration -Scope User -ParticipateInCEIP $false
 $vcenter="vcenter.sarah.local"
 Connect-VIServer -server $vcenter
 ```
+* Enter your new credentials (sarah-adm@sarah.local), this did not work for me so I used the administrator credentials.
+![image](https://user-images.githubusercontent.com/60114072/218343581-84cce3f1-a4a8-4322-9a22-bcb73e9c6513.png)
+
+* To see your vms
+```
+Get-VM
+```
+
+### Extracting Base Snapshots from VMs and Turning them into Standalone VMs for use
+* To set a variable as a vm
+```
+$vm = Get-VM -Name dc1
+$vm
+$snapshot = Get-Snapshot -VM $vm -Name "Base-dc1"
+
 
 # Milestone 4.3 Ubuntu Server Base VM and Linked Clone
 
