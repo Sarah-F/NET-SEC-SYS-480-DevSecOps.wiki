@@ -220,9 +220,11 @@ $linkedVM = New-VM -LinkedClone -Name $linkedClone -VM $vm -ReferenceSnapshot $s
 $newvm = New-VM -Name "server.2019.gui.base" -VM $linkedvm -VMHost $vmhost -Datastore $ds
 $newvm
 $newvm | New-Snapshot -Name "Base"
-Remove-VM $linkedName
+Get-VM
+$linkedvm | Remove-VM
+Get-VM
 ```
-
+* Script created to do this for the rest of the vms
 
 
 
