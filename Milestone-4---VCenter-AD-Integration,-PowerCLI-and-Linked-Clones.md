@@ -198,12 +198,13 @@ $vm = Get-VM -Name dc1
 $vm
 $snapshot = Get-Snapshot -VM $vm -Name "Base-dc1"
 Get-VMHost
-$vmhost=get-vmhost -name "192.168.7.11"
+$vmhost = Get-VMHost -Name "192.168.7.11"
 $vmhost
 $Get-DataStore
-$ds = Get-DataStore -name "datastore1-super21"
+$ds = Get-DataStore -Name "datastore1-super21"
 $ds
 ```
+![image](https://user-images.githubusercontent.com/60114072/218343994-d80f9cb4-ecf3-434d-bb33-678d51c3a53b.png)
 
 * Create Linked Clone
 # Milestone 4.3 Ubuntu Server Base VM and Linked Clone
