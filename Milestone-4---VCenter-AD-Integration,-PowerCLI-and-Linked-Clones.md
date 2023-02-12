@@ -210,7 +210,8 @@ $ds
 
 * Create Linked Clone
 ```
-$linkedName = "{0}.linked" -f $vm.name
+$linkedClone = "{0}.linked" -f $vm.name
+$linkedClone
 $linkedVM = New-VM -LinkedClone -Name $linkedName -VM $vm -ReferenceSnapshot $snapshot -VMHost $vmhost -Datastore $ds
 $newVM = New-VM -name "server.2019.gui.base" -VM $linkedvm -VMHost $vmhost -Datastore $ds
 $newVM | New-Snapshot -Name "Base"
