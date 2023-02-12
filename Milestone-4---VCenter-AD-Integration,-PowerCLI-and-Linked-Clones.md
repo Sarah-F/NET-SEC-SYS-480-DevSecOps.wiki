@@ -198,7 +198,7 @@ $vm = Get-VM -Name dc1
 $vm
 $snapshot = Get-Snapshot -VM $vm -Name "Base-dc1"
 Get-VMHost
-$vmhost = Get-VMHost -Name "192.168.7.11"
+$vmhost = Get-VMHost -Name "192.168.7.31"
 $vmhost
 $Get-DataStore
 $ds = Get-DataStore -Name "datastore1-super21"
