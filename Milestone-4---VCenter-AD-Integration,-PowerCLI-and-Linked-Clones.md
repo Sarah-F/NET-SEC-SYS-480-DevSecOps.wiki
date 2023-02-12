@@ -200,12 +200,25 @@ $snapshot = Get-Snapshot -VM $vm -Name "Base-dc1"
 Get-VMHost
 $vmhost = Get-VMHost -Name "192.168.7.31"
 $vmhost
-$Get-DataStore
+Get-DataStore
 $ds = Get-DataStore -Name "datastore1-super21"
 $ds
 ```
 ![image](https://user-images.githubusercontent.com/60114072/218343994-d80f9cb4-ecf3-434d-bb33-678d51c3a53b.png)
+![image](https://user-images.githubusercontent.com/60114072/218344042-a30e944e-4c8a-4a08-b9d4-526e8b8187c8.png)
+![image](https://user-images.githubusercontent.com/60114072/218344093-d884004d-fe6c-43dd-934e-e3dc07db0a73.png)
 
 * Create Linked Clone
+```
+$linkedName = "{0}.linked" -f $vm.name
+$linkedVM = New-VM -LinkedClone -Name $linkedName -VM $vm -ReferenceSnapshot $snapshot -VMHost $vmhost -Datastore $ds
+$newVM = New-VM -name "server.2019.gui.base" -VM $linkedvm -VMHost $vmhost -Datastore $ds
+$newVM | New-Snapshot -Name "Base"
+Remove-VM $linkedName
+```
+
+
+
+
 # Milestone 4.3 Ubuntu Server Base VM and Linked Clone
 
