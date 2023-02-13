@@ -115,6 +115,9 @@ cat cert.pem
 * Right click on the Accounts, click new, click group (again), name it vcenter-admins, click ok
 <img width="615" alt="Screen Shot 2023-02-11 at 4 19 13 PM" src="https://user-images.githubusercontent.com/60114072/218281592-dc1f2061-fc66-4031-865a-916544cdd620.png">
 
+* Right click on vcenter-admins, select properties, select members, click add, add sarah-adm
+![image](https://user-images.githubusercontent.com/60114072/218486687-691da859-0079-4833-b675-2fb4315ffa4e.png)
+
 * Click View, select advanced features
 <img width="466" alt="Screen Shot 2023-02-11 at 4 38 21 PM" src="https://user-images.githubusercontent.com/60114072/218282223-11a742e3-b7e9-4075-b6bf-d4a9a7e33ebb.png">
 
@@ -130,17 +133,13 @@ cat cert.pem
 * (To add the user we just made to the Administrators group) In the Administration menu, under Single Sign On, select Users and Groups
 <img width="579" alt="Screen Shot 2023-02-11 at 4 49 42 PM" src="https://user-images.githubusercontent.com/60114072/218282562-ac92ecd2-2e08-4901-9d9d-3a4361efa0d1.png">
 * In the Users and Groups page, select groups, select Administrators, click add members 
-  * In Add Members, click add members, and click sarah.local, click save
-<img width="846" alt="Screen Shot 2023-02-11 at 4 52 15 PM" src="https://user-images.githubusercontent.com/60114072/218282673-c60cb838-0a18-4e9b-babc-00490cb63e83.png">
-
-* Log out and log back into vsphere (https://vcenter.sarah.local) with your new user
-* This didn't work for me, so to troublshoot I looked at the video again and tried the following:
-* In Add Members, click add members, and entered vcenter-admins in the second line of the add members entry and clicked save
+  * In Add Members, click add members, and entered vcenter-admins in the second line of the add members entry and clicked save
 ![image](https://user-images.githubusercontent.com/60114072/218343012-e0fd7a86-55c9-4dfb-89c0-e0edc2b9c6e7.png)
 ![image](https://user-images.githubusercontent.com/60114072/218343079-4fad4994-4e99-4211-858c-c408684679cb.png)
 
-* Reload the xubuntu-vm
-* Go back to vsphere and log in using your sarah-adm@sarah.local credentials.
+* Log out and log back into vsphere (https://vcenter.sarah.local) with your new user
+![image](https://user-images.githubusercontent.com/60114072/218488114-a95d7137-499f-41a2-bdfd-467c0f92a921.png)
+![image](https://user-images.githubusercontent.com/60114072/218487839-c91b3be3-7b2c-4b77-bffc-2517ff41edb3.png)
 
 # Milestone 4.2 Powershell, PowerCLI and Our First Clone
 
@@ -183,8 +182,8 @@ Set-PowerCLIConfiguration -Scope User -ParticipateInCEIP $false
 $vcenter="vcenter.sarah.local"
 Connect-VIServer -server $vcenter
 ```
-* Enter your new credentials (sarah-adm@sarah.local), this did not work for me so I used the administrator credentials.
-![image](https://user-images.githubusercontent.com/60114072/218343581-84cce3f1-a4a8-4322-9a22-bcb73e9c6513.png)
+* Enter your new credentials (sarah-adm@sarah.local)
+![image](https://user-images.githubusercontent.com/60114072/218489211-4fabf953-a8d0-4dda-9d38-56ccdde3cfc7.png)
 
 * To see your vms
 ```
@@ -227,13 +226,20 @@ Get-VM
 ![image](https://user-images.githubusercontent.com/60114072/218344789-f95ea3e4-8aab-4c03-a9d9-ed4d35b642c2.png)
 
 * Script created to do this for the rest of the vms
+  * Before entering the script, do the following if you haven't already done so (you need to be in PS /home/user3 before executing the script/cloning)
 ```
-$shallBeCloned = 480-fw
-$baseVM = Base-vyos-fw
-$newVMName = 480-fw-2
+pwsh
+$vcenter="vcenter.sarah.local"
+Connect-VIServer -server $vcenter
+```
+```
+nano cloner.ps1
+~ Copy and paste from github
+~ sudo chown user3:user3 cloner.ps1 (before doing this do an ls -l to make sure that the file privillages are user3, only do this if privalleges are root to fix the issue)
 ./cloner.ps1
+~ Comment out 480-fw line for xubuntu-wan line (instructions in script)
+Get-VM
 ```
-
 
 # Milestone 4.3 Ubuntu Server Base VM and Linked Clone
 
