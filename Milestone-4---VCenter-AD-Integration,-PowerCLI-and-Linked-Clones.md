@@ -240,6 +240,7 @@ nano cloner.ps1
 ~ Comment out 480-fw line for xubuntu-wan line (instructions in script)
 Get-VM
 ```
+![image](https://user-images.githubusercontent.com/60114072/218490547-516e082e-b272-48a9-8ccd-908b62faa0bd.png)
 
 # Milestone 4.3 Ubuntu Server Base VM and Linked Clone
 
