@@ -227,7 +227,12 @@ Get-VM
 ![image](https://user-images.githubusercontent.com/60114072/218344789-f95ea3e4-8aab-4c03-a9d9-ed4d35b642c2.png)
 
 * Script created to do this for the rest of the vms
-
+```
+$shallBeCloned = 480-fw
+$baseVM = Base-vyos-fw
+$newVMName = 480-fw-2
+./cloner.ps1
+```
 
 
 # Milestone 4.3 Ubuntu Server Base VM and Linked Clone
