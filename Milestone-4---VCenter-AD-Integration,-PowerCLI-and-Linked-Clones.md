@@ -399,4 +399,14 @@ nano awxCloner.ps1
 ls -l
 ./awxCloner.ps1
 Get-VM
+```
+![image](https://user-images.githubusercontent.com/60114072/218800880-42e848bf-efa9-43fb-8d76-ca1f33e88f42.png)
+![image](https://user-images.githubusercontent.com/60114072/218800812-64edc7e1-684d-4856-8f5c-5e2b7b37ae2c.png)
 
+* Go to vsphere(htpps://vcenter.sarah.local) in xubuntu-wan, move the new awx vm to the PROD folder.
+![image](https://user-images.githubusercontent.com/60114072/218801439-557e8264-9243-481f-ad1f-96c16a462e7b.png)
+
+# Milestone 4 Proof
+![image](https://user-images.githubusercontent.com/60114072/218801695-41d803bd-273e-4b72-adeb-ba573eca9725.png)
+https://github.com/Sarah-F/NET-SEC-SYS-480-DevSecOps/blob/main/cloner.ps1
+https://github.com/Sarah-F/NET-SEC-SYS-480-DevSecOps/blob/main/awxCloner.ps1
