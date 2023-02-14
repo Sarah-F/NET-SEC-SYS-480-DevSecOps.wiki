@@ -407,15 +407,15 @@ Get-VM
 ![image](https://user-images.githubusercontent.com/60114072/218801439-557e8264-9243-481f-ad1f-96c16a462e7b.png)
 
 # Milestone 4 Proof
-* 4.1 Proof
+* 4.1 Proof: Show the Active Directory based SSO login banner in the upper right corner of vcenter
 ![image](https://user-images.githubusercontent.com/60114072/218801695-41d803bd-273e-4b72-adeb-ba573eca9725.png)
-* 4.2 Cloner proof
+* 4.2 Proof: Show the extracted base VMs from vyos, dc1 and xubuntu.  Show the code you used to perform that extraction with a sample run.
 ```
 nano cloner.ps1
 ~ add the following line to cloner.ps1: cloner -shallBeCloned "480-fw" -baseVm "Base-vyos-fw" -newVMName "demoClone"
 
 ```
-* 4.3
+* 4.3 Proof: Show the awx linked clone.  It should pick up a DHCP ip address on 480-WAN
 * Show ubuntu-base image
 * open awx
 ```
