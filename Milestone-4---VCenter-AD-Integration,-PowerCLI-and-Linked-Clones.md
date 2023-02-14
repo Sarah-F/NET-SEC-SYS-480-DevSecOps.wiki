@@ -352,3 +352,38 @@ sudo sysctl -w net.ipv6.conf.default.disable_ipv6=1
 sudo sysctl -w net.ipv6.conf.lo.disable_ipv6=1
 ```
 ![image](https://user-images.githubusercontent.com/60114072/218777165-020c6248-d464-49e5-95cd-2316740a9435.png)
+
+### Run the script linked below to prepare ubuntu vm for linked cloning, to run the script follow the steps below
+```
+sudo -i
+wget https://raw.githubusercontent.com/gmcyber/RangeControl/main/src/scripts/base-vms/ubuntu-server.sh
+```
+![image](https://user-images.githubusercontent.com/60114072/218780400-e059017b-f231-4085-9adc-81fba545dccb.png)
+
+```
+ls
+cat ubuntu-server.sh
+ls -l
+chmod +x ubuntu-server.sh
+./ubuntu-server.sh
+~ When you get to the purple daemons page just press enter
+ls
+```
+
+* Remove everything except snap
+```
+rm ubuntu-server.sh
+ls
+shutdown
+```
+![image](https://user-images.githubusercontent.com/60114072/218783260-3ec480cc-f69d-4ac5-9637-cef9ee770e1b.png)
+
+* Return to the ESXi server page, right click on xubuntu-base, select edit settings, go to the CD/DVD Drive tab and change it from Datastore ISO file to Host device, and make sure that there is no check mark in the connect box, click save
+![image](https://user-images.githubusercontent.com/60114072/218783982-810e4305-b71e-4399-a37e-e172d620245a.png)
+
+* Right click on xubuntu-base on the navigator menu, select snapshots, then select take snapshot, name the snapshot Base-xubuntu-base
+![image](https://user-images.githubusercontent.com/60114072/218784135-ccdc3f7a-f312-4378-b0c8-76424feb6270.png)
+
+* Go to vsphere(htpps://vcenter.sarah.local) in xubuntu-wan, move the new xubuntu-base vm to the BASEVM folder.
+![image](https://user-images.githubusercontent.com/60114072/218791159-3837d5cf-ea57-4420-a50d-333788e99684.png)
+![image](https://user-images.githubusercontent.com/60114072/218791290-e8737c27-6a80-4932-8e72-c911488a09ef.png)
