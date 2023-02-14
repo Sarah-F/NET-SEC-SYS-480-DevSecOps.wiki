@@ -331,7 +331,7 @@ wget http://192.168.3.120:8000/xubuntu-22.04.1-live-server-amd64.iso
 <img width="516" alt="Screen Shot 2023-02-13 at 8 10 11 PM" src="https://user-images.githubusercontent.com/60114072/218612249-6d4aec34-e0aa-4ee6-b34b-48015dbf8f52.png">
 
   * Profile Set-up (configure to look like image below)
-<img width="849" alt="Screen Shot 2023-02-13 at 8 12 01 PM" src="https://user-images.githubusercontent.com/60114072/218612476-6c902878-72c0-477c-9177-b5224b3061ec.png">
+![image](https://user-images.githubusercontent.com/60114072/218775664-6bf8eb49-c5ee-4c26-9795-23bf58b437e7.png)
 
   * SSH Setup (Select Install OpenSSH server)
 <img width="754" alt="Screen Shot 2023-02-13 at 8 12 56 PM" src="https://user-images.githubusercontent.com/60114072/218612581-14ab9980-d47f-4085-88e3-bb75445e28bf.png">
@@ -342,3 +342,12 @@ wget http://192.168.3.120:8000/xubuntu-22.04.1-live-server-amd64.iso
   * Featured Server Snaps (click done, don't install any)
 <img width="870" alt="Screen Shot 2023-02-13 at 8 16 39 PM" src="https://user-images.githubusercontent.com/60114072/218613027-de26e29b-e707-4894-afba-48684ca4529c.png">
 
+  * Install Complete (Reboot now)
+![image](https://user-images.githubusercontent.com/60114072/218776249-2ec06ae8-e59c-43c4-9c68-c3f320468473.png)
+
+* After install, disable IPv6, in xubuntu-base
+```
+sudo sysctl -w net.ipv6.conf.all.disable_ipv6=1
+sudo sysctl -w net.ipv6.conf.default.disable_ipv6=1
+sudo sysctl -w net.ipv6.conf.lo.disable_ipv6=1
+```
