@@ -351,3 +351,4 @@ sudo sysctl -w net.ipv6.conf.all.disable_ipv6=1
 sudo sysctl -w net.ipv6.conf.default.disable_ipv6=1
 sudo sysctl -w net.ipv6.conf.lo.disable_ipv6=1
 ```
+![image](https://user-images.githubusercontent.com/60114072/218777165-020c6248-d464-49e5-95cd-2316740a9435.png)
