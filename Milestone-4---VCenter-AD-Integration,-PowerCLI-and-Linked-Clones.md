@@ -411,7 +411,11 @@ Get-VM
 ![image](https://user-images.githubusercontent.com/60114072/218801695-41d803bd-273e-4b72-adeb-ba573eca9725.png)
 
 * 4.2 Proof: Show the extracted base VMs from vyos, dc1 and xubuntu.  Show the code you used to perform that extraction with a sample run.
+* IN xubuntu-wan, in terminal
 ```
+pwsh
+$vcenter="vcenter.sarah.local"
+Connect-VIServer -server $vcenter
 nano cloner.ps1
 ~ add the following line to cloner.ps1: cloner -shallBeCloned "480-fw" -baseVm "Base-vyos-fw" -newVMName "demoClone"
 ./cloner.ps1
