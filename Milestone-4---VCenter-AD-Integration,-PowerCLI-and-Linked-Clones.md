@@ -258,6 +258,87 @@ Get-VM
 
 ## Creating Ubuntu Server base-vm
 * https://greenmountaincyber.com/docs/topics/vmware/base-vms/ubuntu-server
+### Downloading isos to ESXi
+* Go to the ESXi server page
+* Open cmd prompt and ssh into ESXi server, then cd into the isos folder you made
+```
+ssh root@192.168.7.31
+cd vmfs/volumes/datastore1-super21/isos
+wget http://192.168.3.120:8000/xubuntu-22.04.1-live-server-amd64.iso
+```
+* Open a new chrome page and go to 192.168.3.120:8000, and wget ubuntu-22.04.1-liver-server-adm64.iso
+<img width="911" alt="Screen Shot 2023-02-13 at 7 42 43 PM" src="https://user-images.githubusercontent.com/60114072/218608544-e27b3453-1502-4b99-966b-52e21f5aa64d.png">
 
+### Creating an xubuntu base vm
+* Click virtual machines on the navigator menu
+* Click Create / Register VM, make sure the configuration matches the images below
+  * 1 Select creation type
+<img width="941" alt="Screen Shot 2023-02-13 at 7 47 04 PM" src="https://user-images.githubusercontent.com/60114072/218609132-3756cddb-3ab8-4347-9cdd-c906f61b5456.png">
+  * 2 Select a name and guest OS
+<img width="939" alt="Screen Shot 2023-02-13 at 7 51 32 PM" src="https://user-images.githubusercontent.com/60114072/218609736-87a30908-a165-4064-85d0-ad9142541af6.png">
 
-https://greenmountaincyber.com/docs/topics/vmware/base-vms/ubuntu-server 
+  * 3 Select storage
+<img width="941" alt="Screen Shot 2023-02-13 at 7 51 53 PM" src="https://user-images.githubusercontent.com/60114072/218609769-ff39d197-4b7f-4ca3-84e5-a82d87f2866b.png">
+
+  * 4 Customize settings
+    * CPU: 2
+    * Memory: 2 GB
+    * Hard disk: 20 GB
+    * Disk provisioning: Thin provisioned
+    * Network Adapter 1: VM Netowrk
+    * CD/DVD Drive: Datastore ISO file
+      * You will be brought back to the isos file, select datastore1-super21, click isos, look for the xubuntu-live-server iso, then click select
+<img width="717" alt="Screen Shot 2023-02-13 at 7 53 58 PM" src="https://user-images.githubusercontent.com/60114072/218610062-fb2e9152-a83e-49a0-a5c5-71ac340693ff.png">
+
+<img width="940" alt="Screen Shot 2023-02-13 at 7 54 29 PM" src="https://user-images.githubusercontent.com/60114072/218610103-d60ec969-982a-49d3-8688-efceb01bbf4f.png">
+<img width="937" alt="Screen Shot 2023-02-13 at 7 54 43 PM" src="https://user-images.githubusercontent.com/60114072/218610136-d2f71e01-3c93-4ff4-b7bc-3d149c626e6a.png">
+
+* Click next, then finish
+* You should now see the new virtual machine you made in your virtual machines page
+<img width="1318" alt="Screen Shot 2023-02-13 at 7 56 43 PM" src="https://user-images.githubusercontent.com/60114072/218610394-e321430d-01e4-4b44-b91c-c6870f4dbece.png">
+
+* Click on the xubuntu-base vm and click power on, then click console, and select open console in new tab
+
+* Xubuntu set up wizard:
+  * Select English
+<img width="785" alt="Screen Shot 2023-02-13 at 8 02 20 PM" src="https://user-images.githubusercontent.com/60114072/218611175-d19d29bb-a156-4977-84c5-3f683f002ada.png">
+
+  * Continue without updating  (Go with defaults)
+<img width="831" alt="Screen Shot 2023-02-13 at 8 03 51 PM" src="https://user-images.githubusercontent.com/60114072/218611386-3eaa2ce2-bd81-4f1d-80ce-fa3f78614910.png">
+
+  * Keyboard Configuration  (Go with defaults)
+<img width="840" alt="Screen Shot 2023-02-13 at 8 04 24 PM" src="https://user-images.githubusercontent.com/60114072/218611465-97b0a8dd-dac4-431c-9c97-afbc3115c045.png">
+
+  * Choose type of install (Go with defaults)
+<img width="843" alt="Screen Shot 2023-02-13 at 8 05 14 PM" src="https://user-images.githubusercontent.com/60114072/218611580-d77e7214-1890-47cf-88c9-3cdae4f060cd.png">
+
+  * Network Connections (Go with defaults)
+<img width="849" alt="Screen Shot 2023-02-13 at 8 05 49 PM" src="https://user-images.githubusercontent.com/60114072/218611678-67a98aa3-2b04-4626-8dee-398d880e0951.png">
+
+  * Configure Proxy (Go with defaults)
+<img width="864" alt="Screen Shot 2023-02-13 at 8 07 28 PM" src="https://user-images.githubusercontent.com/60114072/218611892-384dcf34-85b7-4a3b-b76c-d155eab5cba3.png">
+
+  * Configure archive mirror (Go with defaults)
+<img width="838" alt="Screen Shot 2023-02-13 at 8 08 00 PM" src="https://user-images.githubusercontent.com/60114072/218611967-672cb2a0-c2bd-4f75-81ef-6fc377bb439d.png">
+
+  * Guided storage configuration (Go with defaults)
+<img width="431" alt="Screen Shot 2023-02-13 at 8 08 28 PM" src="https://user-images.githubusercontent.com/60114072/218612039-f66ac99c-2430-40b3-b8bd-7c5276f13a8a.png">
+
+  * Storage Configuration (Go with defaults)
+<img width="568" alt="Screen Shot 2023-02-13 at 8 09 35 PM" src="https://user-images.githubusercontent.com/60114072/218612171-25e4899a-b0a9-4ed8-9480-a83ef515de61.png">
+
+    * Pop-up message after Storage configuration, click yes
+<img width="516" alt="Screen Shot 2023-02-13 at 8 10 11 PM" src="https://user-images.githubusercontent.com/60114072/218612249-6d4aec34-e0aa-4ee6-b34b-48015dbf8f52.png">
+
+  * Profile Set-up (configure to look like image below)
+<img width="849" alt="Screen Shot 2023-02-13 at 8 12 01 PM" src="https://user-images.githubusercontent.com/60114072/218612476-6c902878-72c0-477c-9177-b5224b3061ec.png">
+
+  * SSH Setup (Select Install OpenSSH server)
+<img width="754" alt="Screen Shot 2023-02-13 at 8 12 56 PM" src="https://user-images.githubusercontent.com/60114072/218612581-14ab9980-d47f-4085-88e3-bb75445e28bf.png">
+
+  * Third-Party drivers (click continue)
+<img width="865" alt="Screen Shot 2023-02-13 at 8 15 56 PM" src="https://user-images.githubusercontent.com/60114072/218612942-08aed617-5060-4036-aefb-8979a723d9e8.png">
+
+  * Featured Server Snaps (click done, don't install any)
+<img width="870" alt="Screen Shot 2023-02-13 at 8 16 39 PM" src="https://user-images.githubusercontent.com/60114072/218613027-de26e29b-e707-4894-afba-48684ca4529c.png">
+
