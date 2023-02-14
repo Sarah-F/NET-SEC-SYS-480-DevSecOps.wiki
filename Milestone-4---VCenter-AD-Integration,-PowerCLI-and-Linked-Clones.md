@@ -407,6 +407,18 @@ Get-VM
 ![image](https://user-images.githubusercontent.com/60114072/218801439-557e8264-9243-481f-ad1f-96c16a462e7b.png)
 
 # Milestone 4 Proof
+* 4.1 Proof
 ![image](https://user-images.githubusercontent.com/60114072/218801695-41d803bd-273e-4b72-adeb-ba573eca9725.png)
-https://github.com/Sarah-F/NET-SEC-SYS-480-DevSecOps/blob/main/cloner.ps1
-https://github.com/Sarah-F/NET-SEC-SYS-480-DevSecOps/blob/main/awxCloner.ps1
+* 4.2 Cloner proof
+```
+nano cloner.ps1
+~ add the following line to cloner.ps1: cloner -shallBeCloned "480-fw" -baseVm "Base-vyos-fw" -newVMName "demoClone"
+
+```
+* 4.3
+* Show ubuntu-base image
+* open awx
+```
+ip a
+```
+![image](https://user-images.githubusercontent.com/60114072/218804758-07e5afbd-a79b-45c2-830d-2f9639699f18.png)
