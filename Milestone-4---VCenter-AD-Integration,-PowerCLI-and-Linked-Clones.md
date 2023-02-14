@@ -387,3 +387,16 @@ shutdown
 * Go to vsphere(htpps://vcenter.sarah.local) in xubuntu-wan, move the new xubuntu-base vm to the BASEVM folder.
 ![image](https://user-images.githubusercontent.com/60114072/218791159-3837d5cf-ea57-4420-a50d-333788e99684.png)
 ![image](https://user-images.githubusercontent.com/60114072/218791290-e8737c27-6a80-4932-8e72-c911488a09ef.png)
+
+### Creating Production VM of xubuntu-base
+* Go to xubuntu-wan, open terminal
+```
+pwsh
+$vcenter="vcenter.sarah.local"
+Connect-VIServer -server $vcenter
+nano awxCloner.ps1
+~ Copy and paste from github
+ls -l
+./awxCloner.ps1
+Get-VM
+
