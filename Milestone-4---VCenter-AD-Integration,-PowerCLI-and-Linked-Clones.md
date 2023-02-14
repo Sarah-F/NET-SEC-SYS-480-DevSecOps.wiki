@@ -243,4 +243,21 @@ Get-VM
 ![image](https://user-images.githubusercontent.com/60114072/218490547-516e082e-b272-48a9-8ccd-908b62faa0bd.png)
 
 # Milestone 4.3 Ubuntu Server Base VM and Linked Clone
+## Commit An Organization
+* In xubuntu-wa, in vsphere (https://vcenter.sarah.local, click on the menu bars in the top left-hand corner and select inventory
+<img width="204" alt="Screen Shot 2023-02-13 at 7 17 17 PM" src="https://user-images.githubusercontent.com/60114072/218605375-7d93316e-66f8-463b-b7ba-ae688f028068.png">
 
+<img width="1342" alt="Screen Shot 2023-02-13 at 7 17 06 PM" src="https://user-images.githubusercontent.com/60114072/218605348-d0a224f6-6315-47a8-aebe-61942eb3c304.png">
+
+* Right click on 480-DevOps-DataCenter, select new folder, select new vm and template editor, name it PROD
+<img width="799" alt="Screen Shot 2023-02-13 at 7 24 44 PM" src="https://user-images.githubusercontent.com/60114072/218606251-d74f1660-a60a-4ed5-abd5-760d44bc044c.png">
+<img width="801" alt="Screen Shot 2023-02-13 at 7 20 42 PM" src="https://user-images.githubusercontent.com/60114072/218605784-8fc5a70c-3354-4e0c-99c3-a0a9b7d62334.png">
+
+* Right click on 480-DevOps-DataCenter, select new folder, select new vm and template editor, name it BASEVM, move the base vms into the BASEVM folder and the original vms in the PROD folder
+<img width="619" alt="Screen Shot 2023-02-13 at 7 26 37 PM" src="https://user-images.githubusercontent.com/60114072/218606467-6e20ec68-0dde-467e-9046-d114b36800c5.png">
+
+## Creating Ubuntu Server base-vm
+* https://greenmountaincyber.com/docs/topics/vmware/base-vms/ubuntu-server
+
+
+https://greenmountaincyber.com/docs/topics/vmware/base-vms/ubuntu-server 
