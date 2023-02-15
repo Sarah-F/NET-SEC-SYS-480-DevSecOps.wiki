@@ -86,6 +86,11 @@ Import-Module '480-utils' -Force
 ```
 ![image](https://user-images.githubusercontent.com/60114072/219083343-8849f06f-cd2a-4853-bd59-710668bb3451.png)
 
+* Go back to the terminal in xubuntu wan
+```
+git add .
+```
+
 * Commit your new code now, Click on the image sceen in the menu bar and click commit
 ![image](https://user-images.githubusercontent.com/60114072/219083522-f2b6cf40-a48b-44e2-a386-1e5610f0fb85.png)
 
