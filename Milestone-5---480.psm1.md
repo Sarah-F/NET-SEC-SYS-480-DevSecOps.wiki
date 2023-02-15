@@ -59,11 +59,20 @@ cd ../../
 ~ go back to NET-SEC-SYS-480-DevSecOps folder
 code .
 ```
+
+* The ```code .``` command opens visual studio code
 <img width="1026" alt="Screen Shot 2023-02-15 at 10 19 54 AM" src="https://user-images.githubusercontent.com/60114072/219070123-a57e43d2-59f9-42cb-9a62-5cdf27bc0db7.png">
 
+* in Visual Studio code install the powershell module
 
-
-
+* In visual studio code we have an editor (the place where you write your code) and a terminal (where you can write and execute commands(, aka editor = top part, terminal = bottom part
+* In the Visual Studio, click on 480-utils.psm1 code terminal:
+```
+cd modules
+$profile
+code $profile
+```
+* In the notebook the code in the image below
 
 ## Build a module skeleton as described [here](https://drive.google.com/file/d/1kbNHpB3e33u4uKJHXUu23PisHxQAWj9y/view?usp=sharing)
 ## Implement or improve upon the functions demonstrated
