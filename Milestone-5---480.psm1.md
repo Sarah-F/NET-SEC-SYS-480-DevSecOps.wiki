@@ -19,7 +19,7 @@ Select Assign License and copy the license key from the e-mail - Check License a
 
 ## Install vscode on xubuntu-wan as well as the powershell extension
 
-### Side Quest: Install Git and create repo
+* Install Git and create repo
 * https://phoenixnap.com/kb/how-to-install-git-on-ubuntu
 * https://www.geeksforgeeks.org/how-to-install-configure-and-use-git-on-ubuntu/
 * In xubuntu-wan, open terminal
@@ -39,7 +39,7 @@ git status
 <img width="468" alt="Screen Shot 2023-02-15 at 10 00 43 AM" src="https://user-images.githubusercontent.com/60114072/219064624-21d2896d-d77b-4eda-abc3-75e98eaff2d1.png">
 
 
-* (Small step back to main quest) To install vscode (make sure that you are in "PS /home/user3"
+* To install vscode (make sure that you are in "PS /home/user3"
 ```
 sudo snap install code --classic
 ```
@@ -59,6 +59,8 @@ cd ../../
 ~ go back to NET-SEC-SYS-480-DevSecOps folder
 code .
 ```
+<img width="1026" alt="Screen Shot 2023-02-15 at 10 19 54 AM" src="https://user-images.githubusercontent.com/60114072/219070123-a57e43d2-59f9-42cb-9a62-5cdf27bc0db7.png">
+
 
 
 
