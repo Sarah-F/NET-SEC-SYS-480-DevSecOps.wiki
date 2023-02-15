@@ -19,6 +19,13 @@ Select Assign License and copy the license key from the e-mail - Check License a
 
 ## Install vscode on xubuntu-wan as well as the powershell extension
 
+* To install vscode (make sure that you are in "PS /home/user3"
+```
+pwsh
+sudo snap install code --classic
+```
+<img width="929" alt="Screen Shot 2023-02-15 at 10 15 23 AM" src="https://user-images.githubusercontent.com/60114072/219068825-19144a86-56fa-48cc-acb3-2306cd898e45.png">
+
 * Install Git and create repo
 * https://phoenixnap.com/kb/how-to-install-git-on-ubuntu
 * https://www.geeksforgeeks.org/how-to-install-configure-and-use-git-on-ubuntu/
@@ -29,22 +36,27 @@ sudo apt install git
 git config --global user.name "your_name"
 git config --global user.email "email@address.com"
 git config --list
-mkdir NET-SEC-SYS-480-DevSecOps
+```
+
+* Commit your new code now, install git desktop to be able to commit, in terminal on xubuntu]
+* https://gist.github.com/berkorbay/6feda478a00b0432d13f1fc0a50467f1
+```
+sudo wget https://github.com/shiftkey/desktop/releases/download/release-3.1.1-linux1/GitHubDesktop-linux-3.1.1-linux1.deb
 ls
+sudo dpkg -i GitHubDesktop-linux-3.1.1-linux1.deb
+```
+* Click on the Applications Menu (top left hand corner), open git desktop, log into your github account and clone your desired repository.
+
+* Go back to the xubuntu-wan terminal
+```
+ls
+cd Documents
+cd GitHub
 cd NET-SEC-SYS-480-DevSecOps
-git init
-git remote add origin https://github.com/Sarah-F/NET-SEC-SYS-480-DevSecOps.git
 git status
+ls
 ```
-<img width="468" alt="Screen Shot 2023-02-15 at 10 00 43 AM" src="https://user-images.githubusercontent.com/60114072/219064624-21d2896d-d77b-4eda-abc3-75e98eaff2d1.png">
-
-
-* To install vscode (make sure that you are in "PS /home/user3"
-```
-sudo snap install code --classic
-```
-<img width="929" alt="Screen Shot 2023-02-15 at 10 15 23 AM" src="https://user-images.githubusercontent.com/60114072/219068825-19144a86-56fa-48cc-acb3-2306cd898e45.png">
-
+![image](https://user-images.githubusercontent.com/60114072/219093566-113d3faf-465f-45d0-a9e1-6e2281d2b713.png)
 
 * Create Directory Structure for github repo
 ```
@@ -61,9 +73,23 @@ code .
 ```
 
 * The ```code .``` command opens visual studio code
-<img width="1026" alt="Screen Shot 2023-02-15 at 10 19 54 AM" src="https://user-images.githubusercontent.com/60114072/219070123-a57e43d2-59f9-42cb-9a62-5cdf27bc0db7.png">
-
+![image](https://user-images.githubusercontent.com/60114072/219096091-b68a8122-688d-46f4-90c5-9f763cd5db07.png)
 * in Visual Studio code install the powershell module
+
+
+
+
+find code from video
+
+
+
+
+
+
+
+
+
+
 
 * In visual studio code we have an editor (the place where you write your code) and a terminal (where you can write and execute commands(, aka editor = top part, terminal = bottom part
 * In the Visual Studio, click on 480-utils.psm1 code terminal:
@@ -86,14 +112,6 @@ Import-Module '480-utils' -Force
 ```
 ![image](https://user-images.githubusercontent.com/60114072/219083343-8849f06f-cd2a-4853-bd59-710668bb3451.png)
 
-* Commit your new code now, install git desktop to be able to commit, in terminal on xubuntu (not vscode)
-* https://gist.github.com/berkorbay/6feda478a00b0432d13f1fc0a50467f1
-```
-sudo wget https://github.com/shiftkey/desktop/releases/download/release-3.1.1-linux1/GitHubDesktop-linux-3.1.1-linux1.deb
-ls
-sudo dpkg -i GitHubDesktop-linux-3.1.1-linux1.deb
-```
-* Click on the Applications Menu (top left hand corner), open git desktop, log into your github account and clone your desired repository.
 
 
 Click on the image sceen in the menu bar and click commit
