@@ -72,7 +72,10 @@ cd modules
 $profile
 code $profile
 ```
-* In the editor, add the code in the image below
+* In the editor, add the code in the image below, and click save
+```
+$env:PSModulePath = $env:PSModulePath + "://home/user3/NET-SEC-SYS-480-DevSecOps/modules"
+```
 ![image](https://user-images.githubusercontent.com/60114072/219077514-bb7c0505-def6-472f-a7f5-9e9cfd3d9c7d.png)
 
 
