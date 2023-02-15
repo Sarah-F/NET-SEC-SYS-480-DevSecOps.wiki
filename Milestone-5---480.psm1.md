@@ -1,1 +1,73 @@
 # Milestone 5 - 480.psm1
+
+## License vcenter and vsphere/esxi using these [instructions](https://docs.google.com/document/d/1avQsHJE68A-znwjsP7YhQ_WI_Q9WXnDYJt_2qUdjw8g/edit?usp=sharing)
+
+### Step 1. Register VMware IT Academy Account
+  * If you are enrolled in a class that needs VMware software, you would (should) have received a welcome email from "info@itacademy.brightspace.com". Click the link in that email and then register your VMware IT Academy account.
+<img width="610" alt="Screen Shot 2023-02-15 at 9 28 24 AM" src="https://user-images.githubusercontent.com/60114072/219055443-f6fd2224-fea0-442e-ab98-1b5d82b6f39f.png">
+
+###  Step 2. Requesting a License from VMware/D2l Brightspace Site
+* Once you have a VMware IT Academy account - you can request a license from the VMware IT Academy Software Licensing Brightspace Site: https://itacademy.vmware.com/catalog?pagename=Software-Licenses-Repository
+* From that page, request the appropriate license: For NET/SEC/SYS-480 DevOps: vSphere 8.x Enterprise Plus
+<img width="987" alt="Screen Shot 2023-02-15 at 9 30 13 AM" src="https://user-images.githubusercontent.com/60114072/219055941-c63cb4fe-03c0-4ecc-8b4f-8d2fcb86673c.png">
+
+* The key will be emailed to you within 12 hours (usually much quicker). (While waiting, move on to installing vscode on xubuntu-wan
+### Step 3. Applying License to ESXi Host
+Log into web client for host:
+Select Manage- Licensing
+Select Assign License and copy the license key from the e-mail - Check License and then Assign License. Should be all set!
+
+## Install Git and create repo
+* https://phoenixnap.com/kb/how-to-install-git-on-ubuntu
+* https://www.geeksforgeeks.org/how-to-install-configure-and-use-git-on-ubuntu/
+* In xubuntu-wan, open terminal
+```
+pwsh
+sudo apt install git
+git config --global user.name "your_name"
+git config --global user.email "email@address.com"
+git config --list
+mkdir NET-SEC-SYS-480-DevSecOps
+ls
+cd NET-SEC-SYS-480-DevSecOps
+git init
+git remote add origin https://github.com/Sarah-F/NET-SEC-SYS-480-DevSecOps.git
+git status
+mkdir modules
+```
+<img width="468" alt="Screen Shot 2023-02-15 at 10 00 43 AM" src="https://user-images.githubusercontent.com/60114072/219064624-21d2896d-d77b-4eda-abc3-75e98eaff2d1.png">
+
+* Create Directory Structure for github repo
+```
+mkdir modules
+cd modules
+mkdir 480-utils
+cd 480-utils
+New-ModuleManifest -Path .\480-utils.psd1 -Author 'Sarah-F' -CompanyName 'Sarah Security' -RootModule '480-utils.psm1' -Description 'vsphere automation module for NET-SEC-SYS-480-DevSecOps'
+ls
+touch 480-utils.psm1
+cd ../../ 
+~ go back to NET-SEC-SYS-480-DevSecOps folder
+code .
+```
+
+## Install vscode on xubuntu-wan as well as the powershell extension
+* To install vscode (make sure that you are in "PS /home/user3"
+```
+pwsh
+sudo snap install code --classic
+
+```
+
+
+## Build a module skeleton as described [here](https://drive.google.com/file/d/1kbNHpB3e33u4uKJHXUu23PisHxQAWj9y/view?usp=sharing)
+## Implement or improve upon the functions demonstrated
+## Using what you know about PowerCLI now add functions to your 480Utils.psm1 module that allow you to do the following:
+### Create a linked or full clone
+#### Note, a full clone should be made from the "Base Snapshot" (which implies you create a temporary linked clone).  This is ideal for "live systems" that have a base snapshot in them like Server 2019 or vyos.
+#### A linked clone from the "Base" snapshot
+### Gather other parameters either interactively (Read-Host) or via your configuration file.
+#### The esxi server on which this clone is to run
+#### The datastore where the clone should be stored
+#### It makes sense to ask the user the name of the new clone
+### You should fail gracefully and let the user know if any parameters are in error.
