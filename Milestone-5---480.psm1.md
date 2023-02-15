@@ -86,12 +86,17 @@ Import-Module '480-utils' -Force
 ```
 ![image](https://user-images.githubusercontent.com/60114072/219083343-8849f06f-cd2a-4853-bd59-710668bb3451.png)
 
-* Go back to the terminal in xubuntu wan
+* Commit your new code now, install git desktop to be able to commit, in terminal on xubuntu (not vscode)
+* https://gist.github.com/berkorbay/6feda478a00b0432d13f1fc0a50467f1
 ```
-git add .
+sudo wget https://github.com/shiftkey/desktop/releases/download/release-3.1.1-linux1/GitHubDesktop-linux-3.1.1-linux1.deb
+ls
+sudo dpkg -i GitHubDesktop-linux-3.1.1-linux1.deb
 ```
+* Click on the Applications Menu (top left hand corner), open git desktop, log into your github account and clone your desired repository.
 
-* Commit your new code now, Click on the image sceen in the menu bar and click commit
+
+Click on the image sceen in the menu bar and click commit
 ![image](https://user-images.githubusercontent.com/60114072/219083522-f2b6cf40-a48b-44e2-a386-1e5610f0fb85.png)
 
 
