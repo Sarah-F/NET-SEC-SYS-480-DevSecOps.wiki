@@ -72,11 +72,23 @@ cd modules
 $profile
 code $profile
 ```
-* In the editor, add the code in the image below, and click save
+* A new file will be created called Microsoft.VSCode_profile.ps1, In the editor, add the code in the image below, and click save, then close and reopen VisualStudioCode
 ```
-$env:PSModulePath = $env:PSModulePath + "://home/user3/NET-SEC-SYS-480-DevSecOps/modules"
+$env:PSModulePath = $env:PSModulePath + ":/home/user3/NET-SEC-SYS-480-DevSecOps/modules"
 ```
-![image](https://user-images.githubusercontent.com/60114072/219077514-bb7c0505-def6-472f-a7f5-9e9cfd3d9c7d.png)
+![image](https://user-images.githubusercontent.com/60114072/219083265-41614cea-a67f-47b8-b2a2-f28d681fd0ce.png)
+
+* After opening VisualStudio code back up, in the terminal enter the following:
+```
+$env:PSModulePath
+Import-Module '480-utils' -Force
+480-Banner
+```
+![image](https://user-images.githubusercontent.com/60114072/219083343-8849f06f-cd2a-4853-bd59-710668bb3451.png)
+
+* Commit your new code now, Click on the image sceen in the menu bar and click commit
+![image](https://user-images.githubusercontent.com/60114072/219083522-f2b6cf40-a48b-44e2-a386-1e5610f0fb85.png)
+
 
 
 ## Build a module skeleton as described [here](https://drive.google.com/file/d/1kbNHpB3e33u4uKJHXUu23PisHxQAWj9y/view?usp=sharing)
