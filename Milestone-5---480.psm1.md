@@ -17,7 +17,9 @@ Log into web client for host:
 Select Manage- Licensing
 Select Assign License and copy the license key from the e-mail - Check License and then Assign License. Should be all set!
 
-## Install Git and create repo
+## Install vscode on xubuntu-wan as well as the powershell extension
+
+### Side Quest: Install Git and create repo
 * https://phoenixnap.com/kb/how-to-install-git-on-ubuntu
 * https://www.geeksforgeeks.org/how-to-install-configure-and-use-git-on-ubuntu/
 * In xubuntu-wan, open terminal
@@ -33,9 +35,16 @@ cd NET-SEC-SYS-480-DevSecOps
 git init
 git remote add origin https://github.com/Sarah-F/NET-SEC-SYS-480-DevSecOps.git
 git status
-mkdir modules
 ```
 <img width="468" alt="Screen Shot 2023-02-15 at 10 00 43 AM" src="https://user-images.githubusercontent.com/60114072/219064624-21d2896d-d77b-4eda-abc3-75e98eaff2d1.png">
+
+
+* (Small step back to main quest) To install vscode (make sure that you are in "PS /home/user3"
+```
+sudo snap install code --classic
+```
+<img width="929" alt="Screen Shot 2023-02-15 at 10 15 23 AM" src="https://user-images.githubusercontent.com/60114072/219068825-19144a86-56fa-48cc-acb3-2306cd898e45.png">
+
 
 * Create Directory Structure for github repo
 ```
@@ -51,13 +60,7 @@ cd ../../
 code .
 ```
 
-## Install vscode on xubuntu-wan as well as the powershell extension
-* To install vscode (make sure that you are in "PS /home/user3"
-```
-pwsh
-sudo snap install code --classic
 
-```
 
 
 ## Build a module skeleton as described [here](https://drive.google.com/file/d/1kbNHpB3e33u4uKJHXUu23PisHxQAWj9y/view?usp=sharing)
