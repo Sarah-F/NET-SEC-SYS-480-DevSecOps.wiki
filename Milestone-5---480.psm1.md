@@ -72,7 +72,9 @@ cd modules
 $profile
 code $profile
 ```
-* In the notebook the code in the image below
+* In the editor, add the code in the image below
+![image](https://user-images.githubusercontent.com/60114072/219077514-bb7c0505-def6-472f-a7f5-9e9cfd3d9c7d.png)
+
 
 ## Build a module skeleton as described [here](https://drive.google.com/file/d/1kbNHpB3e33u4uKJHXUu23PisHxQAWj9y/view?usp=sharing)
 ## Implement or improve upon the functions demonstrated
