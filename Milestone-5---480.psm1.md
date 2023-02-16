@@ -79,10 +79,10 @@ code .
 * In visual studio code, in 480-utils,psm1, type the code below into the editor, then run/save the code
 ```
 function 480Banner(){
-    Write0host "Hello SYS480-Devops"
+    Write-host "Hello SYS480-Devops"
 }
 ```
-<img width="764" alt="Screen Shot 2023-02-15 at 8 21 17 PM" src="https://user-images.githubusercontent.com/60114072/219236830-fa32dcb8-3130-4348-8fb4-e9805a671bfe.png">
+<img width="687" alt="Screen Shot 2023-02-15 at 8 40 46 PM" src="https://user-images.githubusercontent.com/60114072/219243210-fd35be2c-98d8-4b65-a25d-b58d786d0a07.png">
 
 * In the Visual Studio, still on 480-utils.psm1 code terminal:
 ```
@@ -102,14 +102,22 @@ $env:PSModulePath
 Import-Module '480-utils' -Force
 480-Banner
 ```
-![image](https://user-images.githubusercontent.com/60114072/219083343-8849f06f-cd2a-4853-bd59-710668bb3451.png)
+<img width="962" alt="Screen Shot 2023-02-15 at 8 41 33 PM" src="https://user-images.githubusercontent.com/60114072/219243453-d2ebd69c-69e6-46f3-91c0-686f4a1f8321.png">
 
-
-
-Click on the image sceen in the menu bar and click commit
+*Click on the image scene in the menu bar and click commit
 ![image](https://user-images.githubusercontent.com/60114072/219083522-f2b6cf40-a48b-44e2-a386-1e5610f0fb85.png)
 
+* In xubuntu-wan, in terminal
+```
+git commit -m 'commit'
+```
+<img width="567" alt="Screen Shot 2023-02-15 at 8 55 57 PM" src="https://user-images.githubusercontent.com/60114072/219247676-5799d1af-7d2d-4cf4-b50d-3edb4b0e57d0.png">
 
+* Open Git Desktop, select repository, select push
+<img width="439" alt="Screen Shot 2023-02-15 at 8 56 28 PM" src="https://user-images.githubusercontent.com/60114072/219247747-35d48367-42c2-42d2-8246-a48846de33ef.png">
+
+* You should now see the stuff from visual studio code in your GitHub
+<img width="766" alt="Screen Shot 2023-02-15 at 8 55 01 PM" src="https://user-images.githubusercontent.com/60114072/219247546-a51369d4-01ad-4916-bbdf-7199afbbfe1a.png">
 
 ## Build a module skeleton as described [here](https://drive.google.com/file/d/1kbNHpB3e33u4uKJHXUu23PisHxQAWj9y/view?usp=sharing)
 ## Implement or improve upon the functions demonstrated
