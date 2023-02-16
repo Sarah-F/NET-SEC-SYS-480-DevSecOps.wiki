@@ -75,24 +75,16 @@ code .
 * The ```code .``` command opens visual studio code
 ![image](https://user-images.githubusercontent.com/60114072/219096091-b68a8122-688d-46f4-90c5-9f763cd5db07.png)
 * in Visual Studio code install the powershell module
-
-
-
-
-find code from video
-
-
-
-
-
-
-
-
-
-
-
 * In visual studio code we have an editor (the place where you write your code) and a terminal (where you can write and execute commands(, aka editor = top part, terminal = bottom part
-* In the Visual Studio, click on 480-utils.psm1 code terminal:
+* In visual studio code, in 480-utils,psm1, type the code below into the editor, then run/save the code
+```
+function 480Banner(){
+    Write0host "Hello SYS480-Devops"
+}
+```
+<img width="764" alt="Screen Shot 2023-02-15 at 8 21 17 PM" src="https://user-images.githubusercontent.com/60114072/219236830-fa32dcb8-3130-4348-8fb4-e9805a671bfe.png">
+
+* In the Visual Studio, still on 480-utils.psm1 code terminal:
 ```
 cd modules
 $profile
@@ -100,9 +92,9 @@ code $profile
 ```
 * A new file will be created called Microsoft.VSCode_profile.ps1, In the editor, add the code in the image below, and click save, then close and reopen VisualStudioCode
 ```
-$env:PSModulePath = $env:PSModulePath + ":/home/user3/NET-SEC-SYS-480-DevSecOps/modules"
+$env:PSModulePath = $env:PSModulePath + ":/home/user3/Documents/GitHub/NET-SEC-SYS-480-DevSecOps/modules"
 ```
-![image](https://user-images.githubusercontent.com/60114072/219083265-41614cea-a67f-47b8-b2a2-f28d681fd0ce.png)
+<img width="1278" alt="Screen Shot 2023-02-15 at 8 37 51 PM" src="https://user-images.githubusercontent.com/60114072/219242262-ca642f36-229e-470c-9781-81a163323ba5.png">
 
 * After opening VisualStudio code back up, in the terminal enter the following:
 ```
