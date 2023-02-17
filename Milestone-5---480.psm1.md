@@ -90,7 +90,7 @@ cd modules
 $profile
 code $profile
 ```
-* A new file will be created called Microsoft.VSCode_profile.ps1, In the editor, add the code in the image below, and click save, then close and reopen VisualStudioCode
+c
 ```
 $env:PSModulePath = $env:PSModulePath + ":/home/user3/Documents/GitHub/NET-SEC-SYS-480-DevSecOps/modules"
 ```
@@ -118,6 +118,23 @@ git commit -m 'commit'
 
 * You should now see the stuff from visual studio code in your GitHub
 <img width="766" alt="Screen Shot 2023-02-15 at 8 55 01 PM" src="https://user-images.githubusercontent.com/60114072/219247546-a51369d4-01ad-4916-bbdf-7199afbbfe1a.png">
+
+* In visual studio code, in 480-utils,psm1, type the code below into the editor below the banner/the code already there, then run/save the code
+```
+function 480Connect([string] $server){
+    $conn = $global:DefaultVIServer
+    #are we already connected
+    if ($conn){
+        $msg = 'Already Connected to: {0}' -f $conn
+
+        Write-Host -ForegroundColor Green $msg
+    }
+    else{
+        $conn = Connect-VIServer -Server $server
+        #if this fails, let Connect-VIServer handle the encryption
+    }
+}
+```
 
 ## Build a module skeleton as described [here](https://drive.google.com/file/d/1kbNHpB3e33u4uKJHXUu23PisHxQAWj9y/view?usp=sharing)
 ## Implement or improve upon the functions demonstrated
