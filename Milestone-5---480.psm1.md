@@ -100,7 +100,7 @@ $env:PSModulePath = $env:PSModulePath + ":/home/user3/Documents/GitHub/NET-SEC-S
 ```
 $env:PSModulePath
 Import-Module '480-utils' -Force
-480-Banner
+480Banner
 ```
 <img width="962" alt="Screen Shot 2023-02-15 at 8 41 33 PM" src="https://user-images.githubusercontent.com/60114072/219243453-d2ebd69c-69e6-46f3-91c0-686f4a1f8321.png">
 
@@ -135,6 +135,28 @@ function 480Connect([string] $server){
     }
 }
 ```
+<img width="847" alt="Screen Shot 2023-02-16 at 10 03 33 PM" src="https://user-images.githubusercontent.com/60114072/219539149-bbebf1c7-9346-4b4b-a87b-3a5af63cc028.png">
+
+* In VisualStudio code, in the terminal enter the following:
+```
+Import-Module '480-utils' -Force
+480Connect -server 'vcenter.sarah.local'
+~enter vcenter creds
+```
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 ## Build a module skeleton as described [here](https://drive.google.com/file/d/1kbNHpB3e33u4uKJHXUu23PisHxQAWj9y/view?usp=sharing)
 ## Implement or improve upon the functions demonstrated
