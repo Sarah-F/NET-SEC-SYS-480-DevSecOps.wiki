@@ -121,7 +121,7 @@ git commit -m 'commit'
 * You should now see the stuff from visual studio code in your GitHub
 <img width="766" alt="Screen Shot 2023-02-15 at 8 55 01 PM" src="https://user-images.githubusercontent.com/60114072/219247546-a51369d4-01ad-4916-bbdf-7199afbbfe1a.png">
 
-* In visual studio code, in 480-utils,psm1, type the code below into the editor below the banner/the code already there, then run/save the code
+* In visual studio code, in 480-utils,psm1, type the code below into the editor below the banner/the code already there, then run/save the code, and close and reopen visual code studio
 ```
 function 480Connect([string] $server){
     $conn = $global:DefaultVIServer
@@ -162,6 +162,7 @@ Import-Module '480-utils' -Force
 480Banner
 ```
 * Open the 480.json file
+```
 {
     "vcenter server : "vcenter.sarah.local*
 }
