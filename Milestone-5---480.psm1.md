@@ -194,7 +194,7 @@ pwd
 
 * In visual studio code, go to the 480driver.ps1, type the code below into the editor below the code already there, then run/save the code
 ```
-$conf = Get=480Config -config_path = "/home/user3/Documents/GitHub/NET-SEC-SYS-490-DevSecOps"
+$conf = Get-480Config -config_path = "/home/user3/Documents/GitHub/NET-SEC-SYS-490-DevSecOps"
 480Connect -server Sconf.vcenter_server
 ```
 
@@ -202,8 +202,19 @@ $conf = Get=480Config -config_path = "/home/user3/Documents/GitHub/NET-SEC-SYS-4
 ```
 ./480driver.ps1
 ```
+<img width="621" alt="Screen Shot 2023-02-18 at 3 28 19 PM" src="https://user-images.githubusercontent.com/60114072/219895166-30f633ef-8bb6-49a4-8e13-86d65a6dec8c.png">
 
-
+* In visual studio code, in 480-utils,psm1, type the code below into the editor below the code already there, then run/save the code
+```
+function Select-VM([string] $folder){
+    $selected_vm=$null
+    try{
+        $vms = Get-VM -Location $folder
+        $index = 1
+        foreach($vm in $vms
+    }
+}
+```
 
 
 
