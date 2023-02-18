@@ -12,10 +12,12 @@
 <img width="987" alt="Screen Shot 2023-02-15 at 9 30 13 AM" src="https://user-images.githubusercontent.com/60114072/219055941-c63cb4fe-03c0-4ecc-8b4f-8d2fcb86673c.png">
 
 * The key will be emailed to you within 12 hours (usually much quicker). (While waiting, move on to installing vscode on xubuntu-wan
+
 ### Step 3. Applying License to ESXi Host
-Log into web client for host:
-Select Manage- Licensing
-Select Assign License and copy the license key from the e-mail - Check License and then Assign License. Should be all set!
+* Log into the ESXi server
+* Select Manage, select Licensing
+<img width="1273" alt="Screen Shot 2023-02-16 at 10 32 07 PM" src="https://user-images.githubusercontent.com/60114072/219542698-61b4ab45-41f8-4a47-8623-34ce7b7947a0.png">
+* Select Assign License and copy the license key from the e-mail - Check License and then Assign License. Should be all set!
 
 ## Install vscode on xubuntu-wan as well as the powershell extension
 
@@ -58,7 +60,7 @@ ls
 ```
 ![image](https://user-images.githubusercontent.com/60114072/219093566-113d3faf-465f-45d0-a9e1-6e2281d2b713.png)
 
-* Create Directory Structure for github repo
+## Create Directory Structure for github repo
 ```
 mkdir modules
 cd modules
@@ -104,7 +106,7 @@ Import-Module '480-utils' -Force
 ```
 <img width="962" alt="Screen Shot 2023-02-15 at 8 41 33 PM" src="https://user-images.githubusercontent.com/60114072/219243453-d2ebd69c-69e6-46f3-91c0-686f4a1f8321.png">
 
-*Click on the image scene in the menu bar and click commit
+* Click on the image scene in the menu bar and click commit
 ![image](https://user-images.githubusercontent.com/60114072/219083522-f2b6cf40-a48b-44e2-a386-1e5610f0fb85.png)
 
 * In xubuntu-wan, in terminal
@@ -142,19 +144,44 @@ function 480Connect([string] $server){
 Import-Module '480-utils' -Force
 480Connect -server 'vcenter.sarah.local'
 ~enter vcenter creds
+480Connect -server 'vcenter.sarah.local'
+480Banner
+```
+<img width="835" alt="Screen Shot 2023-02-18 at 2 38 38 PM" src="https://user-images.githubusercontent.com/60114072/219884919-18b3bc91-3bf4-4cb2-948d-4c2b9dc77704.png">
+
+### Adding a json file that executes the "480Connect -server 'vcenter.sarah.local'" command
+* In vscode
+```
+touch 480driver.ps1
+touch 480.json
+```
+* Open 480driver.ps1, import the 480utils command
+```
+Import-Module '480-utils' -Force
+#Call the banner function
+480Banner
+```
+* Open the 480.json file
+{
+    "vcenter server : "vcenter.sarah.local*
+}
 ```
 
-
-
-
-
-
-
-
-
-
-
-
+* In visual studio code, in 480-utils,psm1, type the code below into the editor below the code already there, then run/save the code
+```
+function Get-480Config([string] $config_path){
+    $conf = $null
+    if (Test-Path $config_path){
+        $conf = (Get-Content -Raw -Path $config_path | ConvertFrom-Json)
+        $msg = "Using configuration at (0)" -f $config_path
+        Write-Host -ForegroundColor Green $msg
+    }
+    else{
+        Write-Host -ForegroundColor "Yellow" "No Configurtion"
+    }
+    return $conf
+}
+```
 
 
 
