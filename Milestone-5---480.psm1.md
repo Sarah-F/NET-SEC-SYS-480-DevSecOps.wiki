@@ -198,7 +198,7 @@ $conf = Get-480Config -config_path = "/home/user3/Documents/GitHub/NET-SEC-SYS-4
 480Connect -server Sconf.vcenter_server
 ```
 
-* In visual studio, in the terminal, enter the followinh:
+* In visual studio, in the terminal, enter the following:
 ```
 ./480driver.ps1
 ```
@@ -210,8 +210,21 @@ function Select-VM([string] $folder){
     $selected_vm=$null
     try{
         $vms = Get-VM -Location $folder
-        $index = 1
-        foreach($vm in $vms
+        $index =1
+        foreach($vm in $vms){
+            Write-Host [$index] $vm.name
+            $index+=1
+        }
+        $pick_index = Read-Host "Which index number [x] do you wish to pick?"
+        #480-TODO need to deal with an invalid index (consider making this check a function)
+        $selected_vm = $vms[$pick_index -1]
+        Write-Host "You picked " $selected_vm.name
+        #note this is a full on vm object that we can interact with
+        return $selected_vm
+    }
+
+    catch{
+        Write-Host "Invalid Folder: $folder" -ForegroundColor "Red"
     }
 }
 ```
