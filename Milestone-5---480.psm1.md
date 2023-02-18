@@ -164,17 +164,18 @@ Import-Module '480-utils' -Force
 * Open the 480.json file
 ```
 {
-    "vcenter server : "vcenter.sarah.local*
+    "vcenter_server" : "vcenter.sarah.local"
 }
 ```
 
 * In visual studio code, in 480-utils,psm1, type the code below into the editor below the code already there, then run/save the code
 ```
 function Get-480Config([string] $config_path){
+    Write-Host "Reading " $config_path
     $conf = $null
     if (Test-Path $config_path){
         $conf = (Get-Content -Raw -Path $config_path | ConvertFrom-Json)
-        $msg = "Using configuration at (0)" -f $config_path
+        $msg = "Using configuration at {0}" -f $config_path
         Write-Host -ForegroundColor Green $msg
     }
     else{
@@ -183,6 +184,28 @@ function Get-480Config([string] $config_path){
     return $conf
 }
 ```
+* In visual studio, in the terminal, enter the followinh:
+```
+Import-Module '480-utils' -Force
+$conf=Get-480Config -config_path "./480.json
+$conf
+pwd
+```
+
+* In visual studio code, go to the 480driver.ps1, type the code below into the editor below the code already there, then run/save the code
+```
+$conf = Get=480Config -config_path = "/home/user3/Documents/GitHub/NET-SEC-SYS-490-DevSecOps"
+480Connect -server Sconf.vcenter_server
+```
+
+* In visual studio, in the terminal, enter the followinh:
+```
+./480driver.ps1
+```
+
+
+
+
 
 
 
