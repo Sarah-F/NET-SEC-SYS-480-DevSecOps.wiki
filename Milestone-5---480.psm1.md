@@ -195,7 +195,7 @@ pwd
 * In visual studio code, go to the 480driver.ps1, type the code below into the editor below the code already there, then run/save the code
 ```
 $conf = Get-480Config -config_path = "/home/user3/Documents/GitHub/NET-SEC-SYS-490-DevSecOps"
-480Connect -server Sconf.vcenter_server
+480Connect -server $conf.vcenter_server
 ```
 
 * In visual studio, in the terminal, enter the following:
@@ -229,8 +229,42 @@ function Select-VM([string] $folder){
 }
 ```
 
+* In visual studio, in the terminal, enter the following:
+```
+Import-Module '480-utils' -Force
+select-vm -folder "BASEVM"
+```
+<img width="786" alt="Screen Shot 2023-02-18 at 6 32 41 PM" src="https://user-images.githubusercontent.com/60114072/219904103-ad6ad375-a11c-40d5-9a2a-531d984c4049.png">
+
+* In visual studio code, in 480.json, type the code below into the editor below the code already there, then run/save the code (add the comma at the end of the line of code already there)
+```
+,
+"vm_folder: : "BASEVM"
+```
+<img width="739" alt="Screen Shot 2023-02-18 at 7 20 22 PM" src="https://user-images.githubusercontent.com/60114072/219905326-db8f0491-dbea-4a3d-9dae-4a8c377ea9be.png">
 
 
+* In visual studio code, in 480driver.ps1, type the code below into the editor below the code already there, then run/save the code (add the comma at the end of the line of code already there)
+```
+Write-Host "Selecting your VM"
+Select-VM -folder "BASEVM"
+```
+
+* In visual studio, in the terminal, enter the following:
+```
+Import-Module '480-utils' -Force
+./480driver.ps1
+```
+
+
+
+next steps
+
+-go though the process of prompting the user / adding the info to the json on getting the code to add/create a linked clone
+
+-paramters needed in the psm1 file
+"esxi-host" : "192.168.7.31"
+"default_network" : "480-WAN"
 
 
 ## Build a module skeleton as described [here](https://drive.google.com/file/d/1kbNHpB3e33u4uKJHXUu23PisHxQAWj9y/view?usp=sharing)
