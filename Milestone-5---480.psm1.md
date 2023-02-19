@@ -14,10 +14,10 @@
 * The key will be emailed to you within 12 hours (usually much quicker). (While waiting, move on to installing vscode on xubuntu-wan
 
 ### Step 3. Applying License to ESXi Host
-* Log into the ESXi server
-* Select Manage, select Licensing
-<img width="1273" alt="Screen Shot 2023-02-16 at 10 32 07 PM" src="https://user-images.githubusercontent.com/60114072/219542698-61b4ab45-41f8-4a47-8623-34ce7b7947a0.png">
-* Select Assign License and copy the license key from the e-mail - Check License and then Assign License. Should be all set!
+* Log into the vmware on xubuntu-wan, click the menu bar, select administration, go to licensing and select licenses
+<img width="708" alt="Screen Shot 2023-02-18 at 7 36 14 PM" src="https://user-images.githubusercontent.com/60114072/219905692-3668462b-0bc1-436c-b80d-8cb03871fe3c.png">
+* Select Add and copy the license key from the e-mail
+<img width="1385" alt="Screen Shot 2023-02-18 at 7 38 19 PM" src="https://user-images.githubusercontent.com/60114072/219905746-d47e4a48-2cd9-4511-8760-40303ce006dc.png">
 
 ## Install vscode on xubuntu-wan as well as the powershell extension
 
@@ -267,7 +267,6 @@ next steps
 "default_network" : "480-WAN"
 
 
-## Build a module skeleton as described [here](https://drive.google.com/file/d/1kbNHpB3e33u4uKJHXUu23PisHxQAWj9y/view?usp=sharing)
 ## Implement or improve upon the functions demonstrated
 ## Using what you know about PowerCLI now add functions to your 480Utils.psm1 module that allow you to do the following:
 ### Create a linked or full clone
