@@ -266,28 +266,6 @@ Import-Module '480-utils' -Force
 ./480driver.ps1
 ```
 
-
-
-next steps
-
--go though the process of prompting the user / adding the info to the json on getting the code to add/create a linked clone
-
--paramters needed in the psm1 file
-"esxi-host" : "192.168.7.31"
-"default_network" : "480-WAN"
-
-
-## Implement or improve upon the functions demonstrated
-## Using what you know about PowerCLI now add functions to your 480Utils.psm1 module that allow you to do the following:
-### Create a linked or full clone
-#### Note, a full clone should be made from the "Base Snapshot" (which implies you create a temporary linked clone).  This is ideal for "live systems" that have a base snapshot in them like Server 2019 or vyos.
-#### A linked clone from the "Base" snapshot
-### Gather other parameters either interactively (Read-Host) or via your configuration file.
-#### The esxi server on which this clone is to run
-#### The datastore where the clone should be stored
-#### It makes sense to ask the user the name of the new clone
-### You should fail gracefully and let the user know if any parameters are in error.
-
 ## Demo Video:
 * Show Licenses
 * Show banner and cloner, ```./480driver.ps1``` in visual code studio 
