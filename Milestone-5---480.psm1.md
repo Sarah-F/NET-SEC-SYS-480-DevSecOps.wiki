@@ -5,25 +5,32 @@
 ### Step 1. Register VMware IT Academy Account
   * If you are enrolled in a class that needs VMware software, you would (should) have received a welcome email from "info@itacademy.brightspace.com". Click the link in that email and then register your VMware IT Academy account.
 <img width="610" alt="Screen Shot 2023-02-15 at 9 28 24 AM" src="https://user-images.githubusercontent.com/60114072/219055443-f6fd2224-fea0-442e-ab98-1b5d82b6f39f.png">
-![image](https://user-images.githubusercontent.com/60114072/220655114-761b4472-0c7f-4a8a-a328-cea6e1f2abe7.png)
-![image](https://user-images.githubusercontent.com/60114072/220655235-77276bf7-9523-4132-a653-5a7c0373cf28.png)
-
 
 ###  Step 2. Requesting a License from VMware/D2l Brightspace Site
 * Once you have a VMware IT Academy account - you can request a license from the VMware IT Academy Software Licensing Brightspace Site: https://itacademy.vmware.com/catalog?pagename=Software-Licenses-Repository
 * From that page, request the appropriate license: For NET/SEC/SYS-480 DevOps: vSphere 8.x Enterprise Plus and vCenter Server 8.x Standard
 <img width="987" alt="Screen Shot 2023-02-15 at 9 30 13 AM" src="https://user-images.githubusercontent.com/60114072/219055941-c63cb4fe-03c0-4ecc-8b4f-8d2fcb86673c.png">
 
+![image](https://user-images.githubusercontent.com/60114072/220655503-5cace882-ded7-41f2-8e66-7af3c587f619.png)
+
 * The key will be emailed to you within 12 hours (usually much quicker). (While waiting, move on to installing vscode on xubuntu-wan
 
 ### Step 3. Applying License to ESXi Host
 * Log into the vmware on xubuntu-wan, click the menu bar, select administration, go to licensing and select licenses
 <img width="708" alt="Screen Shot 2023-02-18 at 7 36 14 PM" src="https://user-images.githubusercontent.com/60114072/219905692-3668462b-0bc1-436c-b80d-8cb03871fe3c.png">
-* Select Add and copy the license key from the e-mail
-<img width="1385" alt="Screen Shot 2023-02-18 at 7 38 19 PM" src="https://user-images.githubusercontent.com/60114072/219905746-d47e4a48-2cd9-4511-8760-40303ce006dc.png">
+* Select Add and copy the license keys from the e-mails
+![image](https://user-images.githubusercontent.com/60114072/220666858-01035ba1-12a9-4bc4-9dc4-a10460472551.png)
+
+### Assign vCenter License to vcenter
+* In Licenses, Click Assets, Click vcenter server systems, Click the check mark next to vcenter.sarah.local, Click Assign License, Select your license, click ok
+![image](https://user-images.githubusercontent.com/60114072/220668413-d6e92b0a-0b17-4719-a748-ce707eeb5dde.png)
+
+### Assign vSphere License to ESXi
+* In Licenses, Click Assets, Click hosts, Click the check mark next to your esxi server, Click Assign License, Select your license, click ok
+![image](https://user-images.githubusercontent.com/60114072/220669040-359618e2-eb8e-4d91-904a-0781052f0879.png)
+
 
 ## Install vscode on xubuntu-wan as well as the powershell extension
-
 * To install vscode (make sure that you are in "PS /home/user3"
 ```
 pwsh
@@ -283,3 +290,5 @@ next steps
 
 ## Demo Video:
 * Show Licenses
+* Show banner and cloner, ```./480driver.ps1``` in visual code studio 
+* Show code
