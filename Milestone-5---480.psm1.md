@@ -204,7 +204,7 @@ pwd
 
 * In visual studio code, go to the 480driver.ps1, type the code below into the editor below the code already there, then run/save the code
 ```
-$conf = Get-480Config -config_path = "/home/user3/Documents/GitHub/NET-SEC-SYS-490-DevSecOps"
+$conf = Get-480Config -config_path "/home/user3/Documents/GitHub/NET-SEC-SYS-490-DevSecOps"
 480Connect -server $conf.vcenter_server
 ```
 
