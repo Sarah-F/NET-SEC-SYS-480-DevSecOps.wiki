@@ -5,10 +5,13 @@
 ### Step 1. Register VMware IT Academy Account
   * If you are enrolled in a class that needs VMware software, you would (should) have received a welcome email from "info@itacademy.brightspace.com". Click the link in that email and then register your VMware IT Academy account.
 <img width="610" alt="Screen Shot 2023-02-15 at 9 28 24 AM" src="https://user-images.githubusercontent.com/60114072/219055443-f6fd2224-fea0-442e-ab98-1b5d82b6f39f.png">
+![image](https://user-images.githubusercontent.com/60114072/220655114-761b4472-0c7f-4a8a-a328-cea6e1f2abe7.png)
+![image](https://user-images.githubusercontent.com/60114072/220655235-77276bf7-9523-4132-a653-5a7c0373cf28.png)
+
 
 ###  Step 2. Requesting a License from VMware/D2l Brightspace Site
 * Once you have a VMware IT Academy account - you can request a license from the VMware IT Academy Software Licensing Brightspace Site: https://itacademy.vmware.com/catalog?pagename=Software-Licenses-Repository
-* From that page, request the appropriate license: For NET/SEC/SYS-480 DevOps: vSphere 8.x Enterprise Plus
+* From that page, request the appropriate license: For NET/SEC/SYS-480 DevOps: vSphere 8.x Enterprise Plus and vCenter Server 8.x Standard
 <img width="987" alt="Screen Shot 2023-02-15 at 9 30 13 AM" src="https://user-images.githubusercontent.com/60114072/219055941-c63cb4fe-03c0-4ecc-8b4f-8d2fcb86673c.png">
 
 * The key will be emailed to you within 12 hours (usually much quicker). (While waiting, move on to installing vscode on xubuntu-wan
@@ -277,3 +280,6 @@ next steps
 #### The datastore where the clone should be stored
 #### It makes sense to ask the user the name of the new clone
 ### You should fail gracefully and let the user know if any parameters are in error.
+
+## Demo Video:
+* Show Licenses
