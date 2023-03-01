@@ -20,5 +20,12 @@ function vSwitch(){
 
 in the 480 driver
 ```
-Get-IP -vmName '480-fw' -vcenter_server 'vcenter.sarah.local'
-New-Network -networkName 'BLUE1-LAN' -esxi_host_name '192.168.7.31 -vcenter_server 'vcenter.sarah.local'
+#Milestone6-Blue1
+Write-Host "Create a new virtual switch and port group"
+$vSwitchName = Read-Host -Prompt "Enter the name of the virtual switch you wish to create"
+$portGroupName = Read-Host -Prompt "Enter the name of the port group you wish to create"
+vSwitch -vSwitchName $vSwitchName -portGroupName $portGroupName
+Get-VirtualSwitch
+#Get-IP -vmName '480-fw' -vcenter_server 'vcenter.sarah.local'
+#New-Network -networkName 'BLUE1-LAN' -esxi_host_name '192.168.7.31' -vcenter_server 'venter.sarah.local'
+```
