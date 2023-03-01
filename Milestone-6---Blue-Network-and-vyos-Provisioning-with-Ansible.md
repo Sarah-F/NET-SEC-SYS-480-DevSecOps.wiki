@@ -8,8 +8,8 @@
 ```
 function vSwitch(){
     try{
-        New-VirtualSwitch -VMHost 'vcenter.sarah.local' -Name 'BLUE1-LAN-SWITCH'
-        Get-VMHost 'vcenter.sarah.local' | Get-VirtualSwitch -name 'BLUE1-LAN-SWITCH'| New-VirtualPortGroup -Name 'BLUE1-LAN-PORTGROUP'
+        New-VirtualSwitch -VMHost 'vcenter.sarah.local' -Name 'BLUE1-LAN'
+        Get-VMHost 'vcenter.sarah.local' | Get-VirtualSwitch -name 'BLUE1-LAN'| New-VirtualPortGroup -Name 'BLUE1-LAN'
     }
     catch{
         Write-Host "Error with virtual switch and port group creation."
