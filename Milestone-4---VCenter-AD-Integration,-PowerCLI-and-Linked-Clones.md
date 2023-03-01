@@ -244,7 +244,7 @@ Get-VM
 
 # Milestone 4.3 Ubuntu Server Base VM and Linked Clone
 ## Commit An Organization
-* In xubuntu-wa, in vsphere (https://vcenter.sarah.local, click on the menu bars in the top left-hand corner and select inventory
+* In xubuntu-wan, in vsphere (https://vcenter.sarah.local, click on the menu bars in the top left-hand corner and select inventory
 <img width="204" alt="Screen Shot 2023-02-13 at 7 17 17 PM" src="https://user-images.githubusercontent.com/60114072/218605375-7d93316e-66f8-463b-b7ba-ae688f028068.png">
 
 <img width="1342" alt="Screen Shot 2023-02-13 at 7 17 06 PM" src="https://user-images.githubusercontent.com/60114072/218605348-d0a224f6-6315-47a8-aebe-61942eb3c304.png">
@@ -264,7 +264,7 @@ Get-VM
 ```
 ssh root@192.168.7.31
 cd vmfs/volumes/datastore1-super21/isos
-wget http://192.168.3.120:8000/xubuntu-22.04.1-live-server-amd64.iso
+wget http://192.168.3.120:8000/ubuntu-22.04.1-live-server-amd64.iso
 ```
 * Open a new chrome page and go to 192.168.3.120:8000, and wget ubuntu-22.04.1-liver-server-adm64.iso
 <img width="911" alt="Screen Shot 2023-02-13 at 7 42 43 PM" src="https://user-images.githubusercontent.com/60114072/218608544-e27b3453-1502-4b99-966b-52e21f5aa64d.png">
