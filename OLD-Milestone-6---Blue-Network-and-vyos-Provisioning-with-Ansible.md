@@ -140,6 +140,8 @@ ansible_python_interpreter=/usr/bin/python3
 ```
 cd ansible
 ansible vyos -m ping -i inventories/fw-blu1-vars.txt --user vyos --ask-pass
-
 ```
+
+
+
 
