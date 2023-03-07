@@ -85,6 +85,13 @@ Get-VM
 
 
 ## 6.3 Ansible Ping
+
+###### Note, I did steps out of order, the correct order is
+* First you are supposed to run the Get-IP command on fw-blue1
+* The you create fw-blue1-vars.txt
+* Next go to your 480-fw do a show configuration and copy the configuration and paste it into config.boot.j2 to make the config file outline
+* You are not supposed to manually configure fw-blue1
+
 * In Milestone 4 VCenter AD Integration, PowerCLI and Linked Clones, we installed the ansible dependancies. 
 * https://greenmountaincyber.com/docs/topics/vmware/powercli/xubuntu-dependencies
 * The next step is to open chrome and go to the vmware within xubuntu-wan: http://vcenter.sarah.local and open the newly created fw-blue1, enter the following configurations into your new machine
