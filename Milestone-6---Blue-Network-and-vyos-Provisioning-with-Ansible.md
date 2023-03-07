@@ -99,7 +99,7 @@ set interfaces ethernet eth1 address 10.0.5.2/24
 set interfaces ethernet eth0 description 480-WAN
 set interfaces ethernet eth1 description BLUE1-LAN
 
-set protocols static route 0.0.0.0/0 next-hop 192.168.17.2
+set protocols static route 0.0.0.0/0 next-hop 10.0.17.2??????????????????????
 
 set system name-server 192.168.4.4
 set system name-server 192.168.4.5
@@ -116,7 +116,17 @@ set nat source rule 10 translation address masquerade
 commit
 save
 
+show
+```
 
+* Go back to visual code studio 
+* Create a new folder in vscode called ansible, and within ansible, create a folder called inventories, within inventories create a file called fw-blue1-vars.txt
+```
+[vyos]
+10.0.17.102 hostname=fw-blue1 mac=00:50:56:bd:31:ba wan_ip=10.0.17.200 lan_ip=10.0.5.2 lan=10.0.5.0/24 name_server=10.0.17.4 gateway=10.0.17.2
+
+[vyos:vars]
+ansible_python_interpreter=/usr/bin/python3
 ```
 
 
