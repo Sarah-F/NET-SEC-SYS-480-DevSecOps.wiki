@@ -121,6 +121,7 @@ show
 
 * Go back to visual code studio 
 * Create a new folder in vscode called ansible, and within ansible, create a folder called inventories, within inventories create a file called fw-blue1-vars.txt
+* Open the new file you created and in the editor enter the following.
 ```
 [vyos]
 10.0.17.102 hostname=fw-blue1 mac=00:50:56:bd:31:ba wan_ip=10.0.17.200 lan_ip=10.0.5.2 lan=10.0.5.0/24 name_server=10.0.17.4 gateway=10.0.17.2
@@ -128,5 +129,12 @@ show
 [vyos:vars]
 ansible_python_interpreter=/usr/bin/python3
 ```
+* Save the file
 
+* in the vscode terminal enter the following to conduct the ansible ping
+```
+cd ansible
+ansible vyos -m ping -i inventories/fw-blu1-vars.txt --user vyos --ask-pass
+
+```
 
