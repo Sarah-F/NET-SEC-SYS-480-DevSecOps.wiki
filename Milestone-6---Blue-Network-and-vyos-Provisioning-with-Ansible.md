@@ -99,10 +99,8 @@ set interfaces ethernet eth1 address 10.0.5.2/24
 set interfaces ethernet eth0 description 480-WAN
 set interfaces ethernet eth1 description BLUE1-LAN
 
-set protocols static route 0.0.0.0/0 next-hop 10.0.17.2??????????????????????
+set protocols static route 0.0.0.0/0 next-hop 10.0.17.2
 
-set system name-server 192.168.4.4
-set system name-server 192.168.4.5
 set system name-server 192.168.17.4
 
 set service dns forwarding listen-address 10.0.5.2
