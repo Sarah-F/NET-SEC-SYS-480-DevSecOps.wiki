@@ -79,4 +79,42 @@ Get-VM
 
 ## Create a utility function called Set-Network within 480-utils.ps1 that sets a virtual machine network adapter to the network of your choice.  In your video, [demo](https://drive.google.com/file/d/1dlwClr738ZuB6vjhM4__ifof-lzh9bBg/view?usp=share_link)nstrate this against the internal eth1 interface on fw-blue1.  Here's a demo that covers Deliverables 2,3, and 4.
 
+## Image of fw-blue1 vm configurations
+
+<img width="1335" alt="Screen Shot 2023-03-06 at 10 50 03 PM" src="https://user-images.githubusercontent.com/60114072/223316130-cff5d4d6-5d8c-4a36-ab0a-36854e33dbc1.png">
+
+
+## 6.3 Ansible Ping
+* In Milestone 4 VCenter AD Integration, PowerCLI and Linked Clones, we installed the ansible dependancies. 
+* https://greenmountaincyber.com/docs/topics/vmware/powercli/xubuntu-dependencies
+* The next step is to open chrome and go to the vmware within xubuntu-wan: http://vcenter.sarah.local and open the newly created fw-blue1, enter the following configurations into your new machine
+```
+configure
+set system host-name fw-blue1
+
+show interfaces
+delete interfaces ethernet eth0 address dhcp
+set interfaces ethernet eth0 address 10.0.17.200/24
+set interfaces ethernet eth1 address 10.0.5.2/24
+set interfaces ethernet eth0 description 480-WAN
+set interfaces ethernet eth1 description BLUE1-LAN
+
+set protocols static route 0.0.0.0/0 next-hop 192.168.17.2
+
+set system name-server 192.168.4.4
+set system name-server 192.168.4.5
+set system name-server 192.168.17.4
+
+set service dns forwarding listen-address 10.0.5.2
+set service dns forwarding allow-from 10.0.5.0/24
+set service dns forwarding system
+
+set nat source rule 10 source address 10.0.5.0/24
+set nat source rule 10 outbound-interface eth0
+set nat source rule 10 translation address masquerade
+
+
+
+```
+
 
