@@ -112,7 +112,7 @@ ansible_python_interpreter=/usr/bin/python3
 * In the terminal run the following commands
 ```
 cd ansible
-ansible-playbook -i inventories/fw-blu1-vars.txt --user vyos --ask-pass vyos-config.yml
+ansible-playbook -i inventories/fw-blue1-vars.txt --user vyos --ask-pass vyos-config.yml
 ``` 
 <img width="837" alt="Screen Shot 2023-03-07 at 10 50 22 PM" src="https://user-images.githubusercontent.com/60114072/223615204-1073b16a-2182-48d7-95a7-cf8224f3ba3c.png">
 
