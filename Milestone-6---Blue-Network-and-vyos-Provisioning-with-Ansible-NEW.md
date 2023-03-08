@@ -110,4 +110,9 @@ ansible_python_interpreter=/usr/bin/python3
 * Save the file
 
 
+* In the terminal run the following commands
+```
+cd ansible
+ansible-playbook -i inventories/fw-blu1-vars.txt --user vyos --ask-pass vyos-config.yml
+``` 
 
