@@ -1,7 +1,7 @@
 # Milestone 7- Deploying and Post Provisioning of BlueX Linux Servers
 
 ## 7.1 Create a Rocky 9.1 Base VM
-* Download Rocky iso
+### Download Rocky iso
 * Open cmd prompt and ssh into ESXi server, then cd into the isos folder
 ```
 ssh root@192.168.7.31
@@ -11,3 +11,90 @@ cd vmfs/volumes/datastore1-super21/isos
 ```
 wget http://192.168.3.120:8000/Rocky-9.1-x86_64-minimal.iso
 ```
+
+### Creating the Rocky VM
+* Click on virtual machines on the navigator menu image
+* Click Create / Register VM, make sure the configuration matches the images below
+1.Select creation type image
+  * Default settings
+2.Select a name and guest OS image
+![image](https://user-images.githubusercontent.com/60114072/223742389-d04b9a93-f5cf-4a0d-b01b-b5998726b86d.png)
+3.Select storage image:
+  * Default settings
+4.Customize settings
+  * Hard disk: open drop down
+      * Disk provisioning: Thin provisioned
+  * Network Adapter 1: 480-WAN
+  * CD/DVD Drive: Datastore ISO file 
+      * You will be brought back to the isos file, select datastore1-super21, click isos, look for the rocky, then click select
+![image](https://user-images.githubusercontent.com/60114072/223743758-703eb42f-1f79-410c-8be3-3de0f2ca51e4.png)
+![image](https://user-images.githubusercontent.com/60114072/223743817-951a9d38-0e71-4cc5-b625-16c1112d93ee.png)
+
+### Starting up the rocky vm
+* Go through the Rocky Linux Install Wizard
+  * Language: Select english
+  * Installation Menu:
+![image](https://user-images.githubusercontent.com/60114072/223745434-e6c7479c-4005-4944-bf23-cab3a4670cb0.png)
+![image](https://user-images.githubusercontent.com/60114072/223746683-cb1abcae-1a5a-4f0d-85e9-03c087db41dd.png)
+![image](https://user-images.githubusercontent.com/60114072/223747309-fd46ef8d-36c7-4679-b0a6-cb3628551112.png)
+![image](https://user-images.githubusercontent.com/60114072/223747643-7b07bc91-721e-4ef7-a6a6-6720521f29f7.png)
+
+### Adding the script
+```
+sudo -i
+wget https://raw.githubusercontent.com/gmcyber/RangeControl/main/src/scripts/base-vms/rhel-sealer.sh
+ls
+cat rhel-sealer.sh
+./rhel-sealer.sh
+```
+* Your vm will turn off, make sure to restart it
+
+## 7.2 DHCP Services on fw-blue1 and a static (or dynamic) route on 480-fw
+### Create a static route on 480-fw such that 480-WAN traffic destined to the BLUE network IP space (10.0.5.0/24) is routed to the fw-blue1's eth0 interface
+* Open 480-fw
+```
+configure
+show protocols
+set protocols static route 10.0.5.0/24 next-hop 10.0.17.200
+commit
+save
+```
+
+### Using an ansible playbook, create the DHCP pool on fw-blue1
+
+
+
+* Open xubuntu-wan, open visual studio code.
+-copy code
+* Open fw-blue1
+```
+configure
+show service
+```
+* Go back to vscode in xubuntu-wan, run the anisble playbook
+
+* Go back to fw-blue1
+```
+configure
+show service
+```
+### Using your version of 480-utils, create 3 rocky linked clones that land on the BLUE network, picking up a DHCP address.
+* Note: I renamed all snapshots "Base"
+* Note: I renamed the vm rocky-base, moved rocky-base to the BASEVM file
+* Create a BLUE1 folder for your blue vms and move fw-blue there and later the rocky-1, rocky-2. and rocky-3 vms
+* Created a new cloner, add the following to the bottom of 480-utils
+![image](https://user-images.githubusercontent.com/60114072/223775143-728e04a7-63ab-4f06-aad8-dd6a1fd564eb.png)
+![image](https://user-images.githubusercontent.com/60114072/223775338-c605ea1d-0582-4843-abfd-9a99b0dc451e.png)
+
+
+
+
+
+
+Demonstration [video](https://drive.google.com/file/d/16QN_pd2rrV74KRyWNKC_vKtoY1qEoiMB/view?usp=sharing)
+Using your version of 480-utils, create 3 rocky linked clones that land on the BLUE network, picking up a DHCP address.
+Demonstration [video](https://drive.google.com/file/d/1RNTUu_Q8oMyByCox28Hg1iCUROOlb4vO/view?usp=sharing)
+
+
+
+
