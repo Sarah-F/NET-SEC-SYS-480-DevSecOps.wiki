@@ -92,8 +92,9 @@ Get-VM
 * in the vscode terminal enter the following to conduct the ansible ping
 ```
 cd ansible
-ansible vyos -m ping -i inventories/fw-blu1-vars.txt --user vyos --ask-pass
+ansible vyos -m ping -i inventories/fw-blue1-vars.txt --user vyos --ask-pass
 ``` 
+<img width="801" alt="Screen Shot 2023-03-07 at 10 52 32 PM" src="https://user-images.githubusercontent.com/60114072/223615338-9fd53985-2540-46aa-8fa0-af6ffda3ad1b.png">
 
 * Create a new folder in vscode called ansible, and within ansible, create a folder called inventories, within inventories create a file called fw-blue1-vars.txt
 * Open the new file you created and in the editor enter the following. (you will use the in from the get IP command above)
@@ -104,17 +105,17 @@ ansible vyos -m ping -i inventories/fw-blu1-vars.txt --user vyos --ask-pass
 [vyos:vars]
 ansible_python_interpreter=/usr/bin/python3
 ```
-* Next go to your 480-fw do a show configuration and copy the configuration and paste it into config.boot.j2 to make the config file outline, edit the document to make sure any private info isnt shown
--LINK TO CONFIG BOOT file
-
+* Next go to your 480-fw do a show configuration and copy the configuration and paste it into config.boot.j2 to make the config file outline, edit the document to make sure any private info isn;t shown
+[config.boot.j2](https://github.com/Sarah-F/NET-SEC-SYS-480-DevSecOps/blob/main/ansible/inventories/config.boot.j2)
 * Save the file
-
 
 * In the terminal run the following commands
 ```
 cd ansible
 ansible-playbook -i inventories/fw-blu1-vars.txt --user vyos --ask-pass vyos-config.yml
 ``` 
+<img width="837" alt="Screen Shot 2023-03-07 at 10 50 22 PM" src="https://user-images.githubusercontent.com/60114072/223615204-1073b16a-2182-48d7-95a7-cf8224f3ba3c.png">
+
 
 * Demo Video
 6.1
