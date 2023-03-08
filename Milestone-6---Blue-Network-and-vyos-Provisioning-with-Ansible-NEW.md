@@ -116,3 +116,29 @@ cd ansible
 ansible-playbook -i inventories/fw-blu1-vars.txt --user vyos --ask-pass vyos-config.yml
 ``` 
 
+* Demo Video
+6.1
+- Run create vswitch and port group function 
+- Use the get-ip function
+
+6.2
+- clone vyos base to make blue2-fw
+- start new vm
+- use set network function
+
+6.3
+```
+ansible vyos -m ping -i inventories/fw-blu1-vars.txt --user vyos --ask-pass
+```
+
+6.4
+- get ip command
+- run playbook
+- get ip command
+- ssh into fw-blue1 and show configuration
+```
+ansible-playbook -i inventories/fw-blu1-vars.txt --user vyos --ask-pass vyos-config.yml
+
+ssh vyos@fw-blue1
+show configuration
+``` 
