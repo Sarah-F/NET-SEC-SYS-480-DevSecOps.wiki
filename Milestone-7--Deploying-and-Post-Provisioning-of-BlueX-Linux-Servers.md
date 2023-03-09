@@ -68,11 +68,14 @@ save
 configure
 show service
 ```
+<img width="428" alt="Screen Shot 2023-03-09 at 12 12 39 AM" src="https://user-images.githubusercontent.com/60114072/223926610-b32a8368-b67c-464a-8456-7f40176530d2.png">
 
 * Go back to vscode in xubuntu-wan, run the anisble playbook in the terminal
 ```
 ansible-playbook -i inventories/fw-blue1-vars.yaml --ask-pass vyos-blue.yml
 ```
+<img width="821" alt="Screen Shot 2023-03-09 at 12 14 30 AM" src="https://user-images.githubusercontent.com/60114072/223926861-671d66c9-fe23-4b30-a946-a8bd40b2073c.png">
+
 
 * Go back to fw-blue1
 ```
@@ -89,6 +92,6 @@ show service
 ![image](https://user-images.githubusercontent.com/60114072/223775338-c605ea1d-0582-4843-abfd-9a99b0dc451e.png)
 
 * Run the 480 utils cloner function
-
+* do get-ip
 
 
