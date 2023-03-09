@@ -61,23 +61,25 @@ save
 ```
 
 ### Using an ansible playbook, create the DHCP pool on fw-blue1
-
-
-
 * Open xubuntu-wan, open visual studio code.
--copy code
+* Create the vyos-config.yml file and the fw-blue1-vars.yaml file
 * Open fw-blue1
 ```
 configure
 show service
 ```
-* Go back to vscode in xubuntu-wan, run the anisble playbook
+
+* Go back to vscode in xubuntu-wan, run the anisble playbook in the terminal
+```
+ansible-playbook -i inventories/fw-blue1-vars.yaml --ask-pass vyos-blue.yml
+```
 
 * Go back to fw-blue1
 ```
 configure
 show service
 ```
+
 ### Using your version of 480-utils, create 3 rocky linked clones that land on the BLUE network, picking up a DHCP address.
 * Note: I renamed all snapshots "Base"
 * Note: I renamed the vm rocky-base, moved rocky-base to the BASEVM file
@@ -86,15 +88,7 @@ show service
 ![image](https://user-images.githubusercontent.com/60114072/223775143-728e04a7-63ab-4f06-aad8-dd6a1fd564eb.png)
 ![image](https://user-images.githubusercontent.com/60114072/223775338-c605ea1d-0582-4843-abfd-9a99b0dc451e.png)
 
-
-
-
-
-
-Demonstration [video](https://drive.google.com/file/d/16QN_pd2rrV74KRyWNKC_vKtoY1qEoiMB/view?usp=sharing)
-Using your version of 480-utils, create 3 rocky linked clones that land on the BLUE network, picking up a DHCP address.
-Demonstration [video](https://drive.google.com/file/d/1RNTUu_Q8oMyByCox28Hg1iCUROOlb4vO/view?usp=sharing)
-
+* Run the 480 utils cloner function
 
 
 
