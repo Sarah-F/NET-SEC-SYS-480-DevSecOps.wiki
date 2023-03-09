@@ -74,14 +74,16 @@ show service
 ```
 ansible-playbook -i inventories/fw-blue1-vars.yaml --ask-pass vyos-blue.yml
 ```
-<img width="821" alt="Screen Shot 2023-03-09 at 12 14 30 AM" src="https://user-images.githubusercontent.com/60114072/223926861-671d66c9-fe23-4b30-a946-a8bd40b2073c.png">
-
+<img width="1061" alt="Screen Shot 2023-03-09 at 12 18 39 AM" src="https://user-images.githubusercontent.com/60114072/223927558-94021331-6e41-4c6e-8660-bad7e7e73ead.png">
+<img width="961" alt="Screen Shot 2023-03-09 at 12 19 03 AM" src="https://user-images.githubusercontent.com/60114072/223927562-6397321c-9adb-4471-8449-14dedb2aab88.png">
 
 * Go back to fw-blue1
 ```
 configure
 show service
 ```
+<img width="691" alt="Screen Shot 2023-03-09 at 12 19 43 AM" src="https://user-images.githubusercontent.com/60114072/223927622-b551adaf-2f92-4fa9-b6c1-4cc43ebae5db.png">
+
 
 ### Using your version of 480-utils, create 3 rocky linked clones that land on the BLUE network, picking up a DHCP address.
 * Note: I renamed all snapshots "Base"
