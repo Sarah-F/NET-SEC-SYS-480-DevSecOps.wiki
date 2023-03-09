@@ -94,6 +94,8 @@ show service
 ![image](https://user-images.githubusercontent.com/60114072/223775338-c605ea1d-0582-4843-abfd-9a99b0dc451e.png)
 
 * Run the 480 utils cloner function
+<img width="815" alt="Screen Shot 2023-03-09 at 12 35 03 AM" src="https://user-images.githubusercontent.com/60114072/223929721-40ee42ab-3401-4b9f-bfc1-222e34328e86.png">
+
 * do get-ip
 
 
