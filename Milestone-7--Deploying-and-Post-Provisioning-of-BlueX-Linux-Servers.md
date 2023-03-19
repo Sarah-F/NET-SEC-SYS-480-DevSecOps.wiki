@@ -101,4 +101,21 @@ show service
 <img width="598" alt="Screen Shot 2023-03-16 at 2 07 16 PM" src="https://user-images.githubusercontent.com/60114072/225712547-6478211f-c0aa-4dde-823c-c67b9ab4aa70.png">
 
 
+# Milestone 7.3
+* Create rocky-playbook.yml
+* Create linux.yaml
+* Create a public and private key pair on xubuntu-wan
+  * https://phoenixnap.com/kb/generate-setup-ssh-key-ubuntu
+  * Open up a terminal window in xubuntu-wan
+```
+mkdir –p $HOME/.ssh
+chmod 0700 $HOME/.ssh
+ssh-keygen
+cat id_rsa.pub
+```
+  * use this public key in the linux.yaml file
 
+Demo 7.3
+* do get-ip
+* Run ansinle playbook
+* do get-ip again
