@@ -98,8 +98,7 @@ show service
 
 * do get-ip
 <img width="596" alt="Screen Shot 2023-03-16 at 2 07 49 PM" src="https://user-images.githubusercontent.com/60114072/225712659-483a4709-7fb6-4c1c-881f-de4b5c1d6a63.png">
-<img width="598" alt="Screen Shot 2023-03-16 at 2 07 16 PM" src="https://user-images.githubusercontent.com/60114072/225712547-6478211f-c0aa-4dde-823c-c67b9ab4aa70.png">
-
+<img width="627" alt="Screen Shot 2023-03-20 at 9 18 03 AM" src="https://user-images.githubusercontent.com/60114072/226350437-ab15b241-6dae-4505-a6ca-040b750f0801.png">
 
 # Milestone 7.3
 * Create rocky-playbook.yml
