@@ -102,7 +102,11 @@ show service
 
 # Milestone 7.3
 * Create rocky-playbook.yml
+https://github.com/Sarah-F/NET-SEC-SYS-480-DevSecOps/blob/main/ansible/rocky-playbook.yml
+
 * Create linux.yaml
+https://github.com/Sarah-F/NET-SEC-SYS-480-DevSecOps/blob/main/ansible/inventories/linux.yaml
+
 * Create a public and private key pair on xubuntu-wan
   * https://phoenixnap.com/kb/generate-setup-ssh-key-ubuntu
   * Open up a terminal window in xubuntu-wan
