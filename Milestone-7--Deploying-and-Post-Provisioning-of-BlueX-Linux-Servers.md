@@ -125,3 +125,35 @@ Demo 7.3
 
 <img width="609" alt="Screen Shot 2023-03-20 at 8 51 38 PM" src="https://user-images.githubusercontent.com/60114072/226495548-4a03ef53-98d3-49ef-b7d5-507b17cb9193.png">
 
+# 7.4  Post Provisioning Ubuntu 1-2 with Ansible
+* Repeat the 7.3 requirements with ubuntu.
+* Deliverable 3.  Video demonstration showing successful ansible run for post provisioning of Ubuntu 1-2.  Walk through your playbook and inventory file for this part of the deliverable.  Use static IP addresses of 10.0.5.30 and 10.0.5.31 for Ubuntu 1 and 2 respectively.
+
+* Run the 480 utils cloner function, make ubuntu-1 and ubuntu-2
+<img width="1134" alt="Screen Shot 2023-03-20 at 10 16 16 PM" src="https://user-images.githubusercontent.com/60114072/226503782-eaa9aba9-bc97-458a-af96-4cd72ca7db95.png">
+* Run the Get-IP function
+<img width="602" alt="Screen Shot 2023-03-20 at 10 17 40 PM" src="https://user-images.githubusercontent.com/60114072/226503954-38f1d5d8-a0e1-4f40-ab2c-f879df991ac2.png">
+<img width="635" alt="Screen Shot 2023-03-20 at 10 17 11 PM" src="https://user-images.githubusercontent.com/60114072/226503870-0244e999-4c05-420c-88e3-f87c40052b10.png">
+
+* Create a netplan.j2 file
+https://github.com/Sarah-F/NET-SEC-SYS-480-DevSecOps/blob/main/ansible/netplan.j2
+<img width="417" alt="Screen Shot 2023-03-20 at 11 04 05 PM" src="https://user-images.githubusercontent.com/60114072/226508648-4703f798-7f5a-4750-83fd-6c91cef9b0c7.png">
+
+* Create ubuntu-playbook.yml
+https://github.com/Sarah-F/NET-SEC-SYS-480-DevSecOps/blob/main/ansible/ubuntu-playbook.yml
+
+* Create ubuntu.yaml, Add an ubuntu child to ubun.yaml, change ansible_user
+https://github.com/Sarah-F/NET-SEC-SYS-480-DevSecOps/blob/main/ansible/inventories/ubuntu.yaml
+
+Demo 7.3
+* do get-ip
+<img width="649" alt="Screen Shot 2023-03-20 at 11 09 23 PM" src="https://user-images.githubusercontent.com/60114072/226509180-3a59c8d8-17a3-46fc-a1ac-f51404a5296d.png">
+
+* Run ansible playbook
+```
+ansible-playbook -i inventories/linux.yaml --ask-pass ubuntu-playbook.yml -K
+```
+
+* do get-ip again
+
+
