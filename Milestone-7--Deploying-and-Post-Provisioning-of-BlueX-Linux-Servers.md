@@ -118,3 +118,6 @@ Demo 7.3
 * do get-ip
 * Run ansinle playbook
 * do get-ip again
+
+<img width="609" alt="Screen Shot 2023-03-20 at 8 51 38 PM" src="https://user-images.githubusercontent.com/60114072/226495548-4a03ef53-98d3-49ef-b7d5-507b17cb9193.png">
+
