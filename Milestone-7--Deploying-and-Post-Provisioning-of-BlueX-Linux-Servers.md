@@ -142,12 +142,12 @@ https://github.com/Sarah-F/NET-SEC-SYS-480-DevSecOps/blob/main/ansible/netplan.j
 * Create ubuntu-playbook.yml
 https://github.com/Sarah-F/NET-SEC-SYS-480-DevSecOps/blob/main/ansible/ubuntu-playbook.yml
 
-* Create ubuntu.yaml, Add an ubuntu child to ubun.yaml, change ansible_user
+* Create ubuntu.yaml, Add an ubuntu child to ubuntu.yaml, change ansible_user
 https://github.com/Sarah-F/NET-SEC-SYS-480-DevSecOps/blob/main/ansible/inventories/ubuntu.yaml
 
 Demo 7.3
 * do get-ip
-<img width="649" alt="Screen Shot 2023-03-20 at 11 09 23 PM" src="https://user-images.githubusercontent.com/60114072/226509180-3a59c8d8-17a3-46fc-a1ac-f51404a5296d.png">
+<img width="634" alt="Screen Shot 2023-03-21 at 10 35 55 PM" src="https://user-images.githubusercontent.com/60114072/226787317-8d07e312-6d95-4db2-9751-c0b93cd74d19.png">
 
 * Run ansible playbook
 ```
@@ -155,5 +155,5 @@ ansible-playbook -i inventories/linux.yaml --ask-pass ubuntu-playbook.yml -K
 ```
 
 * do get-ip again
-
+<img width="642" alt="Screen Shot 2023-03-21 at 10 43 18 PM" src="https://user-images.githubusercontent.com/60114072/226788364-3fb12578-114c-49ba-bc53-a54c586f6a23.png">
 
