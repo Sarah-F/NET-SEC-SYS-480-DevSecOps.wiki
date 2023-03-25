@@ -17,6 +17,18 @@
 ## Use Ansible to install the SIEM of your choice on the BLUE1-LAN.
 * Your ansible script should install the software and add an account for which to administer the service
 
+### Before going full steam ahead, try downloading and installing a wazuh agent and server before automating it.
+
+#### Creating a wazuh server
+* Power off xubuntu-lan, take a snapshot, 
+```
+curl -sO https://packages.wazuh.com/4.3/wazuh-install.sh && sudo bash ./wazuh-install.sh -a
+```
+
+
+
+
+
 ### Install wazuh on xubuntu-lan
 * https://documentation.wazuh.com/current/deployment-options/deploying-with-ansible/guide/install-ansible.html
   * Open a terminal page on xubuntu-wan
