@@ -18,6 +18,7 @@
 * Your ansible script should install the software and add an account for which to administer the service
 
 ### Install wazuh on xubuntu-lan
+* https://documentation.wazuh.com/current/deployment-options/deploying-with-ansible/guide/install-ansible.html
   * Open a terminal page on xubuntu-wan
 ```
 cd /etc/ansible/roles
