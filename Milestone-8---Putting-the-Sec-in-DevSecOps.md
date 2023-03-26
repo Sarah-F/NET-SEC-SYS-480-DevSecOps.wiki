@@ -23,6 +23,7 @@
 * Create an wazuh ubuntu clone, make sure to update the ubuntu.yaml file to get everything set up properly. In the netplan add 8.8.8.8 as a nameserver
 * On wazuh
 ```
+sudo -i
 curl -sO https://packages.wazuh.com/4.3/wazuh-install.sh
 sudo bash ./wazuh-install.sh -a
 ```
@@ -40,6 +41,18 @@ sudo bash ./wazuh-install.sh -a
   3. Wazuh server address: 10.0.5.29
   4. assign the agent to a group: Linux
 
+* On ubuntu-1 and ubunut-2 (via ssh from xubuntu-wan
+```
+ssh rangeuser@10.0.5.30 
+ssh rangeuser@10.0.5.31
+```
+```
+sudo -i
+curl -so wazuh-agent-4.3.10.deb https://packages.wazuh.com/4.x/apt/pool/main/w/wazuh-agent/wazuh-agent_4.3.10-1_amd64.deb && sudo WAZUH_MANAGER='10.0.5.29' WAZUH_AGENT_GROUP='Linux' dpkg -i ./wazuh-agent-4.3.10.deb
+sudo systemctl daemon-reload
+sudo systemctl enable wazuh-agent
+sudo systemctl start wazuh-agent
+```
 
 
 
