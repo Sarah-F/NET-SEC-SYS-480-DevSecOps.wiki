@@ -20,12 +20,32 @@
 ### Before going full steam ahead, try downloading and installing a wazuh agent and server before automating it.
 
 #### Creating a wazuh server
-* Power off xubuntu-lan, take a snapshot, 
+* Create an wazuh ubuntu clone, make sure to update the ubuntu.yaml file to get everything set up properly. In the netplan add 8.8.8.8 as a nameserver
+* On wazuh
 ```
-curl -sO https://packages.wazuh.com/4.3/wazuh-install.sh && sudo bash ./wazuh-install.sh -a
+curl -sO https://packages.wazuh.com/4.3/wazuh-install.sh
+sudo bash ./wazuh-install.sh -a
 ```
+* Save your credentials
+* Go to chrome, open up a your wazuh agent ```https://10.0.5.29```
+<img width="1248" alt="Screen Shot 2023-03-25 at 11 51 43 PM" src="https://user-images.githubusercontent.com/60114072/227754322-53cac7f3-d293-4a48-860f-fa4e24031691.png">
+
+##### Create a wazuh agent
+* Find the groups screen in Wazuh, create a new group called linux
+* click on the wazuh logo, select management, select groups
+* Click add a new group, name it linux
+* click on the wazuh logo, select agents
+  1. Operating System: Debian / ubuntu
+  2. Architecture: x86_64
+  3. Wazuh server address: 10.0.5.29
+  4. assign the agent to a group: Linux
 
 
+
+
+# STUFF I CAN ANSIBILIZE:
+* Installer: cat th wazuh-install file,  maybe ansibilize that
+# agent creation
 
 
 
