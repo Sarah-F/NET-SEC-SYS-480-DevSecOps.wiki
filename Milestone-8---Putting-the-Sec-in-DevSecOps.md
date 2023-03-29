@@ -6,12 +6,15 @@
 ## Add an Edit-Vm function to your 480-Utils that allows you to modify the memory and cpu count for a given VM.  SIEMs typically require more than the default
 * https://virtuallythatguy.co.uk/increase-memory-of-a-vm-powercli/
 * 480-utils
+
 ![image](https://user-images.githubusercontent.com/60114072/226926627-7b79cedf-afd3-46d4-bdb8-2988678e1fb2.png)
 
 * 480driver
+
 ![image](https://user-images.githubusercontent.com/60114072/226926748-f4a0f4b4-5e56-4e73-b45b-351d171bfe1c.png)
 
 * Successful Command Execution
+
 ![image](https://user-images.githubusercontent.com/60114072/226926972-7f47f60e-f9c7-4417-8985-67f1ceba23c1.png)
 
 ## Use Ansible to install the SIEM of your choice on the BLUE1-LAN.
@@ -29,6 +32,7 @@ sudo bash ./wazuh-install.sh -a
 ```
 * Save your credentials
 * Go to chrome, open up a your wazuh agent ```https://10.0.5.29```
+
 <img width="1248" alt="Screen Shot 2023-03-25 at 11 51 43 PM" src="https://user-images.githubusercontent.com/60114072/227754322-53cac7f3-d293-4a48-860f-fa4e24031691.png">
 
 ##### Create a wazuh agent
@@ -56,29 +60,64 @@ sudo systemctl enable wazuh-agent
 sudo systemctl start wazuh-agent
 sudo systemctl status wazuh-agent
 ```
+
 ![image](https://user-images.githubusercontent.com/60114072/227811187-414421e3-d9c6-4b6e-8b68-c77c36584487.png)
 ![image](https://user-images.githubusercontent.com/60114072/227811250-4f9b4d90-b1f3-4787-86d2-b0ee7e1c307e.png)
 
 ##### Attempt an ssh login using an invalid user on your wazuh vm (sshed from xubuntu-wan).  Search wazuh's wazuh security events until you find the associated event.
 
+* Revert wazuh, xubuntu-1 and xubuntu-2 to base snapshots.
 
-### Install wazuh on xubuntu-lan
-* https://documentation.wazuh.com/current/deployment-options/deploying-with-ansible/guide/install-ansible.html
-  * Open a terminal page on xubuntu-wan
+### Not: Make sure your netplan nameservers look like the image below, add 8.8.8.8, remember to do a sudo netplan apply
+![image](https://user-images.githubusercontent.com/60114072/228596244-9866463e-02b8-489d-8feb-162638c8f045.png)
+
+
+## Use Ansible to install the SIEM of your choice on the BLUE1-LAN.
+* Your ansible script should install the software and add an account for which to administer the service
+
+### Inventory File
+* On xubuntu-wan, in visual studio code, create a wazuh folder, then create an inventory file called wazuh.yml
+
+![image](https://user-images.githubusercontent.com/60114072/228584742-23807cdd-022e-4d12-b652-3473078d9b1e.png)
+
+### Playbook
+* Then create the wazuh playbook. 
+* First download the script to install the wazuh server via ansible and copy the script to the wazuh-vm
+  * In the visual studio terminal enter the following command, a wazuh-install.sh file should be created in your visual studio code environment
 ```
-cd /etc/ansible/roles
-sudo git clone --branch 4.3 https://github.com/wazuh/wazuh-ansible.git
+curl -sO https://packages.wazuh.com/4.3/wazuh-install.sh
+```
+
+![image](https://user-images.githubusercontent.com/60114072/228585787-ae080ea9-813c-4270-b196-a403fbaf05e9.png)
+
+* Create a task to create the wazuh server
+
+![image](https://user-images.githubusercontent.com/60114072/228585139-909afb6c-e1b6-4cd8-9b82-ada91f95ad5d.png)
+
+* Run the playbook
+
+![image](https://user-images.githubusercontent.com/60114072/228586508-938d4b57-6252-41ee-9a14-6b418a20fd43.png)
+
+* SSH into your wazuh vm via visual studio code to ensure that the install worked
+```
+ssh rangeuser@10.0.5.29
+sudo -i
 ls
 ```
-![image](https://user-images.githubusercontent.com/60114072/226930931-73ca67bd-2d86-4d5f-abdc-d128b0cff773.png)
 
-### Install Wazuh indexer and dashboard
-#### 1 - Accessing the wazuh-ansible directory
+![image](https://user-images.githubusercontent.com/60114072/228586914-b2c479bb-aefe-4a2e-9827-1ce29f172a38.png)
+![image](https://user-images.githubusercontent.com/60114072/228587078-25294db3-bfa1-4cc7-a9e3-d8b001ef815e.png)
+
+* In your wazuh vm
 ```
-cd /etc/ansible/roles/wazuh-ansible/
-ls
-cd playbook
+bash ./wazuh-install.sh -a
 ```
 
+* Save your credentials
+* Go to chrome, open up a your wazuh agent ```https://10.0.5.29```
+
+<img width="1248" alt="Screen Shot 2023-03-25 at 11 51 43 PM" src="https://user-images.githubusercontent.com/60114072/227754322-53cac7f3-d293-4a48-860f-fa4e24031691.png">
+
+##### Create a wazuh agent
 
 
