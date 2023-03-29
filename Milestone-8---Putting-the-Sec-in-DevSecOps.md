@@ -61,11 +61,6 @@ sudo systemctl status wazuh-agent
 
 ##### Attempt an ssh login using an invalid user on your wazuh vm (sshed from xubuntu-wan).  Search wazuh's wazuh security events until you find the associated event.
 
-# STUFF I CAN ANSIBILIZE:
-* Installer: cat th wazuh-install file,  maybe ansibilize that
-# agent creation
-
-
 
 ### Install wazuh on xubuntu-lan
 * https://documentation.wazuh.com/current/deployment-options/deploying-with-ansible/guide/install-ansible.html
