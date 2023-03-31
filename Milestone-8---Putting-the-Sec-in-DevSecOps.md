@@ -98,44 +98,22 @@ curl -sO https://packages.wazuh.com/4.3/wazuh-install.sh
 
 ![image](https://user-images.githubusercontent.com/60114072/228586508-938d4b57-6252-41ee-9a14-6b418a20fd43.png)
 
-* Figure out how to install the server via ansible, and how to pull and untar the tar file
-* Go to chrome, open up a your wazuh agent ```https://10.0.5.29```
+* Figure out how to install the server via ansible
+<img width="266" alt="Screen Shot 2023-03-30 at 10 17 04 PM" src="https://user-images.githubusercontent.com/60114072/229005902-6f7bf2fb-9b47-4241-8337-d5dd8ecc6713.png">
+
+* Figure out how to pull and untar the tar file
+<img width="741" alt="Screen Shot 2023-03-30 at 10 17 40 PM" src="https://user-images.githubusercontent.com/60114072/229006004-88fcc26e-205b-4393-91df-558890095b88.png">
+
+* Go to chrome, open up a your wazuh agent ```https://10.0.5.29``` and log on
 
 <img width="1248" alt="Screen Shot 2023-03-25 at 11 51 43 PM" src="https://user-images.githubusercontent.com/60114072/227754322-53cac7f3-d293-4a48-860f-fa4e24031691.png">
 
-```
-##### Create a wazuh group
-
-* Find the groups screen in Wazuh, create a new group called linux
-```
-
 ##### Create a wazuh agent
-* Download the script to install the wazuh agent via ansible and copy the script to the ubuntu-1 vm
-  * In the visual studio terminal enter the following command, a wazuh-install.sh file should be created in your visual studio code environment
-```
-curl -so wazuh-agent-4.3.10.deb https://packages.wazuh.com/4.x/apt/pool/main/w/wazuh-agent/wazuh-agent_4.3.10-1_amd64.deb
-```
+* Figure out how to create and install the wazuh agent
+<img width="870" alt="Screen Shot 2023-03-30 at 10 19 50 PM" src="https://user-images.githubusercontent.com/60114072/229006372-357c2ce5-344c-484c-9616-1f74799c3ccc.png">
 
+* Show agent creation
 
-* On ubuntu-1 and ubunut-2 (via ssh from xubuntu-wan)
-```
-ssh rangeuser@10.0.5.30 
-ssh rangeuser@10.0.5.31
-```
-```
-sudo -i
-curl -so wazuh-agent-4.3.10.deb https://packages.wazuh.com/4.x/apt/pool/main/w/wazuh-agent/wazuh-agent_4.3.10-1_amd64.deb
-ls
-sudo WAZUH_MANAGER='10.0.5.29' WAZUH_AGENT_GROUP='default' dpkg -i ./wazuh-agent-4.3.10.deb
-sudo systemctl daemon-reload
-sudo systemctl enable wazuh-agent
-sudo systemctl start wazuh-agent
-sudo systemctl status wazuh-agent
-```
-
-![image](https://user-images.githubusercontent.com/60114072/227811187-414421e3-d9c6-4b6e-8b68-c77c36584487.png)
-![image](https://user-images.githubusercontent.com/60114072/227811250-4f9b4d90-b1f3-4787-86d2-b0ee7e1c307e.png)
-
-##### Attempt an ssh login using an invalid user on your wazuh vm (sshed from xubuntu-wan).  Search wazuh's wazuh security events until you find the associated event.
+<img width="1338" alt="Screen Shot 2023-03-30 at 10 20 20 PM" src="https://user-images.githubusercontent.com/60114072/229006461-301186c3-1d3b-44a6-b8c8-64733b9cfa1f.png">
 
 
