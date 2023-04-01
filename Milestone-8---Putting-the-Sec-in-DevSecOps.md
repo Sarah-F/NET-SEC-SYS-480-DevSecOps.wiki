@@ -115,4 +115,5 @@ sudo systemctl status wazuh-agent
 
 <img width="1338" alt="Screen Shot 2023-03-30 at 10 20 20 PM" src="https://user-images.githubusercontent.com/60114072/229006461-301186c3-1d3b-44a6-b8c8-64733b9cfa1f.png">
 
+<img width="1352" alt="Screen Shot 2023-04-01 at 2 26 37 PM" src="https://user-images.githubusercontent.com/60114072/229308152-a26f94bb-b51c-4f10-b7c4-0239d4db46a3.png">
 
