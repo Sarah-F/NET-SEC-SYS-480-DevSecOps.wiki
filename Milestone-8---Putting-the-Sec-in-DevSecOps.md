@@ -110,7 +110,7 @@ curl -sO https://packages.wazuh.com/4.3/wazuh-install.sh
 
 ##### Create a wazuh agent
 * Figure out how to create and install the wazuh agent
-<img width="870" alt="Screen Shot 2023-03-30 at 10 19 50 PM" src="https://user-images.githubusercontent.com/60114072/229006372-357c2ce5-344c-484c-9616-1f74799c3ccc.png">
+<img width="1137" alt="Screen Shot 2023-04-01 at 2 05 14 PM" src="https://user-images.githubusercontent.com/60114072/229307281-a68ef223-119c-4ad7-a033-a962487b59f4.png">
 
 * Show agent creation
 
