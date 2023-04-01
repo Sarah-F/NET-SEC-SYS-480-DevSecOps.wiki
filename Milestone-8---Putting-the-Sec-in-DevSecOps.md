@@ -92,14 +92,16 @@ curl -sO https://packages.wazuh.com/4.3/wazuh-install.sh
 
 * Create a task to create the wazuh server
 
-![image](https://user-images.githubusercontent.com/60114072/228585139-909afb6c-e1b6-4cd8-9b82-ada91f95ad5d.png)
+<img width="574" alt="Screen Shot 2023-04-01 at 2 07 39 PM" src="https://user-images.githubusercontent.com/60114072/229307366-cc6580cc-cb27-473e-baee-bf51029ee860.png">
+
 
 * Run the playbook
 
 ![image](https://user-images.githubusercontent.com/60114072/228586508-938d4b57-6252-41ee-9a14-6b418a20fd43.png)
 
 * Figure out how to install the server via ansible
-<img width="266" alt="Screen Shot 2023-03-30 at 10 17 04 PM" src="https://user-images.githubusercontent.com/60114072/229005902-6f7bf2fb-9b47-4241-8337-d5dd8ecc6713.png">
+<img width="560" alt="Screen Shot 2023-04-01 at 2 07 16 PM" src="https://user-images.githubusercontent.com/60114072/229307351-992bdc47-7462-41af-b54f-20a5919c8015.png">
+
 
 * Figure out how to pull and untar the tar file
 <img width="741" alt="Screen Shot 2023-03-30 at 10 17 40 PM" src="https://user-images.githubusercontent.com/60114072/229006004-88fcc26e-205b-4393-91df-558890095b88.png">
