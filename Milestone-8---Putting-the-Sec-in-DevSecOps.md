@@ -83,12 +83,9 @@ sudo systemctl status wazuh-agent
 ### Playbook
 * Then create the wazuh playbook. 
 * First download the script to install the wazuh server via ansible and copy the script to the wazuh-vm
-  * In the visual studio terminal enter the following command, a wazuh-install.sh file should be created in your visual studio code environment
-```
-curl -sO https://packages.wazuh.com/4.3/wazuh-install.sh
-```
 
-![image](https://user-images.githubusercontent.com/60114072/228585787-ae080ea9-813c-4270-b196-a403fbaf05e9.png)
+* Create a task to download the script to install the wazuh server
+<img width="718" alt="Screen Shot 2023-04-01 at 2 08 46 PM" src="https://user-images.githubusercontent.com/60114072/229307405-aa4a79dc-3717-44be-8101-4d3610ddf7f6.png">
 
 * Create a task to create the wazuh server
 
