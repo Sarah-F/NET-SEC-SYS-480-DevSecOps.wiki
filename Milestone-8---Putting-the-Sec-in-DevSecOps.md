@@ -68,9 +68,8 @@ sudo systemctl status wazuh-agent
 
 * Revert wazuh, xubuntu-1 and xubuntu-2 to base snapshots.
 
-### Not: Make sure your netplan nameservers look like the image below, add 8.8.8.8, remember to do a sudo netplan apply
+### Note: Make sure your netplan nameservers look like the image below, add 8.8.8.8, remember to do a sudo netplan apply
 ![image](https://user-images.githubusercontent.com/60114072/228596244-9866463e-02b8-489d-8feb-162638c8f045.png)
-
 
 ## Use Ansible to install the SIEM of your choice on the BLUE1-LAN.
 * Your ansible script should install the software and add an account for which to administer the service
@@ -83,22 +82,23 @@ sudo systemctl status wazuh-agent
 ### Playbook
 * Then create the wazuh playbook. 
 * First download the script to install the wazuh server via ansible and copy the script to the wazuh-vm
+  * In the visual studio terminal enter the following command, a wazuh-install.sh file should be created in your visual studio code environment
+```
+curl -sO https://packages.wazuh.com/4.3/wazuh-install.sh
+```
 
-* Create a task to download the script to install the wazuh server
-<img width="718" alt="Screen Shot 2023-04-01 at 2 08 46 PM" src="https://user-images.githubusercontent.com/60114072/229307405-aa4a79dc-3717-44be-8101-4d3610ddf7f6.png">
+![image](https://user-images.githubusercontent.com/60114072/228585787-ae080ea9-813c-4270-b196-a403fbaf05e9.png)
 
 * Create a task to create the wazuh server
 
-<img width="574" alt="Screen Shot 2023-04-01 at 2 07 39 PM" src="https://user-images.githubusercontent.com/60114072/229307366-cc6580cc-cb27-473e-baee-bf51029ee860.png">
-
+![image](https://user-images.githubusercontent.com/60114072/228585139-909afb6c-e1b6-4cd8-9b82-ada91f95ad5d.png)
 
 * Run the playbook
 
 ![image](https://user-images.githubusercontent.com/60114072/228586508-938d4b57-6252-41ee-9a14-6b418a20fd43.png)
 
 * Figure out how to install the server via ansible
-<img width="560" alt="Screen Shot 2023-04-01 at 2 07 16 PM" src="https://user-images.githubusercontent.com/60114072/229307351-992bdc47-7462-41af-b54f-20a5919c8015.png">
-
+<img width="266" alt="Screen Shot 2023-03-30 at 10 17 04 PM" src="https://user-images.githubusercontent.com/60114072/229005902-6f7bf2fb-9b47-4241-8337-d5dd8ecc6713.png">
 
 * Figure out how to pull and untar the tar file
 <img width="741" alt="Screen Shot 2023-03-30 at 10 17 40 PM" src="https://user-images.githubusercontent.com/60114072/229006004-88fcc26e-205b-4393-91df-558890095b88.png">
@@ -109,11 +109,10 @@ sudo systemctl status wazuh-agent
 
 ##### Create a wazuh agent
 * Figure out how to create and install the wazuh agent
-<img width="1137" alt="Screen Shot 2023-04-01 at 2 05 14 PM" src="https://user-images.githubusercontent.com/60114072/229307281-a68ef223-119c-4ad7-a033-a962487b59f4.png">
+<img width="870" alt="Screen Shot 2023-03-30 at 10 19 50 PM" src="https://user-images.githubusercontent.com/60114072/229006372-357c2ce5-344c-484c-9616-1f74799c3ccc.png">
 
 * Show agent creation
 
 <img width="1338" alt="Screen Shot 2023-03-30 at 10 20 20 PM" src="https://user-images.githubusercontent.com/60114072/229006461-301186c3-1d3b-44a6-b8c8-64733b9cfa1f.png">
 
-<img width="1352" alt="Screen Shot 2023-04-01 at 2 26 37 PM" src="https://user-images.githubusercontent.com/60114072/229308152-a26f94bb-b51c-4f10-b7c4-0239d4db46a3.png">
 
