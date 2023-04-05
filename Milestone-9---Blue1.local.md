@@ -1,5 +1,10 @@
 # Milestone 9 - Blue1.local
 ## Prerequisites
+* Create the following Base VMs
+  * ServerCore 2019
+  * Windows 10 LTSC
+* Ensure both are sysprepped and have SSH Server and VMWare Tools installed
+
 ### Downloading isos to ESXi
 * Open cmd prompt and ssh into ESXi serve, then cd into the isos folder you made
 ```
@@ -8,3 +13,119 @@ cd vmfs/volumes/datastore1-super21/isos
 wget http://192.168.3.120:8000/SW_DVD5_WIN_ENT_LTSC_2019_64BIT_English_-2_MLF_X22-05056.ISO
 wget http://192.168.3.120:8000/SW_DVD9_Win_Server_STD_CORE_2019_1909.4_64Bit_English_DC_STD_MLF_X22-29333.ISO
 ```
+### Creating Windows 10 LTSC base vm
+* On the ESXi host, select Create/Register VM
+  * 1.Select creation type image
+
+![image](https://user-images.githubusercontent.com/60114072/230095862-031f72cd-e4d3-4072-9d5b-e502e00cfbe6.png)
+
+  * 2.Select a name and guest OS image
+
+![image](https://user-images.githubusercontent.com/60114072/230096748-0590a4b1-3aa8-4a15-b6c7-496853b0c75f.png)
+
+  * 3.Select storage image:
+
+![image](https://user-images.githubusercontent.com/60114072/230096491-df961db7-88a6-4ba5-b15a-9db8700f94c5.png)
+
+  * 4.Customize settings
+    * Hard disk: open drop down
+      * Disk provisioning: Thin provisioned
+    * Network Adapter 1: VM Network
+    * CD/DVD Drive: Datastore ISO file
+      * You will be brought back to the isos file, select datastore1-super21, click isos, look for the windows 10 LTSC iso, then click select
+
+![image](https://user-images.githubusercontent.com/60114072/230096244-5b1cc1cf-6207-4987-a304-8e3facc4a5a9.png)
+![image](https://user-images.githubusercontent.com/60114072/230096427-90b555a2-0e83-4784-be4d-28d389c377c5.png)
+![image](https://user-images.githubusercontent.com/60114072/230096378-7eca785d-d576-4cff-9bce-807f1942807b.png)
+
+### Creating server core 2019 base vm
+* On the ESXi host, select Create/Register VM
+  * 1.Select creation type image
+
+![image](https://user-images.githubusercontent.com/60114072/230093223-f064bd45-14f9-43c6-b5c3-91f79bd49945.png)
+
+  * 2.Select a name and guest OS image
+
+![image](https://user-images.githubusercontent.com/60114072/230093504-39366747-a1a8-42ae-bb08-2423ffef166d.png)
+
+  * 3.Select storage image:
+
+![image](https://user-images.githubusercontent.com/60114072/230093612-5d971161-6d6a-4105-aecc-38fda751a6f5.png)
+
+  * 4.Customize settings
+    * Hard disk: open drop down
+      * Disk provisioning: Thin provisioned
+    * Network Adapter 1: VM Network
+    * CD/DVD Drive: Datastore ISO file
+      * You will be brought back to the isos file, select datastore1-super21, click isos, look for the windows server core 2019 iso, then click select
+![image](https://user-images.githubusercontent.com/60114072/230095099-a19a4220-9a20-4e83-aec1-5f66307563db.png)
+![image](https://user-images.githubusercontent.com/60114072/230095157-282de074-fa9e-4a05-b710-e008c8a9c446.png)
+![image](https://user-images.githubusercontent.com/60114072/230094855-a52646f3-ce7c-460f-a819-c5688c0d9bfe.png)
+
+
+### Windows 10 LTSC Base Windows Boot Manager (DO SIMULTANEOUSLY WITH SERVER CORE 2019 SET UP)
+* After booting up, click next (at the language page), then click install now
+
+* Select Windows 10 Enterprise LTSC click next
+![image](https://user-images.githubusercontent.com/60114072/230099500-e81192d3-d50c-4ed6-9d80-e69e4d6a6a67.png)
+
+* Accept terms and conditions, click next
+* Select Custom Install
+![image](https://user-images.githubusercontent.com/60114072/230098946-9f1c7c13-5ca7-4987-b3d6-d0a48bb04abc.png)
+
+* Select Drive 0, click next
+
+![image](https://user-images.githubusercontent.com/60114072/230099893-a45ac9e0-dc6b-4bcf-a4ac-15dd65f860e8.png)
+
+* Windows will now install, this will take a minute or so, then the vm will reboot and you will be led to a page select keyboard layout, just press control + shift + f3, and you will be led to sysprep audit mode
+
+* The next thing you should see is the page in the image below
+![image](https://user-images.githubusercontent.com/60114072/230104909-bb50a484-df22-45dc-85ba-87ec00d1e6a3.png)
+
+* In sysprep mode do the following
+  * Change timezone to EST (your current time zone)
+  * Click settings, click home, click Update and Securitu, 
+
+
+
+
+### Server Core 2019 Base Windows Boot Manager (DO SIMULTANEOUSLY WITH WINDOWS 10 LTSC SET UP)
+* After booting up, click next (at the language page), then click install now
+
+* Select Windows Server 2019 Standard, click next
+![image](https://user-images.githubusercontent.com/60114072/230107159-c8b5d8d0-4042-4aa8-b85f-58d7af8ed32f.png)
+
+* Accept terms and conditions, click next
+* Select Custom Install
+![image](https://user-images.githubusercontent.com/60114072/230098946-9f1c7c13-5ca7-4987-b3d6-d0a48bb04abc.png)
+
+* Select Drive 0, click next
+![image](https://user-images.githubusercontent.com/60114072/230099020-b21185f6-70b8-4400-a19b-fbfadde1bee3.png)
+
+* Windows will now install, this will take a minute or so, then the vm will reboot and you will be led to a command prompt with a page asking for 
+you to enter your new password for the administrator account, create one
+
+* Then type the following commands
+```
+Open up a powershell window in admin mode
+sconfig
+5
+M
+9
+~ change time zone to Eastern Time (US & Canada), click ok, click ok again
+6
+~ A new cmd prompt page will open
+A
+A
+Repeat the sconfig, 6, and A's untill you have no more applicable updates, a message to restart the computer will appear to complete the updates, click yes
+```
+
+
+
+# Visual Studio code part
+
+## Setting the IP Address
+* https://notesofascripter.com/2016/04/05/using-powercli-set-ip-update-vmware-tools/
+* https://learn.microsoft.com/en-us/powershell/module/nettcpip/set-netipaddress?view=windowsserver2022-ps
+
+add deployers users
