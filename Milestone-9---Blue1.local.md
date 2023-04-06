@@ -119,7 +119,17 @@ A
 A
 Repeat the sconfig, 6, and A's untill you have no more applicable updates, a message to restart the computer will appear to complete the updates, click yes
 ```
+## Installing VMware tools on domain controller
+* Go back to the ESXi page, right click on the vms you made, select Guest OS, click install VMware Tools
+<img width="880" alt="Screen Shot 2023-04-05 at 8 44 00 PM" src="https://user-images.githubusercontent.com/60114072/230244669-6c2807f0-a14e-4983-b778-c2c262810944.png">
 
+* Open the win10 vm, click the windows icon, select windows system, select file explorer, select DVD Drive (D:) VMware tools, click on setup64, A VMWare tools wizard should appear, click next, select typical, select install, select finish, then you will be asked to reboot.
+
+* Open the server core vm, exit out of sconfig
+```
+D:
+setup64.exe
+```
 
 
 # Visual Studio code part
