@@ -153,6 +153,12 @@ Y
 ```
 ![image](https://user-images.githubusercontent.com/60114072/231482600-9b8d876f-b884-490f-a827-c6c1b7661995.png)
 
+* You will be prompted to enter a new password for your deployer user, do so
+* Reboot the box
+* After rebooting, reopen the windows-prep.ps1 file (open powershell, notepad .\windows-prep.ps1)
+* Copy line 13, and paste it in powershell and run the command, your machine will then power off
+
+* Take 
 
 
 
