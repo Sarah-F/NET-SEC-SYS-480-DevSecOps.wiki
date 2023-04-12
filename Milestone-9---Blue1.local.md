@@ -158,10 +158,18 @@ Y
 * After rebooting, reopen the windows-prep.ps1 file (open powershell, notepad .\windows-prep.ps1)
 * Copy line 13, and paste it in powershell and run the command, your machine will then power off
 
+#### Win10 more sysprep
 * Take 
 
+### Take snapshots of win10 and server-core-2019-base, make sure vms are powered off, name them Base
 
+### Installing the domain controller -- do this via ansible
 
+netsh
+https://notesofascripter.com/2016/04/05/using-powercli-set-ip-update-vmware-tools/
+https://mikewu.org/vmware/change-ip-join-vm-domain-powercli-vmware/
+
+https://vdc-repo.vmware.com/vmwb-repository/dcr-public/6fb85470-f6ca-4341-858d-12ffd94d975e/4bee17f3-579b-474e-b51c-898e38cc0abb/doc/Invoke-VMScript.html
 
 # Visual Studio code part
 
