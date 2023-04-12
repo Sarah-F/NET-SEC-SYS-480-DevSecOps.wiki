@@ -132,6 +132,31 @@ setup64.exe
 ```
 
 
+### More Sysprep
+#### server-core-2019-base
+In server-core-2019-base, open powershell, run as admin
+```
+powershell
+wget https://raw.githubusercontent.com/gmcyber/RangeControl/main/src/scripts/base-vms/windows/windows-prep.ps1 -Outfile windows-prep.ps1
+notepad .\windows-prep.ps1
+```
+* Edit the file to match the image below
+  * Remove the comment(#) from lines 7, 8, 9, and 10 (Don't delete the entire line, just the comment)
+  * Add a comment(#) in front of lines 14 and 15
+  * Save and exit notepad
+* Go back to the powershell window
+```
+Unblock-file .\windows-prep.ps1
+Set-ExecutionPolicy RemoteSigned
+Y
+.\windows-prep.ps1
+```
+![image](https://user-images.githubusercontent.com/60114072/231482600-9b8d876f-b884-490f-a827-c6c1b7661995.png)
+
+
+
+
+
 # Visual Studio code part
 
 ## Setting the IP Address
