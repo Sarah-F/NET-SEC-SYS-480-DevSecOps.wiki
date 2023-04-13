@@ -146,7 +146,7 @@ notepad .\windows-prep.ps1
   * Save and exit notepad
 * Go back to the powershell window
 ```
-Unblock-file .\windows-prep.ps1
+Unblock-File .\windows-prep.ps1
 Set-ExecutionPolicy RemoteSigned
 Y
 .\windows-prep.ps1
@@ -158,12 +158,42 @@ Y
 * After rebooting, reopen the windows-prep.ps1 file (open powershell, notepad .\windows-prep.ps1)
 * Copy line 13, and paste it in powershell and run the command, your machine will then power off
 
+* Next we will remove the CD-ROM, and take a snapshot
+  * Go back to the ESXi server page, right click on dc1, select edit settings
+  * Change CD/DVD from Datastore ISO File to Host Device, click save
+
+
 #### Win10 more sysprep
-* Take 
+* In win10, open powershell, run as admin
+```
+wget https://raw.githubusercontent.com/gmcyber/RangeControl/main/src/scripts/base-vms/windows/windows-prep.ps1 -Outfile windows-prep.ps1
+notepad .\windows-prep.ps1
+```
+* Edit the file to match the image below
+  * Remove the comment(#) from lines 7, 8, 9, and 10 (Don't delete the entire line, just the comment)
+  * Add a comment(#) in front of lines 14 and 15
+  * Save and exit notepad
+* Go back to the powershell window
+```
+Unblock-File .\windows-prep.ps1
+Set-ExecutionPolicy RemoteSigned
+Y
+.\windows-prep.ps1
+```
+
+* You will be prompted to enter a new password for your deployer user, do so
+* Reboot the box
+* After rebooting, reopen the windows-prep.ps1 file (open powershell, notepad .\windows-prep.ps1)
+* Copy line 13, and paste it in powershell and run the command, your machine will then power off
+ 
+
+* Next we will remove the CD-ROM, and take a snapshot
+  * Go back to the ESXi server page, right click on dc1, select edit settings
+  * Change CD/DVD from Datastore ISO File to Host Device, click save
 
 ### Take snapshots of win10 and server-core-2019-base, make sure vms are powered off, name them Base
 
-### Installing the domain controller -- do this via ansible
+### Installing the domain controller -- do this via ansible, do for servercore and win10, 
 
 netsh
 https://notesofascripter.com/2016/04/05/using-powercli-set-ip-update-vmware-tools/
