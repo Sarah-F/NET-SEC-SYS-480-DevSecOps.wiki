@@ -207,4 +207,6 @@ https://vdc-repo.vmware.com/vmwb-repository/dcr-public/6fb85470-f6ca-4341-858d-1
 * https://notesofascripter.com/2016/04/05/using-powercli-set-ip-update-vmware-tools/
 * https://learn.microsoft.com/en-us/powershell/module/nettcpip/set-netipaddress?view=windowsserver2022-ps
 
+
+https://techgenix.com/configurestaticipwiththenetshcommand-lineutility/
 add deployers users
