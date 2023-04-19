@@ -193,20 +193,20 @@ Y
 
 ### Take snapshots of win10 and server-core-2019-base, make sure vms are powered off, name them Base
 
-### Installing the domain controller -- do this via ansible, do for servercore and win10, 
+## 9.1 Server Core Linked Clone
+* Tasks
+  * Use 480-utils to create a linked clone of your server 2019 core base, drop it on the BLUE-LAN and call it dc-blue1
+  * Start dc-blue1
+  * Create a function in 480-utils that can set a static ip of for windows systems using the Invoke-VMScript function.  This function, in addition to guest credentials, can call an operating system command like netsh.  Set the blue1-dc's static ip to 10.0.5.5, set the netmask, gateway and name server appropriately
 
-netsh
-https://notesofascripter.com/2016/04/05/using-powercli-set-ip-update-vmware-tools/
-https://mikewu.org/vmware/change-ip-join-vm-domain-powercli-vmware/
+<img width="1089" alt="Screen Shot 2023-04-18 at 10 14 09 PM" src="https://user-images.githubusercontent.com/60114072/232948919-ebae4252-9832-4fdb-8515-af27358134e1.png">
 
-https://vdc-repo.vmware.com/vmwb-repository/dcr-public/6fb85470-f6ca-4341-858d-12ffd94d975e/4bee17f3-579b-474e-b51c-898e38cc0abb/doc/Invoke-VMScript.html
+* Installing the domain controller resources
+  * https://notesofascripter.com/2016/04/05/using-powercli-set-ip-update-vmware-tools/
+  * https://mikewu.org/vmware/change-ip-join-vm-domain-powercli-vmware/
+  * https://vdc-repo.vmware.com/vmwb-repository/dcr-public/6fb85470-f6ca-4341-858d-12ffd94d975e/4bee17f3-579b-474e-b51c-898e38cc0abb/doc/Invoke-VMScript.html
 
-# Visual Studio code part
-
-## Setting the IP Address
-* https://notesofascripter.com/2016/04/05/using-powercli-set-ip-update-vmware-tools/
-* https://learn.microsoft.com/en-us/powershell/module/nettcpip/set-netipaddress?view=windowsserver2022-ps
-
-
-https://techgenix.com/configurestaticipwiththenetshcommand-lineutility/
-add deployers users
+* Setting the IP Address resources
+  * https://notesofascripter.com/2016/04/05/using-powercli-set-ip-update-vmware-tools/
+  * https://learn.microsoft.com/en-us/powershell/module/nettcpip/set-netipaddress?view=windowsserver2022-ps
+  * https://techgenix.com/configurestaticipwiththenetshcommand-lineutility/
