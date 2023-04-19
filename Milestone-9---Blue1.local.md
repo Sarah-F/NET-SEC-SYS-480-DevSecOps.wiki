@@ -210,3 +210,7 @@ Y
   * https://notesofascripter.com/2016/04/05/using-powercli-set-ip-update-vmware-tools/
   * https://learn.microsoft.com/en-us/powershell/module/nettcpip/set-netipaddress?view=windowsserver2022-ps
   * https://techgenix.com/configurestaticipwiththenetshcommand-lineutility/
+
+# Ansible Playbook and Inventory File
+* Playbook: https://github.com/Sarah-F/NET-SEC-SYS-480-DevSecOps/blob/main/ansible/milestone9/windows-playbook.yml
+* Inventory File: https://github.com/Sarah-F/NET-SEC-SYS-480-DevSecOps/blob/main/ansible/milestone9/windows.yml
