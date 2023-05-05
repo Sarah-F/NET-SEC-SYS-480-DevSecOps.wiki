@@ -118,9 +118,10 @@ ansible-playbook -i inventories/fw-blue1-vars.txt --user vyos --ask-pass vyos-co
 
 
 * Demo Video
+
 6.1
 - Run create vswitch and port group function 
-- Use the get-ip function
+- Use the get-ip function on 480-fw
 
 6.2
 - clone vyos base to make blue2-fw
@@ -129,7 +130,7 @@ ansible-playbook -i inventories/fw-blue1-vars.txt --user vyos --ask-pass vyos-co
 
 6.3
 ```
-ansible vyos -m ping -i inventories/fw-blu1-vars.txt --user vyos --ask-pass
+ansible vyos -m ping -i inventories/fw-blue1-vars.txt --user vyos --ask-pass
 ```
 
 6.4
@@ -138,7 +139,7 @@ ansible vyos -m ping -i inventories/fw-blu1-vars.txt --user vyos --ask-pass
 - get ip command
 - ssh into fw-blue1 and show configuration
 ```
-ansible-playbook -i inventories/fw-blu1-vars.txt --user vyos --ask-pass vyos-config.yml
+ansible-playbook -i inventories/fw-blue1-vars.txt --user vyos --ask-pass vyos-config.yml
 
 ssh vyos@fw-blue1
 show configuration
